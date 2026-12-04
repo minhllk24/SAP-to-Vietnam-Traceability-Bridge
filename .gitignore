@@ -24,6 +24,7 @@ data/postgres/
 # IDE & Editor temporary files
 .vscode/
 .idea/
+.agent/
 *.swp
 *.swo
 *~
