@@ -192,12 +192,14 @@ Toàn bộ danh mục dữ liệu chủ dưới đây sử dụng tiền tố do
 | `contract_value_vnd` | `NUMERIC(16,2)` | `NOT NULL` | *SD Pricing* | **[RESTRICTED — Nhạy cảm thương mại]** Giá trị hợp đồng giao hàng; bị lọc sạch khỏi API công khai |
 
 ### 2.12. `staging.stg_handling_unit` — Handling Unit Pa-lét (`VEKP` / `VEPO`)
+> **Composite PK chuẩn hóa:** `(exidv_sscc, matnr, charg)` — hỗ trợ 1 Pa-lét chứa nhiều SKU hoặc nhiều lô mà không lỗi trùng khóa.
+
 | Cột PostgreSQL | Kiểu dữ liệu | Khóa / Ràng buộc | Trường SAP gốc | Ghi chú DQ / Privacy |
 | :--- | :--- | :---: | :--- | :--- |
-| `exidv_sscc` | `CHAR(18)` | **PK** | `VEKP-EXIDV` | Mã **SSCC-18** sinh động cho từng Pa-lét tại `SL02` |
-| `vbeln` | `VARCHAR(20)` | FK → `stg_likp` | `VEKP-VBELN_GEN` | Lệnh giao hàng gắn Pa-lét |
-| `matnr` | `VARCHAR(40)` | FK → `stg_mara` | `VEPO-MATNR` | Mã SKU thành phẩm trên Pa-lét |
-| `charg` | `VARCHAR(30)` | **PK** *(composite với `exidv_sscc` nếu mix batch)* | `VEPO-CHARG` | Lô thành phẩm xếp trên Pa-lét |
+| `exidv_sscc` | `CHAR(18)` | **PK** *(composite)* | `VEKP-EXIDV` | Mã **SSCC-18** sinh động cho từng Pa-lét tại `SL02` |
+| `matnr` | `VARCHAR(40)` | **PK** *(composite)*, Logical FK → `stg_mara` | `VEPO-MATNR` | Mã SKU thành phẩm trên Pa-lét |
+| `charg` | `VARCHAR(30)` | **PK** *(composite)*, Logical FK → `stg_mch1` | `VEPO-CHARG` | Lô thành phẩm xếp trên Pa-lét |
+| `vbeln` | `VARCHAR(20)` | Logical FK → `stg_likp` | `VEKP-VBELN_GEN` | Lệnh giao hàng gắn Pa-lét |
 | `pack_uom` | `VARCHAR(10)` | `NOT NULL` | `VEPO-ALTME` | Quy cách xếp trên Pa-lét (`CS` — Thùng 20 gói) |
 | `pack_qty` | `NUMERIC(12,3)` | `NOT NULL` | `VEPO-VEMNG` | Số lượng thùng (`CS`) trên Pa-lét |
 | `net_weight_kg` | `NUMERIC(12,3)` | `NOT NULL` | `VEKP-NTGEW` | Khối lượng tịnh Pa-lét (`KG`) |
@@ -287,7 +289,7 @@ Toàn bộ danh mục dữ liệu chủ dưới đây sử dụng tiền tố do
 | `item_id` | `BIGSERIAL` | **PK** | Khóa chính tự tăng |
 | `event_id` | `VARCHAR(64)` | FK → `can_cte_events` | Liên kết về sự kiện CTE |
 | `item_role` | `VARCHAR(20)` | `NOT NULL` | `INPUT`, `OUTPUT`, `SCRAP`, `PROCESS_LOSS`, `MOVED`, `SHIPPED` |
-| `batch_uid` | `VARCHAR(80)` | FK → `can_batches` | Lô hàng tham gia sự kiện |
+| `batch_uid` | `VARCHAR(80)` | FK → `can_batches`, **`NULL` *(chỉ cho phép `NULL` khi `item_role = 'PROCESS_LOSS'` ở cấp lệnh SX)*** | Lô hàng tham gia sự kiện (nguồn chuẩn duy nhất SSOT cho Mass Balance) |
 | `gtin_14` | **`CHAR(14)`** | `NULL` | GTIN-14 chuẩn hóa (với `FERT`) |
 | `sscc_18` | **`CHAR(18)`** | `NULL` | Mã Pa-lét SSCC-18 (khi Packing/Shipping) |
 | `qty_entry` | `NUMERIC(12,3)` | `NOT NULL` | Số lượng theo ĐVT gốc |
@@ -302,10 +304,11 @@ Toàn bộ danh mục dữ liệu chủ dưới đây sử dụng tiền tố do
 | `child_batch_uid` | `VARCHAR(80)` | **FK** → `can_batches`, `NOT NULL` | Lô đầu ra (Finished Batch) |
 | `aufnr` | `VARCHAR(20)` | `NOT NULL` | Lệnh sản xuất (`10000451`..`10000454`) |
 | `event_id` | `VARCHAR(64)` | **FK** → `can_cte_events` | Sự kiện `TRANSFORMATION` tương ứng |
-| `input_kg` | `NUMERIC(12,3)` | `NOT NULL` | Khối lượng nguyên liệu phân bổ từ `parent` sang `child` (`KG`) |
-| `output_kg` | `NUMERIC(12,3)` | `NOT NULL` | Khối lượng thành phẩm tạo ra (`KG`) |
-| `scrap_kg` | `NUMERIC(12,3)` | `NOT NULL` | Phế phẩm vật lý (`Mvt 551`, `KG`) |
-| `process_loss_kg` | `NUMERIC(12,3)` | `NOT NULL` | Hao hụt bay hơi ẩm khi sấy lạnh (`KG`) |
+| `allocation_ratio` | `NUMERIC(7,6)` | `NOT NULL` | Tỷ trọng phân bổ tuyến tính trên cạnh (tổng trên 1 lệnh `aufnr` = `1.000000`, chống cộng dồn trùng) |
+| `allocated_input_kg` | `NUMERIC(12,3)` | `NOT NULL` | Khối lượng nguyên liệu đã phân bổ cho cạnh (`KG`, không lặp số tổng lệnh SX) |
+| `allocated_output_kg` | `NUMERIC(12,3)` | `NOT NULL` | Khối lượng thành phẩm đã phân bổ cho cạnh (`KG`) |
+| `allocated_scrap_kg` | `NUMERIC(12,3)` | `NOT NULL` | Phế phẩm vật lý (`Mvt 551`) đã phân bổ cho cạnh (`KG`) |
+| `allocated_process_loss_kg` | `NUMERIC(12,3)` | `NOT NULL` | Hao hụt bay hơi ẩm khi sấy lạnh đã phân bổ cho cạnh (`KG`) |
 
 > **Quyết định kiến trúc cốt lõi (Tại sao KHÔNG dùng quan hệ 1:1 giữa Raw Batch và Finished Batch):**  
 > Trong thực tế chế biến thanh long sấy, 1 lô nguyên liệu tươi có thể **Tách lô (1→N)** thành đồng thời gói 250g và gói 500g, trong khi sản phẩm thập cẩm `FG-DF-MIX-500G` bắt buộc **Gộp lô (N→1)** từ cả thanh long ruột đỏ và ruột trắng vào cùng 1 mẻ sấy. Nếu thiết kế cột `parent_batch_id` trực tiếp trên bảng `can_batches` (quan hệ 1:1 hoặc 1:N cứng), hệ thống sẽ **không thể biểu diễn Gộp lô N→1** và sai lệch hoàn toàn Mass Balance. Bảng cạnh có hướng `can_batch_genealogy` với cặp `(parent_batch_uid, child_batch_uid, aufnr)` giải quyết triệt để quan hệ **N–N** và cho phép truy vấn hai chiều **Backward / Forward** chỉ bằng **1 câu lệnh `WITH RECURSIVE`**.

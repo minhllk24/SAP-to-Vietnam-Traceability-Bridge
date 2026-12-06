@@ -68,8 +68,8 @@ Project_SAP_to_Vietnam_Traceability_Bridge/
 | Phase | Nội dung chính | Đầu ra trọng tâm | Trạng thái |
 | :---: | :--- | :--- | :---: |
 | **Phase 1** | Discovery & Business Analysis | Project Charter, BRD, BPMN 2.0, Ma trận CTE/KDE | `Done` |
-| **Phase 2** | Data Architecture & Governance | Data Dictionary, SAP-GS1 Mapping, ERD, DQ Rules, RACI | `In Progress` |
-| **Phase 3** | Synthetic ERP Dataset & Database Setup | CSV Clean/Dirty, SQL DDL, `seed_data.py`, Scenario Catalog | `Pending` |
+| **Phase 2** | Data Architecture & Governance | Data Dictionary, SAP-GS1 Mapping, ERD, DQ Rules, RACI | `Done` |
+| **Phase 3** | Synthetic ERP Dataset & Database Setup | CSV Clean/Dirty, SQL DDL, `seed_data.py`, Scenario Catalog | `In Progress` |
 | **Phase 4** | Data Governance Gate & Traceability Engine | `dq_validator.py`, `event_mapper.py`, `genealogy_views.sql` | `Pending` |
 | **Phase 5** | Integration Adapter & Mock National Platform | `API_Contract.yaml`, FastAPI Mock, Adapter Client (Idempotency/Retry) | `Pending` |
 | **Phase 6** | BI & Analytics Dashboard | `Traceability_Bridge_Analytics.pbix` (4 trang), DAX KPIs | `Pending` |
