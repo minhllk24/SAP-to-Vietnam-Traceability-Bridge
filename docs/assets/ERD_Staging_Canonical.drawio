@@ -1,0 +1,347 @@
+<mxfile host="Electron" agent="SAP-to-Vietnam-Traceability-Bridge">
+  <diagram id="erd-staging-canonical" name="ERD 4-Schema PostgreSQL 16">
+    <mxGraphModel dx="1896" dy="1467" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2920" pageHeight="1360" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="erd_title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B365D;strokeColor=#1B365D;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;" value="&lt;b&gt;SAP-TO-VIETNAM TRACEABILITY BRIDGE — KIẾN TRÚC ERD 4 SCHEMA POSTGRESQL 16 (23 BẢNG)&lt;/b&gt;&lt;br/&gt;&lt;font style=&amp;quot;font-size:11px;&amp;quot;&gt;staging (12 bảng SAP-style Logical) → governance (4 bảng MDG/DQ) → canonical (5 bảng GS1/TCVN N-N Genealogy) → integration (2 bảng Retry/Audit)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="46" width="2860" x="30" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_staging" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=34;fillColor=#334155;strokeColor=#475569;strokeWidth=2;swimlaneFillColor=#F8FAFC;fontColor=#FFFFFF;fontStyle=1;fontSize=12;rounded=1;collapsible=0;" value="SCHEMA: staging  (12 bảng SAP S/4HANA — Logical Relationships nét đứt, không ép Physical FK để nạp raw_dirty/)" vertex="1">
+          <mxGeometry height="1140" width="1110" x="30" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_stg_master" parent="zone_staging" style="text;html=1;align=left;verticalAlign=middle;fontColor=#1B365D;fontSize=11;" value="&lt;b&gt;CỤM 1: MASTER DATA (7 bảng)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="240" x="20" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_stg_trans" parent="zone_staging" style="text;html=1;align=left;verticalAlign=middle;fontColor=#1B365D;fontSize=11;" value="&lt;b&gt;CỤM 2: TRANSACTIONAL DATA (5 bảng)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="280" x="765" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_mara" parent="zone_staging" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#334155;strokeColor=#475569;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="stg_mara (MARA)" vertex="1">
+          <mxGeometry height="148" width="330" x="20" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_mara_cols" parent="tbl_stg_mara" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;matnr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(40)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;maktx&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(200)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;mtart&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(10) [ROH/FERT]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;meins&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(10) [KG/PAC]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;xchpf&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;BOOLEAN&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;ntgew / gewei&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(12,3) / KG&lt;/font&gt;" vertex="1">
+          <mxGeometry height="120" width="330" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_marm" parent="zone_staging" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#334155;strokeColor=#475569;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="stg_marm (MARM)" vertex="1">
+          <mxGeometry height="94" width="330" x="20" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_marm_cols" parent="tbl_stg_marm" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;matnr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(40) [-&amp;gt; stg_mara]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;meinh&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(10) [PAC/CS]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;umrez / umren&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(12,3) [20/1]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="66" width="330" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_mean" parent="zone_staging" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#334155;strokeColor=#475569;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="stg_mean (MEAN)" vertex="1">
+          <mxGeometry height="130" width="330" x="20" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_mean_cols" parent="tbl_stg_mean" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;matnr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(40) [-&amp;gt; stg_mara]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;meinh&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(10) [PAC/CS]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;lfnum&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(5)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;ean11&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(18) [NULL test DQ]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;eantp / is_main_gtin&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(5) / BOOL&lt;/font&gt;" vertex="1">
+          <mxGeometry height="102" width="330" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_locations" parent="zone_staging" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#334155;strokeColor=#475569;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="stg_locations (T001W / T001L)" vertex="1">
+          <mxGeometry height="112" width="330" x="20" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_locations_cols" parent="tbl_stg_locations" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;werks&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(10) [VN01]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;lgort&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(10) [&#39;&#39;/SL01/SL02]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;loc_name&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(200)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;loc_type / address&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20/300)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="84" width="330" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_bp" parent="zone_staging" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#334155;strokeColor=#475569;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="stg_bp (LFA1 / KNA1)" vertex="1">
+          <mxGeometry height="112" width="330" x="20" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_bp_cols" parent="tbl_stg_bp" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;partner_code&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20)&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;partner_type&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [SUP/CUS]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;partner_name&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(200)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;region / address&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(100/300)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="84" width="330" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_mch1" parent="zone_staging" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#334155;strokeColor=#475569;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="stg_mch1 (MCH1 / MCHA)" vertex="1">
+          <mxGeometry height="130" width="335" x="390" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_mch1_cols" parent="tbl_stg_mch1" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;matnr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(40) [-&amp;gt; stg_mara]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;charg&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(30) [&amp;gt;20 DQ test]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;werks&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(10) [VN01]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;hsdat / vfdat&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;DATE [AI 11 / AI 17]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;lifnr / licha&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20/30)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="102" width="335" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_batch_qa" parent="zone_staging" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#334155;strokeColor=#475569;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="stg_batch_qa (AUSP / QA32)" vertex="1">
+          <mxGeometry height="166" width="335" x="390" y="229" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_batch_qa_cols" parent="tbl_stg_batch_qa" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;matnr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(40) [-&amp;gt; stg_mch1]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;charg&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(30) [-&amp;gt; stg_mch1]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;qa_date&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;DATE [&amp;gt;= gr_date]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;qa_status&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;puc_code&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(30) [Z_PUC_CODE]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;cert_std&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(30) [Viet/GlobalGAP]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;moisture_pct / brix&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(5,2) [&amp;lt;15% FG]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="138" width="335" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_ekko" parent="zone_staging" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#334155;strokeColor=#475569;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="stg_ekko (EKKO — PO)" vertex="1">
+          <mxGeometry height="112" width="335" x="390" y="434" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_ekko_cols" parent="tbl_stg_ekko" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=10;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;ebeln&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20)&lt;/font&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;lifnr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [-&amp;gt; stg_bp]&lt;/font&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;po_date&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;DATE&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#B91C1C&quot;&gt;&lt;b&gt;[RESTRICTED]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;unit_price_vnd&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(14,2)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="84" width="335" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_afko" parent="zone_staging" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#334155;strokeColor=#475569;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="stg_afko (AFKO — Prod Order)" vertex="1">
+          <mxGeometry height="148" width="335" x="390" y="565" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_afko_cols" parent="tbl_stg_afko" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;aufnr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [10000451..]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;werks / lgort&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(10) [VN01/SL02]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;order_date&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;DATE&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;planned_output_kg&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(12,3)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;process_loss_kg&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(12,3) [Bay hoi]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;order_status&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [TECO/REL]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="120" width="335" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_likp" parent="zone_staging" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#334155;strokeColor=#475569;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="stg_likp (LIKP — Delivery)" vertex="1">
+          <mxGeometry height="130" width="335" x="390" y="745" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_likp_cols" parent="tbl_stg_likp" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;vbeln&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [80000501..]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;kunnr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [-&amp;gt; stg_bp]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;delivery_date&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;DATE&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;werks / lgort&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(10) [VN01/SL02]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#B91C1C&quot;&gt;&lt;b&gt;[RESTRICTED]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;contract_value_vnd&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(16,2)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="102" width="335" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_matdoc" parent="zone_staging" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#334155;strokeColor=#475569;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="stg_matdoc (MATDOC — Mvt 101/311/261/551/601)" vertex="1">
+          <mxGeometry height="274" width="325" x="765" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_matdoc_cols" parent="tbl_stg_matdoc" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;mblnr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20)&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;mjahr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;CHAR(4) [2026]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;zeile&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(4)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;budat / bldat&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;DATE&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;bwart&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;CHAR(3) [101/311/261/551/601]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;matnr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(40)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;werks / lgort / umlgo&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(10)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;charg&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(30)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;erfmg / erfme&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(12,3) / UoM&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;ebeln&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [PO Ref]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;aufnr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [Order Ref]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;vbeln&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [Delivery Ref]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;lifnr / kunnr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [Partner Ref]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="246" width="325" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_handling_unit" parent="zone_staging" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#334155;strokeColor=#475569;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="stg_handling_unit (VEKP / VEPO)" vertex="1">
+          <mxGeometry height="166" width="325" x="765" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_stg_handling_unit_cols" parent="tbl_stg_handling_unit" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;exidv_sscc&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;CHAR(18) [SSCC-18]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;matnr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(40) [Composite PK]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;charg&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(30) [Multi-SKU/Batch]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;vbeln&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [-&amp;gt; stg_likp]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;pack_uom / pack_qty&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;CS / NUMERIC(12,3)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;net_weight_kg&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(12,3)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;packing_ts&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;TIMESTAMPTZ&lt;/font&gt;" vertex="1">
+          <mxGeometry height="138" width="325" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_governance" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=34;fillColor=#D9A441;strokeColor=#D9A441;strokeWidth=2;swimlaneFillColor=#FFFDF7;fontColor=#1B365D;fontStyle=1;fontSize=12;rounded=1;collapsible=0;" value="SCHEMA: governance  (4 bảng MDG Cross-Ref &amp; DQ Gate)" vertex="1">
+          <mxGeometry height="1140" width="390" x="1170" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="note_gov_gate" parent="zone_governance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E7;strokeColor=#D9A441;strokeWidth=1.5;fontColor=#1B365D;fontSize=11;align=left;spacingLeft=10;spacingRight=8;" value="&lt;b&gt;CỔNG KIỂM SOÁT DQ GATE&lt;/b&gt;&lt;br&gt;• Chặn 100% lỗi từ raw_dirty/ (DQ-01..10)&lt;br&gt;• Ghi chi tiết vào dq_exceptions&lt;br&gt;• Chỉ bản ghi PASS mới đi vào canonical&lt;br&gt;• Giữ CHAR(14)/CHAR(13)/CHAR(18) không mất số 0 đầu" vertex="1">
+          <mxGeometry height="115" width="346" x="22" y="705" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_xref_material_gtin" parent="zone_governance" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#D9A441;strokeColor=#B47B14;strokeWidth=1.5;fontColor=#1B365D;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="xref_material_gtin" vertex="1">
+          <mxGeometry height="130" width="346" x="22" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_xref_material_gtin_cols" parent="tbl_xref_material_gtin" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;matnr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(40)&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;meinh&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(10) [PAC/CS]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#137333&quot;&gt;&lt;b&gt;[UK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;gtin_14&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;CHAR(14) [Leading 0]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;gtin_type&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(10) [13/14]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;is_valid_mod10&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;BOOLEAN [CHECK=true]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="102" width="346" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_xref_location_gln" parent="zone_governance" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#D9A441;strokeColor=#B47B14;strokeWidth=1.5;fontColor=#1B365D;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="xref_location_gln" vertex="1">
+          <mxGeometry height="94" width="346" x="22" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_xref_location_gln_cols" parent="tbl_xref_location_gln" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;werks&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(10) [VN01]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;lgort&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(10) [&#39;&#39;/SL01/SL02]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#137333&quot;&gt;&lt;b&gt;[UK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;gln_13&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;CHAR(13) [Mod-10 Valid]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="66" width="346" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_xref_partner_gln" parent="zone_governance" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#D9A441;strokeColor=#B47B14;strokeWidth=1.5;fontColor=#1B365D;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="xref_partner_gln" vertex="1">
+          <mxGeometry height="94" width="346" x="22" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_xref_partner_gln_cols" parent="tbl_xref_partner_gln" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;partner_type&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [SUP/CUS]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;partner_code&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20)&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#137333&quot;&gt;&lt;b&gt;[UK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;gln_13&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;CHAR(13) [Mod-10 Valid]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="66" width="346" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_dq_exceptions" parent="zone_governance" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#D9A441;strokeColor=#B47B14;strokeWidth=1.5;fontColor=#1B365D;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="dq_exceptions (DQ Gate Log)" vertex="1">
+          <mxGeometry height="202" width="346" x="22" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_dq_exceptions_cols" parent="tbl_dq_exceptions" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;exception_id&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;BIGSERIAL&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;run_id&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;UUID&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;rule_id&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [DQ-01..10]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;severity&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(15) [CRITICAL/WARN]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;source_table&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(60)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;record_key&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(120)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;field_name / bad_value&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR / TEXT&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;error_message&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;TEXT&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;detected_at / resolved&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;TIMESTAMPTZ / BOOL&lt;/font&gt;" vertex="1">
+          <mxGeometry height="174" width="346" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_canonical" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=34;fillColor=#1B365D;strokeColor=#1B365D;strokeWidth=2;swimlaneFillColor=#F4F7FB;fontColor=#FFFFFF;fontStyle=1;fontSize=12;rounded=1;collapsible=0;" value="SCHEMA: canonical  (5 bảng GS1 / TCVN 12850 — Physical FK Crow&#39;s Foot nét liền, N-N Genealogy)" vertex="1">
+          <mxGeometry height="770" width="1320" x="1590" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="note_anti_dbl" parent="zone_canonical" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBF0;strokeColor=#D9A441;strokeWidth=1.5;fontColor=#1B365D;fontSize=11;align=left;spacingLeft=10;spacingRight=8;" value="&lt;b&gt;ANTI-DOUBLE-COUNTING RULE&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Mass Balance SSOT:&lt;/b&gt; can_cte_event_items&lt;br&gt;  (mỗi dòng IN/OUT/SCRAP/LOSS xuất hiện đúng 1 lần;&lt;br&gt;  batch_uid = NULL riêng cho PROCESS_LOSS).&lt;br&gt;• &lt;b&gt;can_batch_genealogy:&lt;/b&gt; dùng cho WITH RECURSIVE&lt;br&gt;  N-N (Tách lô 1→N, Gộp lô N→1) với allocation_ratio&lt;br&gt;  phân bổ tuyến tính (tổng = 1.0, không lặp số tổng)." vertex="1">
+          <mxGeometry height="130" width="375" x="40" y="518" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_can_batches" parent="zone_canonical" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#1B365D;strokeColor=#1B365D;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="can_batches (Batch &amp; Compliance)" vertex="1">
+          <mxGeometry height="256" width="375" x="40" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_can_batches_cols" parent="tbl_can_batches" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;batch_uid&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(80) [MATNR#CHARG]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;matnr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(40)&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1B365D&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;gtin_14&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;CHAR(14) [NULL only ROH]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;batch_ai10&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [GS1 AI 10]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;mtart&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(10) [ROH/FERT]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;hsdat / vfdat&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;DATE [AI 11 / AI 17]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;retention_until_date&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;DATE [vfdat + 12m]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;puc_code / cert_std&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(30)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;moisture_pct&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(5,2) [&amp;lt;15% FG]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;qa_status&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;recall_status&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [ACTIVE/RECALLED]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;recall_reason&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;TEXT&lt;/font&gt;" vertex="1">
+          <mxGeometry height="228" width="375" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_can_batch_genealogy" parent="zone_canonical" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#1B365D;strokeColor=#1B365D;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="can_batch_genealogy (N-N Graph Edges)" vertex="1">
+          <mxGeometry height="220" width="380" x="465" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_can_batch_genealogy_cols" parent="tbl_can_batch_genealogy" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;edge_id&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;BIGSERIAL&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1B365D&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;parent_batch_uid&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(80) [-&amp;gt; can_batches]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1B365D&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;child_batch_uid&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(80) [-&amp;gt; can_batches]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;aufnr&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [10000451..]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1B365D&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;event_id&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(64) [-&amp;gt; can_cte_events]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;allocation_ratio&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(7,6) [Sum = 1.0]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;allocated_input_kg&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(12,3) [No double-cnt]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;allocated_output_kg&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(12,3)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;allocated_scrap_kg&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(12,3) [Mvt 551]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;allocated_proc_loss_kg&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(12,3) [Evaporation]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="192" width="380" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_can_handling_units" parent="zone_canonical" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#1B365D;strokeColor=#1B365D;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="can_handling_units (SSCC Aggregation)" vertex="1">
+          <mxGeometry height="166" width="380" x="465" y="482" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_can_handling_units_cols" parent="tbl_can_handling_units" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;hu_item_id&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;BIGSERIAL&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;sscc_18&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;CHAR(18) [GS1 AI 00]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1B365D&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;carton_gtin_14&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;CHAR(14) [-&amp;gt; xref_mat_gtin]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1B365D&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;batch_uid&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(80) [-&amp;gt; can_batches]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;vbeln&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20)&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1B365D&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;customer_gln&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;CHAR(13) [-&amp;gt; xref_partner_gln]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;carton_qty / net_wt_kg&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(12,3)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="138" width="380" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_can_cte_events" parent="zone_canonical" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#1B365D;strokeColor=#1B365D;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="can_cte_events (5 CTE Headers)" vertex="1">
+          <mxGeometry height="202" width="375" x="905" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_can_cte_events_cols" parent="tbl_can_cte_events" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;event_id&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(64)&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#137333&quot;&gt;&lt;b&gt;[UK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;idempotency_key&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(128)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;cte_type&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(30) [5 CTE types]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;event_ts&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;TIMESTAMPTZ [KDE When]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1B365D&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;location_gln&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;CHAR(13) [-&amp;gt; xref_loc_gln]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1B365D&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;partner_gln&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;CHAR(13) [-&amp;gt; xref_partner_gln]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;sap_doc_type / ref&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20/40) [KDE Why]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;sap_bwart&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(15)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;retention_until_date&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;DATE [&amp;gt;= HSD + 12m]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="174" width="375" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_can_cte_event_items" parent="zone_canonical" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#1B365D;strokeColor=#1B365D;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="can_cte_event_items (Mass Balance SSOT)" vertex="1">
+          <mxGeometry height="184" width="375" x="900" y="464" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_can_cte_event_items_cols" parent="tbl_can_cte_event_items" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;item_id&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;BIGSERIAL&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1B365D&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;event_id&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(64) [-&amp;gt; can_cte_events]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;item_role&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(20) [IN/OUT/SCRAP/LOSS]&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1B365D&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;batch_uid&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(80) [NULL if PROCESS_LOSS]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;gtin_14&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;CHAR(14)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;sscc_18&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;CHAR(18)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;qty_entry / uom_entry&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(12,3) / VARCHAR&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;qty_kg&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;NUMERIC(12,3) [SSOT Mass Bal]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="156" width="375" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="e_can_child" edge="1" parent="zone_canonical" source="tbl_can_batches_cols" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B365D;strokeWidth=1.6;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;fontColor=#1B365D;jumpStyle=arc;" target="tbl_can_batch_genealogy_cols" value="child_batch_uid (Backward)">
+          <mxGeometry relative="1" x="0.2205" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="280" y="384" />
+              <mxPoint x="655" y="384" />
+            </Array>
+            <mxPoint x="600" y="333.62" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_can_bat_itm" edge="1" parent="zone_canonical" source="tbl_can_batches_cols" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B365D;strokeWidth=1.6;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;fontColor=#1B365D;jumpStyle=arc;" value="batch_uid (NULL if LOSS)">
+          <mxGeometry relative="1" x="0.04" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="207.5" y="414" />
+              <mxPoint x="1040" y="414" />
+              <mxPoint x="1040" y="464" />
+            </Array>
+            <mxPoint x="1040" y="464" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_can_evt_gen" edge="1" parent="zone_canonical" source="tbl_can_cte_events_cols" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B365D;strokeWidth=1.6;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;fontColor=#1B365D;" target="tbl_can_batch_genealogy_cols" value="event_id">
+          <mxGeometry relative="1" x="0.037" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="875" y="124" />
+              <mxPoint x="875" y="199" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zone_integration" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=34;fillColor=#0F294A;strokeColor=#1B365D;strokeWidth=2;swimlaneFillColor=#F8FAFC;fontColor=#FFFFFF;fontStyle=1;fontSize=12;rounded=1;collapsible=0;" value="SCHEMA: integration  (2 bảng Resilience Retry 503 &amp; Audit Log &gt;= 12th sau HSD — Physical FK)" vertex="1">
+          <mxGeometry height="340" width="1290" x="1590" y="876" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_int_retry_queue" parent="zone_integration" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#0F294A;strokeColor=#1B365D;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="int_retry_queue (HTTP 503 Failover)" vertex="1">
+          <mxGeometry height="184" width="580" x="40" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_int_retry_queue_cols" parent="tbl_int_retry_queue" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;retry_id&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;BIGSERIAL&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1B365D&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;event_id&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(64) [-&amp;gt; can_cte_events]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;target_system&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(30) [VNPC / NATIONAL_TXNG / E_LABEL]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;idempotency_key&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(128)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;payload_json&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;JSONB [Sanitized — No Restricted Fields]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;retry_count / max_retries&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;INTEGER / INTEGER [Default 3]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;next_retry_at / status&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;TIMESTAMPTZ / [PENDING|SUCCEEDED|DEAD_LETTER]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;last_error&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;TEXT [HTTP 503]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="156" width="580" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_int_audit_log" parent="zone_integration" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#0F294A;strokeColor=#1B365D;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=11;swimlaneFillColor=#FFFFFF;rounded=0;" value="int_audit_log (Append-Only Audit &gt;= 12m Post-HSD)" vertex="1">
+          <mxGeometry height="184" width="595" x="670" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_int_audit_log_cols" parent="tbl_int_audit_log" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#1A1A1A;" value="&lt;font color=&quot;#B45309&quot;&gt;&lt;b&gt;[PK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;audit_id&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;BIGSERIAL&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1B365D&quot;&gt;&lt;b&gt;[FK]&lt;/b&gt;&lt;/font&gt; &lt;b&gt;event_id&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(64) [-&amp;gt; can_cte_events; NULL for Recall]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;target_system&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(30) [VNPC / NATIONAL_TXNG / E_LABEL]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;idempotency_key&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(128)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;http_status / sync_outcome&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;INTEGER [200/201/409/503] / VARCHAR(20)&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;returned_uid_link&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;VARCHAR(255) [GS1 Digital Link UID]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;request_payload_sanitized&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;JSONB [Clean Public / Regulated Payload]&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;synced_at / retention_until_date&lt;/b&gt; : &lt;font color=&quot;#475569&quot;&gt;TIMESTAMPTZ / DATE [&amp;gt;= HSD + 12 months]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="156" width="595" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="e_stg_1" edge="1" parent="1" source="tbl_stg_mara" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#64748B;strokeWidth=1.3;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=9;fontColor=#475569;" target="tbl_stg_marm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_stg_2" edge="1" parent="1" source="tbl_stg_mara" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#64748B;strokeWidth=1.3;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=9;fontColor=#475569;" target="tbl_stg_mean" value="">
+          <mxGeometry relative="1" x="-0.0633" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="240" />
+              <mxPoint x="400" y="516" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_stg_3" edge="1" parent="1" source="tbl_stg_mara" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#64748B;strokeWidth=1.3;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontColor=#475569;entryX=0.002;entryY=0.144;entryDx=0;entryDy=0;entryPerimeter=0;" target="tbl_stg_mch1" value="matnr">
+          <mxGeometry relative="1" x="-0.1664" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_stg_4" edge="1" parent="1" source="tbl_stg_mch1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#64748B;strokeWidth=1.3;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=9;fontColor=#475569;" target="tbl_stg_batch_qa" value="matnr,charg">
+          <mxGeometry relative="1" x="0.4118" y="32" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_stg_5" edge="1" parent="1" source="tbl_stg_bp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#64748B;strokeWidth=1.3;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontColor=#475569;" target="tbl_stg_ekko" value="lifnr">
+          <mxGeometry relative="1" x="-0.0606" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="400" y="810" />
+              <mxPoint x="400" y="557" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_stg_6" edge="1" parent="1" source="tbl_stg_bp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#64748B;strokeWidth=1.3;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontColor=#475569;" target="tbl_stg_likp" value="kunnr">
+          <mxGeometry relative="1" x="0.1417" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="215" y="910" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_stg_7" edge="1" parent="1" source="tbl_stg_afko" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#64748B;strokeWidth=1.3;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontColor=#475569;" target="tbl_stg_matdoc" value="aufnr">
+          <mxGeometry relative="1" x="-0.0345" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="770" y="715" />
+              <mxPoint x="770" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_stg_8" edge="1" parent="1" source="tbl_stg_ekko" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#64748B;strokeWidth=1.3;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontColor=#475569;jumpStyle=arc;" target="tbl_stg_matdoc" value="ebeln">
+          <mxGeometry relative="1" x="-0.1925" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="587.5" y="490" />
+              <mxPoint x="900" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_stg_9" edge="1" parent="1" source="tbl_stg_likp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#64748B;strokeWidth=1.3;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontColor=#475569;" target="tbl_stg_handling_unit" value="vbeln">
+          <mxGeometry relative="1" x="-0.2599" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1090" y="886" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_stg_10" edge="1" parent="1" source="tbl_stg_mch1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#64748B;strokeWidth=1.3;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontColor=#475569;" target="tbl_stg_matdoc" value="charg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gov_1" edge="1" parent="1" source="tbl_xref_material_gtin" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B47B14;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;fontColor=#8A5A00;" target="tbl_can_batches" value="gtin_14 (FERT)">
+          <mxGeometry relative="1" x="0.2154" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1570" y="201" />
+              <mxPoint x="1570" y="150" />
+              <mxPoint x="1807.5" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_gov_2" edge="1" parent="1" source="tbl_xref_location_gln" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B47B14;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;fontColor=#8A5A00;jumpStyle=arc;" target="tbl_can_cte_events" value="location_gln">
+          <mxGeometry relative="1" x="0.0007" as="geometry">
+            <Array as="points">
+              <mxPoint x="1620" y="340" />
+              <mxPoint x="1620" y="130" />
+              <mxPoint x="2677" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_gov_3" edge="1" parent="1" source="tbl_xref_partner_gln" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B47B14;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;fontColor=#8A5A00;jumpStyle=arc;" target="tbl_can_handling_units" value="customer_gln">
+          <mxGeometry relative="1" x="0.2623" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1620" y="465" />
+              <mxPoint x="1620" y="750" />
+              <mxPoint x="2030" y="750" />
+              <mxPoint x="2030" y="670" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_can_parent" edge="1" parent="1" source="tbl_can_batches" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B365D;strokeWidth=1.6;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;fontColor=#1B365D;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="tbl_can_batch_genealogy" value="parent_batch_uid (Forward)">
+          <mxGeometry relative="1" x="-0.0366" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1921.3" y="150" />
+              <mxPoint x="2160" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_can_hu" edge="1" parent="1" source="tbl_can_batches" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B365D;strokeWidth=1.6;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;fontColor=#1B365D;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;" target="tbl_can_handling_units" value="batch_uid">
+          <mxGeometry relative="1" x="0.2258" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_can_evt_itm" edge="1" parent="1" source="tbl_can_cte_events" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B365D;strokeWidth=1.8;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;fontSize=11;fontStyle=1;fontColor=#1B365D;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="tbl_can_cte_event_items" value="event_id (1:N)">
+          <mxGeometry relative="1" x="0.0055" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2677.5" y="362" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_int_retry" edge="1" parent="1" source="tbl_can_cte_events" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B365D;strokeWidth=1.6;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;fontColor=#1B365D;" target="tbl_int_retry_queue" value="event_id (503 Retry)">
+          <mxGeometry relative="1" x="-0.4241" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2470" y="290" />
+              <mxPoint x="2470" y="800" />
+              <mxPoint x="1570" y="800" />
+              <mxPoint x="1570" y="1024" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_int_audit" edge="1" parent="1" source="tbl_can_cte_events" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1B365D;strokeWidth=1.6;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;fontColor=#1B365D;jumpStyle=arc;" target="tbl_int_audit_log" value="event_id (Audit Log)">
+          <mxGeometry relative="1" x="-0.4538" y="-40" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2890" y="310" />
+              <mxPoint x="2890" y="1024" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="erd_legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1B365D;strokeWidth=1.5;fontColor=#1A1A1A;fontSize=10;align=left;spacingLeft=14;spacingRight=12;" value="&lt;font style=&quot;font-size: 11px;&quot;&gt;&lt;b&gt;CHÚ THÍCH KIẾN TRÚC ERD (CROW&#39;S FOOT NOTATION &amp;amp; 4 SCHEMA POSTGRESQL 16)&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Đường nét đứt (┄┄)&lt;/b&gt;: Logical Relationship trong &lt;b&gt;staging&lt;/b&gt; (không khóa Physical FK để nạp được 100% dữ liệu lỗi raw_dirty/ trước DQ Gate) &amp;nbsp;|&amp;nbsp; &lt;b&gt;Đường nét liền Crow&#39;s Foot (━━&amp;lt;)&lt;/b&gt;: Physical Foreign Key chặt chẽ trong &lt;b&gt;governance / canonical / integration&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Màu Xanh Navy (#1B365D)&lt;/b&gt;: Canonical Core &amp;amp; Integration &amp;nbsp;|&amp;nbsp; &lt;b&gt;Màu Vàng Hổ phách (#D9A441)&lt;/b&gt;: MDG Governance &amp;amp; DQ Gate &amp;nbsp;|&amp;nbsp; &lt;b&gt;[PK]&lt;/b&gt; Khóa chính &amp;nbsp;|&amp;nbsp; &lt;b&gt;[FK]&lt;/b&gt; Khóa ngoại &amp;nbsp;|&amp;nbsp; &lt;b&gt;[UK]&lt;/b&gt; Khóa duy nhất &amp;nbsp;|&amp;nbsp; &lt;b&gt;&lt;font color=&quot;#B91C1C&quot;&gt;[RESTRICTED]&lt;/font&gt;&lt;/b&gt; Trường nhạy cảm thương mại bị chặn trên API công khai&lt;br&gt;• &lt;b&gt;Chuẩn kiểu chuỗi GS1&lt;/b&gt;: GTIN-14 = CHAR(14), GLN-13 = CHAR(13), SSCC-18 = CHAR(18) (tách riêng khỏi MARA, composite PK stg_handling_unit = (exidv_sscc, matnr, charg))&lt;/font&gt;" vertex="1">
+          <mxGeometry height="96" width="2860" x="30" y="1236" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

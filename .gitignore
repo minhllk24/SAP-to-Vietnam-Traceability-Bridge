@@ -40,3 +40,8 @@ logs/
 *.pbit.bak
 ~$*.pbix
 *.tmp
+
+# Local PM handoff reports & Draw.io temp backups
+*_Report.md
+*.drawio.bkp
+.$*.drawio*
