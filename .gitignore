@@ -41,7 +41,8 @@ logs/
 ~$*.pbix
 *.tmp
 
-# Local PM handoff reports & Draw.io temp backups
+# Local PM handoff reports, reference docs & Draw.io temp backups
 *_Report.md
+*.docx
 *.drawio.bkp
 .$*.drawio*
