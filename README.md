@@ -23,7 +23,7 @@
 
 Các doanh nghiệp sản xuất – chế biến nông sản tại Việt Nam vận hành trên **SAP S/4HANA ERP** có nền tảng hạch toán vật tư và quản trị lô (`Material Master`, `Batch Management`, `Production Order`, `MATDOC`) rất chặt chẽ. Tuy nhiên, ERP nội bộ **không tự động đáp ứng** hành lang pháp lý mới về định danh, truy xuất nguồn gốc (TXNG), nhãn điện tử và hộ chiếu số sản phẩm theo **Luật số 78/2025/QH15**, **Nghị định 37/2026/NĐ-CP** (Điều 23, 52, 53), **Nghị định 372/2026/NĐ-CP** và bộ tiêu chuẩn **TCVN 12850 / 13274 / 13275**.
 
-Dự án mô phỏng chuỗi vận hành khép kín của **Tổ hợp Chế biến Thanh long Long Châu (xã Thuận Mỹ, Châu Thành, Long An — Plant `VN01`, Storage Locations `SL01` & `SL02`)**, giải quyết trọn vẹn **5 Khoảng trống Kiến trúc (ERP-to-National Traceability Gaps)**:
+Dự án mô phỏng chuỗi vận hành khép kín của **Tổ hợp Chế biến Thanh long Long Châu (xã Thuận Mỹ, tỉnh Tây Ninh (Long An cũ) — Plant `VN01`, Storage Locations `SL01` & `SL02`)**, giải quyết trọn vẹn **5 Khoảng trống Kiến trúc (ERP-to-National Traceability Gaps)**:
 
 | Gap | Bản chất khoảng trống | Giải pháp trong PoC |
 | :---: | :--- | :--- |

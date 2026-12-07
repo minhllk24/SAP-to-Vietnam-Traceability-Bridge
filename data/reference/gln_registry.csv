@@ -1,0 +1,11 @@
+entity_group,werks,lgort,partner_type,partner_code,entity_name,gln_13
+LOCATION,VN01,,,,Tổ hợp Chế biến Thanh long Long Châu,8936012349009
+LOCATION,VN01,SL01,,,"Cụm Tiếp nhận, Sơ chế & Kho mát Thuận Mỹ",8936012349016
+LOCATION,VN01,SL02,,,Khu Chế biến sâu & Kho TP HACCP Thuận Mỹ,8936012349023
+PARTNER,,,SUPPLIER,SUP-LA-001,HTX Thanh long Thuận Mỹ,8936021010013
+PARTNER,,,SUPPLIER,SUP-LA-002,Nông trại Thanh long An Lục Long (Dương Xuân Hội cũ),8936021020012
+PARTNER,,,SUPPLIER,SUP-LA-003,Tổ hợp tác Thanh long Tầm Vu,8936021030011
+PARTNER,,,CUSTOMER,CUS-VN-001,Hệ thống Siêu thị Xanh Miền Nam,8936032010019
+PARTNER,,,CUSTOMER,CUS-VN-002,Chuỗi Thực phẩm Sạch Bách Hóa Việt,8936032020018
+PARTNER,,,CUSTOMER,CUS-VN-003,Công ty TNHH Phân phối Nông sản Hà Nội,8936032030017
+PARTNER,,,CUSTOMER,CUS-VN-004,Công ty Xuất nhập khẩu Nông sản Mekong,8936032040016

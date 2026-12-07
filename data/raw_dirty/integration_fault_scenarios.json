@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "description": "Integration failover test scenarios covering Charter Error #9 (INT-01 HTTP 409) and Error #10 (INT-02 HTTP 503) for Phase 5 & Phase 7.",
+  "scenarios": [
+    {
+      "scenario_id": "ERR-11",
+      "rule_id": "INT-01",
+      "charter_error_ref": "Error #9 - Duplicate Event ID / Idempotency Replay",
+      "target_system": "NATIONAL_TXNG",
+      "endpoint": "/api/v1/national-txng/cte-events",
+      "base_idempotency_key": "CTE-TRANSFORMATION-10000451",
+      "target_scoped_idempotency_key": "CTE-TRANSFORMATION-10000451::NATIONAL_TXNG",
+      "trigger_action": "Send the exact same sanitized Transformation CTE payload twice with identical X-Idempotency-Key header.",
+      "expected_first_http_status": 201,
+      "expected_replay_http_status": 409,
+      "expected_audit_sync_outcome": "SKIPPED_409",
+      "expected_destination_record_delta": 0
+    },
+    {
+      "scenario_id": "ERR-12",
+      "rule_id": "INT-02",
+      "charter_error_ref": "Error #10 - Target Endpoint Service Unavailable (HTTP 503)",
+      "target_system": "NATIONAL_TXNG",
+      "endpoint": "/api/v1/national-txng/cte-events",
+      "base_idempotency_key": "CTE-SHIPPING-80000501",
+      "target_scoped_idempotency_key": "CTE-SHIPPING-80000501::NATIONAL_TXNG",
+      "fault_injection_flag": {
+        "simulate_503": true,
+        "toggle_endpoint": "/api/v1/admin/fault-injection"
+      },
+      "trigger_action": "Enable simulate_503=true, dispatch Shipping CTE 80000501, verify enqueue into integration.int_retry_queue (status=PENDING), then disable simulate_503=false and run retry worker.",
+      "expected_initial_http_status": 503,
+      "expected_initial_audit_outcome": "RETRY_503",
+      "expected_retry_queue_initial_status": "PENDING",
+      "expected_recovered_http_status": 201,
+      "expected_retry_queue_final_status": "SUCCEEDED",
+      "max_retries": 3
+    }
+  ]
+}

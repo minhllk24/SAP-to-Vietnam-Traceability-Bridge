@@ -13,9 +13,9 @@ Toàn bộ danh mục dữ liệu chủ dưới đây sử dụng tiền tố do
 
 ### 1.1. Tổ chức nội bộ (`T001W` / `T001L` — 1 Plant + 2 Storage Locations)
 
-| Cấp tổ chức | Plant (`WERKS`) | SLoc (`LGORT`) | Tên đơn vị (Tổ hợp Thuận Mỹ, Long An) | Mã `GLN-13` (`CHAR(13)`) | Mod-10 |
+| Cấp tổ chức | Plant (`WERKS`) | SLoc (`LGORT`) | Tên đơn vị (Tổ hợp Thuận Mỹ, Tây Ninh (Long An cũ)) | Mã `GLN-13` (`CHAR(13)`) | Mod-10 |
 | :---: | :---: | :---: | :--- | :---: | :---: |
-| **Plant** | `VN01` | — | Tổ hợp Chế biến Thanh long Long Châu — xã Thuận Mỹ, Châu Thành, Long An | `8936012349009` | `TRUE` |
+| **Plant** | `VN01` | — | Tổ hợp Chế biến Thanh long Long Châu — xã Thuận Mỹ, tỉnh Tây Ninh (Long An cũ) | `8936012349009` | `TRUE` |
 | **SLoc** | `VN01` | `SL01` | Cụm Tiếp nhận, Sơ chế & Kho mát Thuận Mỹ | `8936012349016` | `TRUE` |
 | **SLoc** | `VN01` | `SL02` | Khu Chế biến sâu & Kho thành phẩm HACCP Thuận Mỹ | `8936012349023` | `TRUE` |
 
@@ -23,18 +23,18 @@ Toàn bộ danh mục dữ liệu chủ dưới đây sử dụng tiền tố do
 
 | Mã NCC (`LIFNR`) | Tên Nhà cung cấp | Địa bàn | Mã `GLN-13` (`CHAR(13)`) | Chứng nhận (`Z_CERT_STD`) | Mã vùng trồng (`Z_PUC_CODE`) | Mod-10 |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| `SUP-LA-001` | HTX Thanh long Thuận Mỹ | Xã Thuận Mỹ, Châu Thành, Long An | `8936021010013` | `GlobalGAP` | `VN-LAOT-0045` | `TRUE` |
-| `SUP-LA-002` | Nông trại Thanh long Dương Xuân Hội | Xã Dương Xuân Hội, Châu Thành, Long An | `8936021020012` | `VietGAP` | `VN-LAOT-0112` | `TRUE` |
-| `SUP-LA-003` | Tổ hợp tác Thanh long Tầm Vu | Thị trấn Tầm Vu, Châu Thành, Long An | `8936021030011` | `GlobalGAP` | `VN-LAOT-0208` | `TRUE` |
+| `SUP-LA-001` | HTX Thanh long Thuận Mỹ | Xã Thuận Mỹ, tỉnh Tây Ninh (Long An cũ) | `8936021010013` | `GlobalGAP` | `VN-LAOT-0045` | `TRUE` |
+| `SUP-LA-002` | Nông trại Thanh long An Lục Long (Dương Xuân Hội cũ) | Xã An Lục Long, Tỉnh Tây Ninh (xã Dương Xuân Hội, huyện Châu Thành, Long An cũ) | `8936021020012` | `VietGAP` | `VN-LAOT-0112` | `TRUE` |
+| `SUP-LA-003` | Tổ hợp tác Thanh long Tầm Vu | Xã Tầm Vu, Tỉnh Tây Ninh (Long An cũ) | `8936021030011` | `GlobalGAP` | `VN-LAOT-0208` | `TRUE` |
 
 ### 1.3. Khách hàng / Nhà phân phối (`KNA1` — 4 Đối tác phân phối)
 
 | Mã KH (`KUNNR`) | Tên Khách hàng / Nhà phân phối | Khu vực giao hàng | Mã `GLN-13` (`CHAR(13)`) | Mod-10 |
 | :---: | :--- | :--- | :---: | :---: |
-| `CUS-VN-001` | Hệ thống Siêu thị Xanh Miền Nam | Quận 7, TP. Hồ Chí Minh | `8936032010019` | `TRUE` |
-| `CUS-VN-002` | Chuỗi Thực phẩm Sạch Bách Hóa Việt | Quận Bình Thạnh, TP. Hồ Chí Minh | `8936032020018` | `TRUE` |
-| `CUS-VN-003` | Công ty TNHH Phân phối Nông sản Hà Nội | Quận Long Biên, TP. Hà Nội | `8936032030017` | `TRUE` |
-| `CUS-VN-004` | Công ty Xuất nhập khẩu Nông sản Mekong | Cảng Cát Lái, TP. Thủ Đức, TP. HCM | `8936032040016` | `TRUE` |
+| `CUS-VN-001` | Hệ thống Siêu thị Xanh Miền Nam | Phường Tân Mỹ, TP. Hồ Chí Minh (Quận 7 cũ) | `8936032010019` | `TRUE` |
+| `CUS-VN-002` | Chuỗi Thực phẩm Sạch Bách Hóa Việt | Phường Bình Thạnh, TP. Hồ Chí Minh (Quận Bình Thạnh cũ) | `8936032020018` | `TRUE` |
+| `CUS-VN-003` | Công ty TNHH Phân phối Nông sản Hà Nội | Phường Long Biên, TP. Hà Nội (Quận Long Biên cũ) | `8936032030017` | `TRUE` |
+| `CUS-VN-004` | Công ty Xuất nhập khẩu Nông sản Mekong | Cảng Cát Lái, Phường Cát Lái, TP. Hồ Chí Minh (TP. Thủ Đức cũ) | `8936032040016` | `TRUE` |
 
 ### 1.4. Nguyên liệu tươi (`ROH` — 2 Nguyên liệu chính theo dõi Batch Genealogy & Mass Balance)
 
@@ -106,7 +106,7 @@ Toàn bộ danh mục dữ liệu chủ dưới đây sử dụng tiền tố do
 | `lgort` | `VARCHAR(10)` | **PK** *(rỗng `''` cho cấp Plant)* | `T001L-LGORT` | Mã Kho (`SL01`, `SL02`, hoặc `''` cấp Plant) |
 | `loc_name` | `VARCHAR(200)` | `NOT NULL` | `T001W-NAME1` / `T001L-LGOBE` | Tên địa điểm (Public — Trường #3 NĐ 37) |
 | `loc_type` | `VARCHAR(20)` | `NOT NULL` | — | `PLANT` hoặc `SLOC` |
-| `address` | `VARCHAR(300)` | `NOT NULL` | `ADRC` | Địa chỉ Tổ hợp Thuận Mỹ, Châu Thành, Long An |
+| `address` | `VARCHAR(300)` | `NOT NULL` | `ADRC` | Địa chỉ Tổ hợp Thuận Mỹ, Tây Ninh (Long An cũ) |
 
 ### 2.5. `staging.stg_bp` — Business Partners (`LFA1` / `KNA1` / `BUT000`)
 | Cột PostgreSQL | Kiểu dữ liệu | Khóa / Ràng buộc | Trường SAP gốc | Ghi chú DQ / Privacy |
@@ -114,7 +114,7 @@ Toàn bộ danh mục dữ liệu chủ dưới đây sử dụng tiền tố do
 | `partner_code` | `VARCHAR(20)` | **PK** | `LFA1-LIFNR` / `KNA1-KUNNR` | `SUP-LA-001..003`, `CUS-VN-001..004` |
 | `partner_type` | `VARCHAR(20)` | **PK** | `BUT000-RLTYP` | `SUPPLIER` hoặc `CUSTOMER` |
 | `partner_name` | `VARCHAR(200)` | `NOT NULL` | `NAME1` | Tên đối tác (Internal/Regulator) |
-| `region` | `VARCHAR(100)` | `NOT NULL` | `REGIO` | Tỉnh/Thành phố (Long An, TP.HCM, Hà Nội) |
+| `region` | `VARCHAR(100)` | `NOT NULL` | `REGIO` | Tỉnh/Thành phố (Tây Ninh (Long An cũ), TP.HCM, Hà Nội) |
 | `address` | `VARCHAR(300)` | `NOT NULL` | `STRAS` | Địa chỉ đối tác |
 
 ### 2.6. `staging.stg_mch1` — Batch Master (`MCH1` / `MCHA`)

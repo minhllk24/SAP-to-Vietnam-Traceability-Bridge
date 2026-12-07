@@ -2,7 +2,7 @@
 
 **Mã tài liệu:** `DOC-P1-05`  
 **Phiên bản:** 1.0 (Hoàn tất Phase 1 — Discovery & Business Analysis)  
-**Phạm vi:** Tổ hợp Chế biến Thanh long Long Châu — Plant `VN01` (`SL01` & `SL02`), xã Thuận Mỹ, huyện Châu Thành, tỉnh Long An  
+**Phạm vi:** Tổ hợp Chế biến Thanh long Long Châu — Plant `VN01` (`SL01` & `SL02`), xã Thuận Mỹ, tỉnh Tây Ninh (Long An cũ)  
 **Chuẩn thiết kế:** SAP Functional Specification / Interface WRICEF & Clean Core Side-by-Side Architecture
 
 ---

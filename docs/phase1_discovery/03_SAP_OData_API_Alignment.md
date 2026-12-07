@@ -14,7 +14,7 @@ Theo chiến lược **Zero-Cost Professional Alignment** đã xác lập trong 
 - **Nguyên lý Clean Core (Side-by-Side):** Giữ sạch hoàn toàn lõi SAP S/4HANA (không viết Z-code can thiệp vào bảng chuẩn `MARA`, `MCH1`, `MATDOC`). Mọi logic chuẩn hóa GS1 (`GTIN`, `GLN`, `SSCC`), kiểm soát chất lượng dữ liệu (**Data Quality Gates**), dựng phả hệ lô đa cấp (**Batch Genealogy**) và đẩy API sang hệ sinh thái TXNG Việt Nam đều chạy độc lập tại lớp **SAP-to-Vietnam Traceability Bridge**.
 - **Giá trị chuyển giao sang dự án thực tế (WRICEF Interface FS):** Khi triển khai thực tế trên doanh nghiệp có **SAP BTP Integration Suite (Cloud Integration)**, đội kỹ thuật chỉ cần cấu hình *OData Adapter* đọc trực tiếp 3 API chuẩn dưới đây (cùng `API_BUSINESS_PARTNER` và `API_HANDLING_UNIT_SRV`) và giữ nguyên toàn bộ đặc tả **Field Mapping**, **DQ Rules**, **Canonical Model** và **CTE Event Mapping** của PoC.
 - **Quy ước tổ chức áp dụng trong các ví dụ:**
-  - Plant: `VN01` (Tổ hợp Chế biến Thanh long Long Châu — xã Thuận Mỹ, huyện Châu Thành, Long An).
+  - Plant: `VN01` (Tổ hợp Chế biến Thanh long Long Châu — xã Thuận Mỹ, tỉnh Tây Ninh *(Long An cũ)*).
   - Storage Location: `SL01` (Cụm Tiếp nhận, Sơ chế & Kho mát Thuận Mỹ) và `SL02` (Khu Chế biến sâu & Kho thành phẩm HACCP Thuận Mỹ).
 
 ---

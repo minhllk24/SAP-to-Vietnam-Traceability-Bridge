@@ -1,10 +1,10 @@
-<mxfile host="app.diagrams.net" agent="SAP-to-Vietnam-Traceability-Bridge">
+<mxfile host="Electron" agent="SAP-to-Vietnam-Traceability-Bridge">
   <diagram id="bpmn-e2e-dragonfruit" name="BPMN 2.0 E2E Traceability">
-    <mxGraphModel dx="1294" dy="829" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2600" pageHeight="1340" math="0" shadow="0">
+    <mxGraphModel dx="1319" dy="1020" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2600" pageHeight="1340" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title_banner" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B365D;strokeColor=#1B365D;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;" value="&lt;b&gt;SAP-TO-VIETNAM TRACEABILITY BRIDGE — QUY TRÌNH END-TO-END CHẾ BIẾN THANH LONG SẤY (BPMN 2.0)&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Plant VN01 (Tổ hợp Thuận Mỹ, Long An) | SLoc: SL01 (Tiếp nhận/Sơ chế) &amp;amp; SL02 (Chế biến/Kho TP HACCP) | Clean Core Side-by-Side Architecture&lt;/font&gt;" vertex="1">
+        <mxCell id="title_banner" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B365D;strokeColor=#1B365D;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;" value="&lt;b&gt;SAP-TO-VIETNAM TRACEABILITY BRIDGE — QUY TRÌNH END-TO-END CHẾ BIẾN THANH LONG SẤY (BPMN 2.0)&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Plant VN01 (Tổ hợp Thuận Mỹ, Tây Ninh (Long An cũ)) | SLoc: SL01 (Tiếp nhận/Sơ chế) &amp;amp; SL02 (Chế biến/Kho TP HACCP) | Clean Core Side-by-Side Architecture&lt;/font&gt;" vertex="1">
           <mxGeometry height="46" width="2520" x="40" y="12" as="geometry" />
         </mxCell>
         <mxCell id="lane1" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=55;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=1.5;fontColor=#1B365D;fontSize=11;collapsible=0;" value="&lt;b&gt;Lane 1: Nhà cung cấp&lt;/b&gt;&lt;br/&gt;(Supplier - GLN)" vertex="1">
@@ -16,7 +16,7 @@
         <mxCell id="n1_1" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontColor=#1A1A1A;fontSize=11;" value="&lt;b&gt;Thu hoạch &amp;amp; Giao thanh long tươi&lt;/b&gt;&lt;br/&gt;(VietGAP / GlobalGAP, Mã vùng trồng PUC,&lt;br/&gt;Lô nhà vườn BatchBySupplier)" vertex="1">
           <mxGeometry height="76" width="230" x="175" y="32" as="geometry" />
         </mxCell>
-        <mxCell id="legend_box" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF7;strokeColor=#D9A441;strokeWidth=1.2;fontColor=#1A1A1A;fontSize=10;align=left;spacingLeft=10;spacingRight=8;" value="&lt;b&gt;CHÚ THÍCH BPMN 2.0 &amp;amp; MÃ ĐỊNH DANH&lt;/b&gt;&lt;br/&gt;• Khối viền &lt;font color=&quot;#1B365D&quot;&gt;&lt;b&gt;Xanh Navy (#1B365D)&lt;/b&gt;&lt;/font&gt;: Nghiệp vụ SAP S/4HANA &amp;amp; Core Engine | Khối viền &lt;font color=&quot;#B47B14&quot;&gt;&lt;b&gt;Vàng Hổ phách (#D9A441)&lt;/b&gt;&lt;/font&gt;: Cổng kiểm soát DQ / HTTP Gateway &amp;amp; Recall&lt;br/&gt;• Nét liền (━━▶): Luồng nghiệp vụ / vật lý (Sequence Flow) | Nét đứt (┄┄▷): Giao tiếp dữ liệu / API (Message Flow)&lt;br/&gt;• &lt;b&gt;GTIN-13/14&lt;/b&gt;: Master Data (MARA/MEAN) | &lt;b&gt;SSCC-18&lt;/b&gt;: Handling Unit giao dịch (VEKP-EXIDV) | &lt;b&gt;Mass Balance&lt;/b&gt;: 2 NL tươi (Đỏ/Trắng)" vertex="1">
+        <mxCell id="legend_box" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDF7;strokeColor=#D9A441;strokeWidth=1.2;fontColor=#1A1A1A;fontSize=11;align=left;spacingLeft=10;spacingRight=8;" value="&lt;b&gt;CHÚ THÍCH BPMN 2.0 &amp;amp; MÃ ĐỊNH DANH&lt;/b&gt;&lt;br&gt;• Khối viền &lt;font color=&quot;#1B365D&quot;&gt;&lt;b&gt;Xanh Navy (#1B365D)&lt;/b&gt;&lt;/font&gt;: Nghiệp vụ SAP S/4HANA &amp;amp; Core Engine | Khối viền &lt;font color=&quot;#B47B14&quot;&gt;&lt;b&gt;Vàng Hổ phách (#D9A441)&lt;/b&gt;&lt;/font&gt;: Cổng kiểm soát DQ / HTTP Gateway &amp;amp; Recall&lt;br&gt;• Nét liền (━━▶): Luồng nghiệp vụ / vật lý (Sequence Flow) | Nét đứt (┄┄▷): Giao tiếp dữ liệu / API (Message Flow)&lt;br&gt;• &lt;b&gt;GTIN-13/14&lt;/b&gt;: Master Data (MARA/MEAN) | &lt;b&gt;SSCC-18&lt;/b&gt;: Handling Unit giao dịch (VEKP-EXIDV) | &lt;b&gt;Mass Balance&lt;/b&gt;: 2 NL tươi (Đỏ/Trắng)" vertex="1">
           <mxGeometry height="104" width="820" x="1670" y="18" as="geometry" />
         </mxCell>
         <mxCell id="lane2" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=55;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontColor=#1B365D;fontSize=11;collapsible=0;" value="&lt;b&gt;Lane 2: Mua hàng &amp;amp; Kho vận&lt;/b&gt;&lt;br/&gt;SAP MM / WM (VN01)" vertex="1">
@@ -55,10 +55,10 @@
         <mxCell id="n4_2" parent="lane4" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFFFF;strokeColor=#1B365D;strokeWidth=1.5;fontColor=#1A1A1A;fontSize=11;" value="&lt;b&gt;6. Xuất tiêu hao NL tươi (SL02)&lt;/b&gt;&lt;br/&gt;MIGO Mvt &lt;b&gt;261&lt;/b&gt; / MATDOC&lt;br/&gt;(2 NL chính; hỗ trợ Gộp lô N→1)" vertex="1">
           <mxGeometry height="76" width="205" x="945" y="70" as="geometry" />
         </mxCell>
-        <mxCell id="n4_3" parent="lane4" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#1B365D;strokeWidth=1.5;fontColor=#1A1A1A;fontSize=10;" value="&lt;b&gt;7. Thực thi 11 Operations chế biến thanh long sấy&lt;/b&gt;&lt;br/&gt;Rửa → Phân loại → Bóc vỏ → Cắt lát 5–7 mm → Chần → Ngâm K2S2O5 3g/l + VitC 0.15%&lt;br/&gt;→ Để ráo → Sấy lạnh Heat Pump (50–70°C, 10–15h, ẩm &amp;lt;15%) → Túi nhôm hút chân không&lt;br/&gt;→ Dán nhãn &amp;amp; kiểm tra mã QR (Camera AI) &lt;i&gt;[Phụ gia/túi = Bulk non-batch]&lt;/i&gt;" vertex="1">
+        <mxCell id="n4_3" parent="lane4" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#1B365D;strokeWidth=1.5;fontColor=#1A1A1A;fontSize=11;" value="&lt;b&gt;7. Thực thi 10 Operations chế biến thanh long sấy&lt;/b&gt;&lt;br&gt;Rửa → Phân loại → Bóc vỏ → Cắt lát 5–7 mm → Chần →&amp;nbsp;Để ráo → Sấy lạnh Heat Pump (50–70°C, 10–15h, ẩm &amp;lt;15%) → Túi nhôm hút chân không&lt;br&gt;→ Dán nhãn &amp;amp; kiểm tra mã QR (Camera AI) &lt;i&gt;[Phụ gia/túi = Bulk non-batch]&lt;/i&gt;" vertex="1">
           <mxGeometry height="102" width="320" x="1195" y="16" as="geometry" />
         </mxCell>
-        <mxCell id="n4_4" parent="lane4" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFBF0;strokeColor=#D9A441;strokeWidth=1.5;fontColor=#1A1A1A;fontSize=10;" value="&lt;b&gt;7b. Ghi nhận 2 loại Hao hụt (Mass Balance)&lt;/b&gt;&lt;br/&gt;• Phế phẩm vật lý (quả dập, vỏ gọt bỏ): Mvt &lt;b&gt;551&lt;/b&gt;&lt;br/&gt;• Hao hụt bay hơi ẩm khi sấy: Process Loss" vertex="1">
+        <mxCell id="n4_4" parent="lane4" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFBF0;strokeColor=#D9A441;strokeWidth=1.5;fontColor=#1A1A1A;fontSize=11;" value="&lt;b&gt;7b. Ghi nhận 2 loại Hao hụt (Mass Balance)&lt;/b&gt;&lt;br&gt;• Phế phẩm vật lý (quả dập, vỏ gọt bỏ): Mvt &lt;b&gt;551&lt;/b&gt;&lt;br&gt;• Hao hụt bay hơi ẩm khi sấy: Process Loss" vertex="1">
           <mxGeometry height="68" width="320" x="1195" y="136" as="geometry" />
         </mxCell>
         <mxCell id="n4_5" parent="lane4" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFFFF;strokeColor=#1B365D;strokeWidth=1.5;fontColor=#1A1A1A;fontSize=11;" value="&lt;b&gt;8. Nhập kho Thành phẩm (SL02)&lt;/b&gt;&lt;br/&gt;MIGO Mvt &lt;b&gt;101&lt;/b&gt; / MATDOC (Gói 250g/500g)&lt;br/&gt;Tạo Finished Batch (Tách lô 1→N / Gộp lô)" vertex="1">
@@ -67,22 +67,22 @@
         <mxCell id="lane5" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=55;fillColor=#F4F6F9;strokeColor=#1B365D;strokeWidth=2;fontColor=#1B365D;fontSize=11;collapsible=0;" value="&lt;b&gt;Lane 5: Traceability Bridge&lt;/b&gt;&lt;br/&gt;(Clean Core Layer)" vertex="1">
           <mxGeometry height="310" width="2520" x="40" y="770" as="geometry" />
         </mxCell>
-        <mxCell id="d5_1" parent="lane5" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#1B365D;strokeWidth=1.8;fontColor=#1B365D;fontSize=10;" value="&lt;b&gt;PostgreSQL Staging&lt;/b&gt;&lt;br/&gt;(MARA, MEAN, MCH1,&lt;br/&gt;AUSP, MATDOC, AFKO,&lt;br/&gt;LIKP, VEKP)" vertex="1">
+        <mxCell id="d5_1" parent="lane5" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#1B365D;strokeWidth=1.8;fontColor=#1B365D;fontSize=11;" value="&lt;b&gt;PostgreSQL Staging&lt;/b&gt;&lt;br&gt;(MARA, MEAN, MCH1,&lt;br&gt;AUSP, MATDOC, AFKO,&lt;br&gt;LIKP, VEKP)" vertex="1">
           <mxGeometry height="96" width="185" x="430" y="100" as="geometry" />
         </mxCell>
-        <mxCell id="g5_1" parent="lane5" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E7;strokeColor=#D9A441;strokeWidth=2.2;fontColor=#1B365D;fontSize=10;" value="&lt;b&gt;X&lt;/b&gt;&lt;br/&gt;DQ Gate&lt;br/&gt;Pass?" vertex="1">
+        <mxCell id="g5_1" parent="lane5" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E7;strokeColor=#D9A441;strokeWidth=2.2;fontColor=#1B365D;fontSize=11;" value="&lt;b&gt;X&lt;/b&gt;&lt;br&gt;DQ Gate&lt;br&gt;Pass?" vertex="1">
           <mxGeometry height="76" width="76" x="690" y="110" as="geometry" />
         </mxCell>
-        <mxCell id="d5_2" parent="lane5" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFBF0;strokeColor=#D9A441;strokeWidth=2;fontColor=#7C4D00;fontSize=10;" value="&lt;b&gt;dq_exceptions&lt;/b&gt;&lt;br/&gt;(Chặn 100% lỗi cài cắm;&lt;br/&gt;Báo Data Steward)" vertex="1">
+        <mxCell id="d5_2" parent="lane5" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFBF0;strokeColor=#D9A441;strokeWidth=2;fontColor=#7C4D00;fontSize=11;" value="&lt;b&gt;dq_exceptions&lt;/b&gt;&lt;br&gt;(Chặn 100% lỗi cài cắm;&lt;br&gt;Báo Data Steward)" vertex="1">
           <mxGeometry height="76" width="180" x="638" y="218" as="geometry" />
         </mxCell>
-        <mxCell id="n5_1" parent="lane5" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFFFF;strokeColor=#1B365D;strokeWidth=1.8;fontColor=#1A1A1A;fontSize=10;" value="&lt;b&gt;Event Mapper &amp;amp; Genealogy Engine&lt;/b&gt;&lt;br/&gt;• Gom 261+101+551 → Transformation CTE&lt;br/&gt;• Sinh đủ 5 loại CTE/KDE chuẩn TCVN 12850&lt;br/&gt;• Phả hệ N-N (WITH RECURSIVE) &amp;amp; Mass Balance = 0%" vertex="1">
+        <mxCell id="n5_1" parent="lane5" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFFFF;strokeColor=#1B365D;strokeWidth=1.8;fontColor=#1A1A1A;fontSize=11;" value="&lt;b&gt;Event Mapper &amp;amp; Genealogy Engine&lt;/b&gt;&lt;br&gt;• Gom 261+101+551 → Transformation CTE&lt;br&gt;• Sinh đủ 5 loại CTE/KDE chuẩn TCVN 12850&lt;br&gt;• Phả hệ N-N (WITH RECURSIVE) &amp;amp; Mass Balance = 0%" vertex="1">
           <mxGeometry height="92" width="265" x="850" y="102" as="geometry" />
         </mxCell>
         <mxCell id="d5_3" parent="lane5" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#1B365D;strokeWidth=1.8;fontColor=#1B365D;fontSize=10;" value="&lt;b&gt;Canonical Traceability DB&lt;/b&gt;&lt;br/&gt;Tách Công khai (7 trường)&lt;br/&gt;vs Nhạy cảm (9 trường)" vertex="1">
           <mxGeometry height="96" width="190" x="1185" y="100" as="geometry" />
         </mxCell>
-        <mxCell id="n5_5" parent="lane5" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFF8E7;strokeColor=#D9A441;strokeWidth=2;fontColor=#1B365D;fontSize=10;" value="&lt;b&gt;Mock Recall Trigger&lt;/b&gt;&lt;br/&gt;Truy ngược/xuôi phả hệ lô + Mass Balance&lt;br/&gt;→ Phát cảnh báo thu hồi (NĐ 37 Đ.52–53)" vertex="1">
+        <mxCell id="n5_5" parent="lane5" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFF8E7;strokeColor=#D9A441;strokeWidth=2;fontColor=#1B365D;fontSize=11;" value="&lt;b&gt;Mock Recall Trigger&lt;/b&gt;&lt;br&gt;Truy ngược/xuôi phả hệ lô + Mass Balance&lt;br&gt;→ Phát cảnh báo thu hồi (NĐ 37 Đ.52–53)" vertex="1">
           <mxGeometry height="70" width="240" x="1160" y="222" as="geometry" />
         </mxCell>
         <mxCell id="n5_2" parent="lane5" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFFFF;strokeColor=#1B365D;strokeWidth=1.8;fontColor=#1A1A1A;fontSize=10;" value="&lt;b&gt;Integration Adapter Client&lt;/b&gt;&lt;br/&gt;Sinh Idempotency Key,&lt;br/&gt;Lọc trường nhạy cảm &amp;amp; Đẩy API" vertex="1">
@@ -94,10 +94,10 @@
         <mxCell id="n5_4" parent="lane5" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFBF0;strokeColor=#D9A441;strokeWidth=1.6;fontColor=#1A1A1A;fontSize=10;" value="&lt;b&gt;Idempotency Skip (409)&lt;/b&gt;&lt;br/&gt;Chặn trùng lặp sự kiện" vertex="1">
           <mxGeometry height="58" width="176" x="1670" y="16" as="geometry" />
         </mxCell>
-        <mxCell id="n5_3" parent="lane5" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFBF0;strokeColor=#D9A441;strokeWidth=1.6;fontColor=#1A1A1A;fontSize=10;" value="&lt;b&gt;Retry Queue (503)&lt;/b&gt;&lt;br/&gt;Tự động thử lại khi phục hồi" vertex="1">
+        <mxCell id="n5_3" parent="lane5" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFFBF0;strokeColor=#D9A441;strokeWidth=1.6;fontColor=#1A1A1A;fontSize=11;" value="&lt;b&gt;Retry Queue (503)&lt;/b&gt;&lt;br&gt;Tự động thử lại khi phục hồi" vertex="1">
           <mxGeometry height="62" width="176" x="1670" y="212" as="geometry" />
         </mxCell>
-        <mxCell id="d5_4" parent="lane5" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#1B365D;strokeWidth=1.8;fontColor=#1B365D;fontSize=10;" value="&lt;b&gt;integration_audit_log&lt;/b&gt;&lt;br/&gt;Lưu mã UID &amp;amp; Nhật ký&lt;br/&gt;(&gt;= 12 tháng sau HSD)" vertex="1">
+        <mxCell id="d5_4" parent="lane5" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#1B365D;strokeWidth=1.8;fontColor=#1B365D;fontSize=11;" value="&lt;b&gt;integration_audit_log&lt;/b&gt;&lt;br&gt;Lưu mã UID &amp;amp; Nhật ký&lt;br&gt;(&amp;gt;= 12 tháng sau HSD)" vertex="1">
           <mxGeometry height="96" width="185" x="1925" y="100" as="geometry" />
         </mxCell>
         <mxCell id="lane6" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=55;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;fontColor=#1B365D;fontSize=11;collapsible=0;" value="&lt;b&gt;Lane 6: TXNG Quốc gia&lt;/b&gt;&lt;br/&gt;&amp;amp; Khách hàng" vertex="1">
@@ -121,20 +121,41 @@
         <mxCell id="e_s_1" edge="1" parent="1" source="start1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;" target="n1_1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_po_sup" edge="1" parent="1" source="n2_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;strokeColor=#1B365D;strokeWidth=1.4;endArrow=open;endFill=0;startArrow=oval;startFill=0;fontSize=10;fontColor=#1B365D;" target="n1_1" value="Gửi PO">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_po_sup" edge="1" parent="1" source="n2_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;strokeColor=#1B365D;strokeWidth=1.4;endArrow=open;endFill=0;startArrow=oval;startFill=0;fontSize=11;fontColor=#1B365D;" target="n1_1" value="Gửi PO">
+          <mxGeometry relative="1" x="-0.2414" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="310" y="200" />
+              <mxPoint x="310" y="200" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="e_1_2" edge="1" parent="1" source="n1_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=10;" target="n2_2" value="Giao NL tươi">
+        <mxCell id="e_1_2" edge="1" parent="1" source="n1_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;" target="n2_2" value="Giao NL tươi">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_2_3" edge="1" parent="1" source="n2_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;" target="n3_1">
-          <mxGeometry relative="1" as="geometry" />
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="567.5" y="410" />
+              <mxPoint x="567.5" y="410" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="e_3_4" edge="1" parent="1" source="n3_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=10;" target="n2_3" value="Đạt QA">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_3_4" edge="1" parent="1" source="n3_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;" target="n2_3" value="Đạt QA">
+          <mxGeometry relative="1" x="-0.4444" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="890" y="473" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="e_4_5" edge="1" parent="1" source="n2_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;" target="n4_1">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_4_5" edge="1" parent="1" source="n2_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;jumpStyle=arc;" target="n4_1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="837.5" y="550" />
+              <mxPoint x="837.5" y="550" />
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="e_5_6" edge="1" parent="1" source="n4_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;" target="n4_2">
           <mxGeometry relative="1" as="geometry" />
@@ -148,28 +169,28 @@
         <mxCell id="e_7_8" edge="1" parent="1" source="n4_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;" target="n4_5">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_7b_8" edge="1" parent="1" source="n4_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=4 3;strokeColor=#D9A441;strokeWidth=1.4;endArrow=block;endFill=1;fontSize=9;fontColor=#8A5A00;" target="n4_5" value="Mass Balance">
+        <mxCell id="e_7b_8" edge="1" parent="1" source="n4_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=4 3;strokeColor=#D9A441;strokeWidth=1.4;endArrow=block;endFill=1;fontSize=11;fontColor=#8A5A00;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="n4_5" value="Mass Balance">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_8_8b" edge="1" parent="1" source="n4_5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;" target="n3_2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_8b_9" edge="1" parent="1" source="n3_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=10;" target="n2_4" value="Release FG">
+        <mxCell id="e_8b_9" edge="1" parent="1" source="n3_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;" target="n2_4" value="Release FG">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_9_10" edge="1" parent="1" source="n2_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;" target="n2_5">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_10_kh" edge="1" parent="1" source="n2_5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=10;" target="n6_4" value="Giao hàng + SSCC">
+        <mxCell id="e_10_kh" edge="1" parent="1" source="n2_5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;" target="n6_4" value="Giao hàng + SSCC">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_kh_end" edge="1" parent="1" source="n6_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endFill=1;" target="end1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="m_sap_stg_1" edge="1" parent="1" source="n3_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;strokeColor=#1B365D;strokeWidth=1.5;endArrow=open;endFill=0;startArrow=oval;startFill=0;fontSize=10;fontColor=#1B365D;" target="d5_1" value="OData / Staging Sync (Mvt 101, QA, 311)">
+        <mxCell id="m_sap_stg_1" edge="1" parent="1" source="n3_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;strokeColor=#1B365D;strokeWidth=1.5;endArrow=open;endFill=0;startArrow=oval;startFill=0;fontSize=11;fontColor=#1B365D;" target="d5_1" value="OData / Staging Sync (Mvt 101, QA, 311)">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="m_sap_stg_2" edge="1" parent="1" source="n4_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;strokeColor=#1B365D;strokeWidth=1.5;endArrow=open;endFill=0;startArrow=oval;startFill=0;fontSize=10;fontColor=#1B365D;" target="d5_1" value="Sync PP/WM (261, 551, 101, HU SSCC, 601)">
+        <mxCell id="m_sap_stg_2" edge="1" parent="1" source="n4_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;strokeColor=#1B365D;strokeWidth=1.5;endArrow=open;endFill=0;startArrow=oval;startFill=0;fontSize=11;fontColor=#1B365D;" target="d5_1" value="Sync PP/WM (261, 551, 101, HU SSCC, 601)">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1047" y="750" />
@@ -183,7 +204,7 @@
         <mxCell id="e_g1_fail" edge="1" parent="1" source="g5_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B45309;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontStyle=1;fontColor=#B45309;" target="d5_2" value="FAIL">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_g1_pass" edge="1" parent="1" source="g5_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1B365D;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontStyle=1;fontColor=#1B365D;" target="n5_1" value="PASS">
+        <mxCell id="e_g1_pass" edge="1" parent="1" source="g5_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1B365D;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#1B365D;" target="n5_1" value="PASS">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_n1_d3" edge="1" parent="1" source="n5_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1B365D;strokeWidth=1.5;endArrow=block;endFill=1;" target="d5_3">
@@ -195,10 +216,10 @@
         <mxCell id="e_n2_g2" edge="1" parent="1" source="n5_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1B365D;strokeWidth=1.5;endArrow=block;endFill=1;" target="g5_2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_g2_200" edge="1" parent="1" source="g5_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1B365D;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=10;fontStyle=1;fontColor=#1B365D;" target="d5_4" value="200 / 201 OK">
+        <mxCell id="e_g2_200" edge="1" parent="1" source="g5_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1B365D;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#1B365D;" target="d5_4" value="200 / 201 OK">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_g2_409" edge="1" parent="1" source="g5_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D9A441;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=10;fontStyle=1;fontColor=#8A5A00;" target="n5_4" value="409 Conflict">
+        <mxCell id="e_g2_409" edge="1" parent="1" source="g5_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D9A441;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontColor=#8A5A00;" target="n5_4" value="409 Conflict">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_409_log" edge="1" parent="1" source="n5_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D9A441;strokeWidth=1.4;endArrow=block;endFill=1;" target="d5_4">
@@ -207,20 +228,20 @@
         <mxCell id="e_g2_503" edge="1" parent="1" source="g5_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D9A441;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=10;fontStyle=1;fontColor=#8A5A00;" target="n5_3" value="503 Error">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_503_retry" edge="1" parent="1" source="n5_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=4 3;strokeColor=#D9A441;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=9;fontColor=#8A5A00;" target="n5_2" value="Auto-Retry">
+        <mxCell id="e_503_retry" edge="1" parent="1" source="n5_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=4 3;strokeColor=#D9A441;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#8A5A00;" target="n5_2" value="Auto-Retry">
           <mxGeometry relative="1" x="0.1361" as="geometry">
             <Array as="points">
-              <mxPoint x="1610" y="1025" />
+              <mxPoint x="1620" y="1025" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e_d3_recall" edge="1" parent="1" source="d5_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D9A441;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontStyle=1;fontColor=#8A5A00;" target="n5_5" value="Sự cố CL">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="m_api_vnpc" edge="1" parent="1" source="n5_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;strokeColor=#1B365D;strokeWidth=1.5;endArrow=open;endFill=0;startArrow=oval;startFill=0;fontSize=10;fontColor=#1B365D;" target="n6_1" value="POST 7 trường công khai">
+        <mxCell id="m_api_vnpc" edge="1" parent="1" source="n5_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;strokeColor=#1B365D;strokeWidth=1.5;endArrow=open;endFill=0;startArrow=oval;startFill=0;fontSize=11;fontColor=#1B365D;" target="n6_1" value="POST 7 trường công khai">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="m_api_txng" edge="1" parent="1" source="n5_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;strokeColor=#1B365D;strokeWidth=1.5;endArrow=open;endFill=0;startArrow=oval;startFill=0;fontSize=10;fontColor=#1B365D;" target="n6_2" value="POST CTE / KDE">
+        <mxCell id="m_api_txng" edge="1" parent="1" source="n5_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;strokeColor=#1B365D;strokeWidth=1.5;endArrow=open;endFill=0;startArrow=oval;startFill=0;fontSize=11;fontColor=#1B365D;" target="n6_2" value="POST CTE / KDE">
           <mxGeometry relative="1" x="0.0286" as="geometry">
             <mxPoint as="offset" />
             <Array as="points">
@@ -229,7 +250,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="m_txng_uid" edge="1" parent="1" source="n6_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;strokeColor=#1B365D;strokeWidth=1.5;endArrow=open;endFill=0;startArrow=oval;startFill=0;fontSize=10;fontColor=#1B365D;" target="d5_4" value="Trả UID GS1 Digital Link">
+        <mxCell id="m_txng_uid" edge="1" parent="1" source="n6_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;strokeColor=#1B365D;strokeWidth=1.5;endArrow=open;endFill=0;startArrow=oval;startFill=0;fontSize=11;fontColor=#1B365D;" target="d5_4" value="Trả UID GS1 Digital Link">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="2057" y="1173" />
@@ -239,7 +260,7 @@
         <mxCell id="m_recall_label" edge="1" parent="1" source="n5_5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=4 3;strokeColor=#D9A441;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontStyle=1;fontColor=#8A5A00;" target="n6_3" value="POST /recall-alert">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_txng_label" edge="1" parent="1" source="n6_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;strokeColor=#334155;strokeWidth=1.3;endArrow=open;endFill=0;fontSize=9;" target="n6_3" value="Đồng bộ nhãn">
+        <mxCell id="e_txng_label" edge="1" parent="1" source="n6_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;strokeColor=#334155;strokeWidth=1.3;endArrow=open;endFill=0;fontSize=11;" target="n6_3" value="Đồng bộ nhãn">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1867" y="1245" />

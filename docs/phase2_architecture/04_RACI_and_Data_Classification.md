@@ -42,8 +42,8 @@
 | :---: | :--- | :--- | :--- |
 | **Trường #1** | `product_name`, `pack_spec`, `net_weight_kg` | `stg_mara` → `can_batches` | Tên thành phẩm thanh long sấy & quy cách gói/thùng |
 | **Trường #2** | `gtin_14`, `batch_ai10`, `uid_digital_link` | `can_batches`, `int_audit_log` | `GTIN-13/14` chuẩn 14 ký tự + `AI 10` + URL UID GS1 Digital Link |
-| **Trường #3** | `producer_name`, `producer_address`, `producer_gln` | `xref_location_gln` (`VN01`) | Tổ hợp Chế biến Thanh long Long Châu — Thuận Mỹ, Long An |
-| **Trường #4** | `origin_province`, `puc_codes` *(danh sách PUC nguồn)* | `can_batches` *(qua `WITH RECURSIVE`)* | Xuất xứ Long An + Mã số vùng trồng `Z_PUC_CODE` (hỗ trợ Gộp lô nhiều PUC) |
+| **Trường #3** | `producer_name`, `producer_address`, `producer_gln` | `xref_location_gln` (`VN01`) | Tổ hợp Chế biến Thanh long Long Châu — Thuận Mỹ, Tây Ninh (Long An cũ) |
+| **Trường #4** | `origin_province`, `puc_codes` *(danh sách PUC nguồn)* | `can_batches` *(qua `WITH RECURSIVE`)* | Xuất xứ Tây Ninh (Long An cũ) + Mã số vùng trồng `Z_PUC_CODE` (hỗ trợ Gộp lô nhiều PUC) |
 | **Trường #5** | `manufacture_date` | `can_batches.hsdat` | Ngày sản xuất (`YYYY-MM-DD`) |
 | **Trường #6** | `expiry_date` | `can_batches.vfdat` | Hạn sử dụng (`YYYY-MM-DD`) |
 | **Trường #7** | `cert_standard`, `moisture_pct`, `process_summary`, `recall_status`, `recall_reason` | `can_batches` | Tiêu chuẩn `VietGAP`/`GlobalGAP`, độ ẩm `< 15%`, công nghệ sấy lạnh & **cờ cảnh báo thu hồi Điều 52–53** |

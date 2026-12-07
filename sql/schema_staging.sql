@@ -76,7 +76,7 @@ CREATE TABLE staging.stg_locations (
     CONSTRAINT pk_stg_locations PRIMARY KEY (werks, lgort)
 );
 
-COMMENT ON TABLE staging.stg_locations IS 'SAP T001W/T001L staging: Plant VN01 and Storage Locations SL01 (Receiving/Pre-processing) & SL02 (Drying/HACCP FG) at Thuan My, Long An.';
+COMMENT ON TABLE staging.stg_locations IS 'SAP T001W/T001L staging: Plant VN01 and Storage Locations SL01 (Receiving/Pre-processing) & SL02 (Drying/HACCP FG) at Thuan My, Tay Ninh (former Long An).';
 
 -- -----------------------------------------------------------------------------
 -- 5. staging.stg_bp — Business Partners: Suppliers & Customers (SAP LFA1/KNA1)
@@ -90,7 +90,7 @@ CREATE TABLE staging.stg_bp (
     CONSTRAINT pk_stg_bp PRIMARY KEY (partner_code, partner_type)
 );
 
-COMMENT ON TABLE staging.stg_bp IS 'SAP LFA1/KNA1/BUT000 staging: 3 Long An farm cooperatives (SUP-LA-001..003) and 4 distributors (CUS-VN-001..004).';
+COMMENT ON TABLE staging.stg_bp IS 'SAP LFA1/KNA1/BUT000 staging: 3 Tay Ninh (former Long An) farm cooperatives (SUP-LA-001..003) and 4 distributors (CUS-VN-001..004).';
 
 -- -----------------------------------------------------------------------------
 -- 6. staging.stg_mch1 — Batch Master (SAP MCH1 / MCHA)

@@ -1,7 +1,7 @@
 # QUY TRÌNH END-TO-END CHẾ BIẾN THANH LONG SẤY (BPMN 2.0)
 
 **Mã tài liệu:** `DOC-P1-02`  
-**Phiên bản:** 1.0 (Chốt phương án 1A – 2A – 3A theo Tổ hợp Thuận Mỹ, Long An)  
+**Phiên bản:** 1.0 (Chốt phương án 1A – 2A – 3A theo Tổ hợp Thuận Mỹ, Tây Ninh (Long An cũ))  
 **Giai đoạn:** Phase 1 — Discovery & Business Analysis  
 **Sơ đồ Draw.io đi kèm:** [`docs/assets/BPMN_E2E_Process.drawio`](../assets/BPMN_E2E_Process.drawio)
 
@@ -12,7 +12,7 @@
 Để đảm bảo nhất quán tuyệt đối giữa lõi **SAP S/4HANA**, mô hình dữ liệu chuẩn hóa (**Canonical Model**) và chuẩn **GS1 / TCVN 12850**, quy trình End-to-End được chốt theo cấu trúc sau:
 
 - **Cơ cấu tổ chức SAP (`Plant` / `Storage Location` ↔ `GLN`):**
-  - **Plant `VN01`:** Tổ hợp Chế biến Thanh long Long Châu — xã Thuận Mỹ, huyện Châu Thành, tỉnh Long An *(1 GLN cấp Plant)*.
+  - **Plant `VN01`:** Tổ hợp Chế biến Thanh long Long Châu — xã Thuận Mỹ, tỉnh Tây Ninh (Long An cũ) *(1 GLN cấp Plant)*.
   - **Storage Location `SL01`:** Cụm Tiếp nhận, Sơ chế & Kho mát Thuận Mỹ *(GLN riêng — tiếp nhận, kiểm tra nhanh, lưu kho mát nguyên liệu tươi)*.
   - **Storage Location `SL02`:** Khu Chế biến sâu & Kho thành phẩm HACCP Thuận Mỹ *(GLN riêng — dây chuyền sấy lạnh, đóng gói, lưu kho và xuất bán thành phẩm)*.
 - **Phân định cấp độ mã định danh (SAP Master Data vs. Handling Unit):**
@@ -29,7 +29,7 @@
 
 | Swimlane | Tên đơn vị / Hệ thống | Vai trò chính & Chứng từ / Mã định danh sở hữu |
 | :---: | :--- | :--- |
-| **Lane 1** | **Nhà cung cấp / Nông trại** *(Supplier — GLN)* | Các nhà vườn thanh long tại Châu Thành (Long An) đạt chuẩn **VietGAP / GlobalGAP**, sở hữu **Mã số vùng trồng (`Z_PUC_CODE`)** và mã định danh địa điểm **GLN**; thu hoạch và giao thanh long tươi kèm phiếu giao hàng/lô nhà cung cấp (`BatchBySupplier`). |
+| **Lane 1** | **Nhà cung cấp / Nông trại** *(Supplier — GLN)* | Các nhà vườn thanh long tại vùng Tây Ninh (Châu Thành, Long An cũ) đạt chuẩn **VietGAP / GlobalGAP**, sở hữu **Mã số vùng trồng (`Z_PUC_CODE`)** và mã định danh địa điểm **GLN**; thu hoạch và giao thanh long tươi kèm phiếu giao hàng/lô nhà cung cấp (`BatchBySupplier`). |
 | **Lane 2** | **Mua hàng & Kho vận — SAP MM/WM** | Vận hành luồng P2P & Logistics trong Plant `VN01`: lập PO (`ME21N`/`EKKO`), nhập kho nguyên liệu vào `SL01` (`MIGO` Mvt `101`), chuyển kho nội bộ `SL01` → `SL02` (`MIGO` Mvt `311`), đóng thùng (`GTIN-14`) & xếp Pa-lét sinh Handling Unit `SSCC` (`VEKP-EXIDV`) tại `SL02`, lập Outbound Delivery (`VL01N`/`LIKP`) và xuất giao khách (`VL02N` Mvt `601`). |
 | **Lane 3** | **Kiểm soát chất lượng — SAP QM** | Thực hiện kiểm định đầu vào tại `SL01` (độ chín, Brix, dư lượng, đối chiếu `Z_PUC_CODE` & `Z_CERT_STD`) và kiểm định thành phẩm tại `SL02` (độ ẩm sau sấy `Z_MOISTURE_PCT` < 15%, an toàn thực phẩm) qua `QA32`; cập nhật Batch Status (`Unrestricted`/`Blocked`) và Batch Classification (`AUSP`: NSX, HSD, PUC, VietGAP/GlobalGAP, độ ẩm). |
 | **Lane 4** | **Sản xuất chế biến — SAP PP** | Mở Lệnh sản xuất (`CO01`/`AFKO`), xuất tiêu hao nguyên liệu tươi tại `SL02` (`MIGO` Mvt `261`), thực thi **Routing 11 công đoạn chế biến thanh long sấy** (Rửa → Phân loại → Bóc vỏ → Cắt lát 5–7 mm → Chần → Ngâm $K_2S_2O_5$/Vitamin C → Để ráo → Sấy lạnh Heat Pump 50–70°C, 10–15h → Đóng túi nhôm hút chân không → Dán nhãn & kiểm tra mã QR bằng camera AI), ghi nhận phế phẩm (`Mvt 551`) + hao hụt ẩm (*Process Loss*) và nhập kho thành phẩm vào `SL02` (`MIGO` Mvt `101`, hỗ trợ **Tách lô** & **Gộp lô**). |

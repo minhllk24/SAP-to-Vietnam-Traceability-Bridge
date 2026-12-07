@@ -9,12 +9,12 @@
 
 ## 1. Tổng quan kiến trúc kịch bản giả lập (Tổ hợp Chế biến Thanh long Thuận Mỹ)
 
-Bộ dữ liệu sạch `data/raw_clean/` mô phỏng trọn vẹn 1 chu kỳ sản xuất – chế biến – xuất phân phối khép kín của **Tổ hợp Chế biến Thanh long Long Châu** (xã Thuận Mỹ, huyện Châu Thành, tỉnh Long An) vận hành trên **SAP S/4HANA**:
+Bộ dữ liệu sạch `data/raw_clean/` mô phỏng trọn vẹn 1 chu kỳ sản xuất – chế biến – xuất phân phối khép kín của **Tổ hợp Chế biến Thanh long Long Châu** (xã Thuận Mỹ, tỉnh Tây Ninh (Long An cũ)) vận hành trên **SAP S/4HANA**:
 
 - **Cấu trúc tổ chức & Đối tác (10 mã `GLN-13` Mod-10 hợp lệ):**
   - **1 Plant:** `VN01` (`8936012349009`).
   - **2 Storage Locations:** `SL01` — Cụm Tiếp nhận, Sơ chế & Kho mát (`8936012349016`) và `SL02` — Khu Chế biến sâu & Kho thành phẩm HACCP (`8936012349023`).
-  - **3 Nhà cung cấp (`LFA1`):** `SUP-LA-001` (HTX Thuận Mỹ — `GlobalGAP`, `VN-LAOT-0045`), `SUP-LA-002` (Nông trại Dương Xuân Hội — `VietGAP`, `VN-LAOT-0112`), `SUP-LA-003` (THT Tầm Vu — `GlobalGAP`, `VN-LAOT-0208`).
+  - **3 Nhà cung cấp (`LFA1`):** `SUP-LA-001` (HTX Thuận Mỹ — `GlobalGAP`, `VN-LAOT-0045`), `SUP-LA-002` (Nông trại An Lục Long *(Dương Xuân Hội cũ)* — `VietGAP`, `VN-LAOT-0112`), `SUP-LA-003` (THT Tầm Vu — `GlobalGAP`, `VN-LAOT-0208`).
   - **4 Khách hàng (`KNA1`):** `CUS-VN-001` (Siêu thị Xanh Miền Nam), `CUS-VN-002` (Bách Hóa Việt), `CUS-VN-003` (Phân phối Nông sản Hà Nội), `CUS-VN-004` (XNK Nông sản Mekong).
 - **Danh mục Vật tư & Đóng gói:**
   - **2 Nguyên liệu tươi (`ROH`):** `RM-DF-RED-FRESH` (Ruột đỏ) và `RM-DF-WHT-FRESH` (Ruột trắng) — `MEINS = KG`, miễn bắt buộc GTIN.
