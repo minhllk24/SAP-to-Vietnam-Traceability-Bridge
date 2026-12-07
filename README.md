@@ -138,7 +138,7 @@ Project_SAP_to_Vietnam_Traceability_Bridge/
 | **Phase 5** | Integration Adapter & Mock National Platform | `API_Contract.yaml`, FastAPI Mock, Adapter Client (Idempotency/Retry) | ⏳ `Pending` |
 | **Phase 6** | BI & Analytics Dashboard | `Traceability_Bridge_Analytics.pbix` (4 trang), DAX KPIs | ⏳ `Pending` |
 | **Phase 7** | End-to-End Testing & Mock Recall Drill | `Test_Cases_Matrix.xlsx`, `pytest`, `Mock_Recall_Drill_Report.md` | ⏳ `Pending` |
-| **Phase 8** | Portfolio Packaging & Interview Prep | Demo Video, CV Bullets, Slide phỏng vấn, dọn sạch repo | ⏳ `Pending` |
+| **Phase 8** | Portfolio Packaging & Interview Prep | Demo Video, CV Bullets, Slide, Repo Cleanup | ⏳ `Pending` |
 
 ---
 
