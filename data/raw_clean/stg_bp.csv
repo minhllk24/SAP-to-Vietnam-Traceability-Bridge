@@ -1,0 +1,8 @@
+partner_code,partner_type,partner_name,region,address
+SUP-LA-001,SUPPLIER,HTX Thanh long Thuận Mỹ,Long An,"Xã Thuận Mỹ, Huyện Châu Thành, Tỉnh Long An"
+SUP-LA-002,SUPPLIER,Nông trại Thanh long Dương Xuân Hội,Long An,"Xã Dương Xuân Hội, Huyện Châu Thành, Tỉnh Long An"
+SUP-LA-003,SUPPLIER,Tổ hợp tác Thanh long Tầm Vu,Long An,"Thị trấn Tầm Vu, Huyện Châu Thành, Tỉnh Long An"
+CUS-VN-001,CUSTOMER,Hệ thống Siêu thị Xanh Miền Nam,TP. Hồ Chí Minh,"Quận 7, TP. Hồ Chí Minh"
+CUS-VN-002,CUSTOMER,Chuỗi Thực phẩm Sạch Bách Hóa Việt,TP. Hồ Chí Minh,"Quận Bình Thạnh, TP. Hồ Chí Minh"
+CUS-VN-003,CUSTOMER,Công ty TNHH Phân phối Nông sản Hà Nội,Hà Nội,"Quận Long Biên, TP. Hà Nội"
+CUS-VN-004,CUSTOMER,Công ty Xuất nhập khẩu Nông sản Mekong,TP. Hồ Chí Minh,"Cảng Cát Lái, TP. Thủ Đức, TP. Hồ Chí Minh"
