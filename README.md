@@ -133,8 +133,8 @@ Project_SAP_to_Vietnam_Traceability_Bridge/
 | :---: | :--- | :--- | :---: |
 | **Phase 1** | Discovery & Business Analysis | Project Charter, BPMN 2.0, OData Alignment, CTE/KDE Matrix, BRD & Use Cases | ✅ `Done` |
 | **Phase 2** | Data Architecture & Governance | Data Dictionary, SAP-GS1 Mapping, 4-Schema ERD, DQ Rules Catalog, RACI & Privacy | ✅ `Done` |
-| **Phase 3** | Synthetic ERP Dataset & Database Setup | CSV Clean/Dirty, SQL DDL, `seed_data.py`, Scenario Catalog | 🔄 `In Progress` |
-| **Phase 4** | Data Governance Gate & Traceability Engine | `dq_validator.py`, `event_mapper.py`, `genealogy_views.sql` | ⏳ `Pending` |
+| **Phase 3** | Synthetic ERP Dataset & Database Setup | CSV Clean/Dirty, SQL DDL, `seed_data.py`, Scenario Catalog | ✅ `Done` |
+| **Phase 4** | Data Governance Gate & Traceability Engine | `dq_validator.py`, `event_mapper.py`, `genealogy_views.sql` | 🔄 `In Progress` |
 | **Phase 5** | Integration Adapter & Mock National Platform | `API_Contract.yaml`, FastAPI Mock, Adapter Client (Idempotency/Retry) | ⏳ `Pending` |
 | **Phase 6** | BI & Analytics Dashboard | `Traceability_Bridge_Analytics.pbix` (4 trang), DAX KPIs | ⏳ `Pending` |
 | **Phase 7** | End-to-End Testing & Mock Recall Drill | `Test_Cases_Matrix.xlsx`, `pytest`, `Mock_Recall_Drill_Report.md` | ⏳ `Pending` |
