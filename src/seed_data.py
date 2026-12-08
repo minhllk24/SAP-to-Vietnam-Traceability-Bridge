@@ -9,14 +9,15 @@ from __future__ import annotations
 
 import argparse
 import csv
-import os
 import sys
 from pathlib import Path
 
-import psycopg2
-from dotenv import load_dotenv
-
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.db import get_db_connection
+
 SQL_FILES = [
     PROJECT_ROOT / "sql" / "schema_staging.sql",
     PROJECT_ROOT / "sql" / "schema_canonical.sql",
@@ -42,18 +43,6 @@ STAGING_TABLES = [
 PRESERVE_EMPTY_STRING_COLS: dict[str, set[str]] = {
     "stg_locations": {"lgort"},
 }
-
-
-def get_db_connection():
-    """Create a PostgreSQL connection from .env configuration."""
-    load_dotenv(PROJECT_ROOT / ".env")
-    return psycopg2.connect(
-        host=os.getenv("POSTGRES_HOST", "localhost"),
-        port=int(os.getenv("POSTGRES_PORT", "5432")),
-        dbname=os.getenv("POSTGRES_DB", "sap_traceability_bridge"),
-        user=os.getenv("POSTGRES_USER", "sap_bridge_user"),
-        password=os.getenv("POSTGRES_PASSWORD", "changeme_local_only"),
-    )
 
 
 def apply_ddl(cur) -> None:
