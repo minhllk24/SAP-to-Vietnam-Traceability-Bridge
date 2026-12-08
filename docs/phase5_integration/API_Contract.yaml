@@ -1,0 +1,1025 @@
+openapi: 3.0.3
+info:
+  title: SAP-to-Vietnam Traceability Bridge — Mock National Platform API
+  version: 1.0.0
+  description: |
+    Hợp đồng giao tiếp API chuẩn OpenAPI 3.0.3 giả lập 3 hệ thống đích quốc gia
+    trong dự án **SAP-to-Vietnam Traceability Bridge** (Tổ hợp Chế biến Thanh long
+    Long Châu — Xã Thuận Mỹ, Tỉnh Tây Ninh `(Long An cũ)`):
+
+    1. **VNPC (`vnpc.gs1.gov.vn` Mock):** Đăng ký danh mục sản phẩm tiền tố `893` (GTIN-14).
+    2. **Cổng TXNG Quốc gia (`NATIONAL_TXNG` — Regulator / Portal View):** Tiếp nhận
+       5 loại Sự kiện Theo dõi Trọng yếu (CTE) chuẩn TCVN 12850:2019, phả hệ lô N–N,
+       Mass Balance SSOT và cấp mã **UID chuẩn GS1 Digital Link** (NĐ 372/2026/NĐ-CP);
+       cung cấp hồ sơ **9 trường đầy đủ cho cơ quan quản lý** theo **Khoản 5 & Khoản 9
+       Điều 23 NĐ 37/2026/NĐ-CP** với thời hạn lưu trữ tối thiểu **12 tháng sau HSD**
+       (**Khoản 3 Điều 53 NĐ 37/2026/NĐ-CP**).
+    3. **Nhãn điện tử NĐ 372 (`E_LABEL` — Public Consumer View):** Công bố **7 trường
+       công khai cho người tiêu dùng** theo **Khoản 7 Điều 23 NĐ 37/2026/NĐ-CP** (gồm
+       `product_image_url` điểm b và `applied_standard` điểm i), truy cập trực tiếp
+       **không cần đăng nhập** (**Khoản 6 Điều 52**), và kích hoạt **cảnh báo thu hồi**
+       tức thời (**Khoản 7 Điều 52**).
+
+    **Chính sách Bảo mật Whitelist (`additionalProperties: false`):**
+    - Chặn tuyệt đối các trường thương mại nhạy cảm `[RESTRICTED]` (`unit_price_vnd`,
+      `contract_value_vnd`, `profit_margin`, `purchase_price`, `sales_price`) trên mọi
+      endpoint.
+    - Chặn tuyệt đối dữ liệu đối tác/vận tải B2B (`customer_gln`, `supplier_gln`,
+      `kunnr`, `lifnr`, `vbeln`, `ebeln`, `aufnr`, `sscc_18`) trên Public Consumer View.
+  contact:
+    name: SAP-to-Vietnam Traceability Bridge Architecture Team
+servers:
+  - url: http://localhost:8000
+    description: Local FastAPI Mock National Platform Server
+
+tags:
+  - name: VNPC
+    description: Đăng ký danh mục sản phẩm GTIN tiền tố 893 (vnpc.gs1.gov.vn Mock)
+  - name: National TXNG
+    description: Cổng Thông tin TXNG Quốc gia — Regulator/Portal View (9 trường Khoản 5 Điều 23 & UID NĐ 372)
+  - name: E-Label
+    description: Nhãn điện tử NĐ 372 — Public Consumer View (7 trường Khoản 7 Điều 23, Khoản 6–7 Điều 52, Khoản 3 Điều 53)
+  - name: Mock Admin
+    description: Điều khiển giả lập lỗi HTTP 503 và reset trạng thái phục vụ kiểm thử UC-03 & pytest
+
+paths:
+  /api/v1/vnpc/products:
+    post:
+      tags: [VNPC]
+      summary: Đăng ký thông tin sản phẩm GTIN-14 tiền tố 893 lên VNPC
+      operationId: registerVnpcProduct
+      parameters:
+        - $ref: '#/components/parameters/XIdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VnpcProductPayload'
+      responses:
+        '201':
+          description: Đăng ký sản phẩm thành công trên VNPC
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VnpcProductResponse'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailableError'
+
+  /api/v1/national-txng/cte-events:
+    post:
+      tags: [National TXNG]
+      summary: Tiếp nhận sự kiện CTE chuẩn TCVN 12850 & cấp mã UID GS1 Digital Link (NĐ 372)
+      operationId: ingestNationalTxngCteEvent
+      parameters:
+        - $ref: '#/components/parameters/XIdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegulatorCteEventPayload'
+      responses:
+        '201':
+          description: Tiếp nhận CTE thành công và trả về mã UID chuẩn GS1 Digital Link
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegulatorCteEventResponse'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailableError'
+
+  /api/v1/national-txng/batches/{batch_uid}/regulator-view:
+    get:
+      tags: [National TXNG]
+      summary: Tra cứu hồ sơ 9 trường đầy đủ cho cơ quan quản lý/thanh tra (Khoản 5 Điều 23 NĐ 37)
+      operationId: getRegulatorBatchView
+      parameters:
+        - name: batch_uid
+          in: path
+          required: true
+          description: Khóa lô chuẩn hóa dạng `{matnr}#{charg}` (VD `FG-DF-MIX-500G#FG20261104M01`)
+          schema:
+            type: string
+            example: FG-DF-MIX-500G#FG20261104M01
+      responses:
+        '200':
+          description: Hồ sơ truy xuất 9 trường đầy đủ (CTE, phả hệ N–N, Mass Balance, đối tác GLN, SSCC-18)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegulatorBatchDossierResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  /api/v1/e-label/publish:
+    post:
+      tags: [E-Label]
+      summary: Xuất bản/cập nhật Nhãn điện tử công khai 7 trường cho lô thành phẩm (Khoản 7 Điều 23)
+      operationId: publishPublicELabel
+      parameters:
+        - $ref: '#/components/parameters/XIdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublicConsumerLabelPayload'
+      responses:
+        '201':
+          description: Xuất bản nhãn điện tử thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicConsumerLabelPublishResponse'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailableError'
+
+  /api/v1/e-label/{gtin_14}/{batch_ai10}:
+    get:
+      tags: [E-Label]
+      summary: Tra cứu Nhãn điện tử công khai không cần đăng nhập (Khoản 6 Điều 52 & Khoản 7 Điều 23 NĐ 37)
+      operationId: getPublicConsumerELabel
+      security: []
+      parameters:
+        - name: gtin_14
+          in: path
+          required: true
+          description: Mã GTIN-14 chuẩn hóa (14 chữ số, giữ số 0 đầu cho GTIN-13)
+          schema:
+            type: string
+            pattern: '^\d{14}$'
+            example: '08936012340044'
+        - name: batch_ai10
+          in: path
+          required: true
+          description: Mã số lô chuẩn GS1 AI (10) (1–20 ký tự `[A-Za-z0-9-]`)
+          schema:
+            type: string
+            pattern: '^[A-Za-z0-9-]{1,20}$'
+            example: FG20261104M01
+      responses:
+        '200':
+          description: Thông tin công khai 7 trường cho người tiêu dùng (0 trường B2B, 0 trường giá)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicConsumerLabelPayload'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  /api/v1/e-label/recall-alert:
+    post:
+      tags: [E-Label]
+      summary: Kích hoạt cảnh báo thu hồi công khai trên Nhãn điện tử (Khoản 7 Điều 52 NĐ 37)
+      operationId: publishRecallAlert
+      parameters:
+        - $ref: '#/components/parameters/XIdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecallAlertPayload'
+      responses:
+        '200':
+          description: Đã cập nhật cảnh báo thu hồi lên Nhãn điện tử thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecallAlertResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailableError'
+
+  /api/v1/mock-admin/fault-mode:
+    post:
+      tags: [Mock Admin]
+      summary: Bật/tắt chế độ giả lập lỗi HTTP 503 Service Unavailable (UC-03 / ERR-12)
+      operationId: setMockFaultMode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FaultModeRequest'
+      responses:
+        '200':
+          description: Đã cập nhật trạng thái giả lập lỗi 503
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FaultModeResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+
+  /api/v1/mock-admin/reset:
+    post:
+      tags: [Mock Admin]
+      summary: Reset toàn bộ bộ nhớ trạng thái Mock Server cho chu kỳ kiểm thử sạch
+      operationId: resetMockState
+      responses:
+        '200':
+          description: Reset trạng thái Mock Server thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MockResetResponse'
+
+components:
+  parameters:
+    XIdempotencyKey:
+      name: X-Idempotency-Key
+      in: header
+      required: true
+      description: Khóa chống ghi trùng định danh theo cấu trúc `{base_idempotency_key}::{target_system}`
+      schema:
+        type: string
+        minLength: 8
+        maxLength: 160
+        example: CTE-TRANSFORMATION-10000452::NATIONAL_TXNG
+
+  responses:
+    NotFoundError:
+      description: Không tìm thấy tài nguyên yêu cầu
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ConflictError:
+      description: Trùng khóa X-Idempotency-Key đã được tiếp nhận trước đó (ERR-11)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ValidationError:
+      description: Dữ liệu đầu vào vi phạm schema, chuẩn GS1 Mod-10 hoặc chứa trường ngoài Whitelist
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ServiceUnavailableError:
+      description: Hệ thống đích tạm thời gián đoạn — kích hoạt Retry Queue (ERR-12)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  schemas:
+    TargetSystem:
+      type: string
+      enum: [VNPC, NATIONAL_TXNG, E_LABEL]
+
+    CteType:
+      type: string
+      enum: [RECEIVING, QA_OBSERVATION, TRANSFORMATION, PACKING_TRANSFER, SHIPPING]
+
+    ItemRole:
+      type: string
+      enum: [INPUT, OUTPUT, SCRAP, PROCESS_LOSS, MOVED, SHIPPED]
+
+    RecallStatus:
+      type: string
+      enum: [ACTIVE, RECALLED]
+
+    VnpcProductPayload:
+      type: object
+      additionalProperties: false
+      required:
+        - gtin_14
+        - product_name
+        - product_image_url
+        - pack_spec
+        - net_weight_kg
+        - producer_name
+        - producer_address
+        - producer_gln
+        - origin_province
+        - applied_standard
+        - cert_standard
+      properties:
+        gtin_14:
+          type: string
+          pattern: '^\d{14}$'
+          example: '08936012340044'
+        product_name:
+          type: string
+          example: Thanh long sấy lạnh thập cẩm Đỏ-Trắng gói 500g
+        product_image_url:
+          type: string
+          format: uri
+          description: Ảnh sản phẩm công khai (Điểm b Khoản 5 & Khoản 7 Điều 23 NĐ 37/2026)
+          example: https://cdn.longchaudragonfruit.vn/products/08936012340044.jpg
+        pack_spec:
+          type: string
+          example: Gói 500g (PAC)
+        net_weight_kg:
+          type: number
+          exclusiveMinimum: 0
+          example: 0.500
+        producer_name:
+          type: string
+          example: Tổ hợp Chế biến Thanh long Long Châu
+        producer_address:
+          type: string
+          example: Xã Thuận Mỹ, Tỉnh Tây Ninh (Long An cũ)
+        producer_gln:
+          type: string
+          pattern: '^\d{13}$'
+          example: '8936012349009'
+        origin_province:
+          type: string
+          example: Tỉnh Tây Ninh (Long An cũ)
+        applied_standard:
+          type: string
+          description: Tiêu chuẩn, quy chuẩn áp dụng (Điểm i Khoản 5 Điều 23 NĐ 37/2026)
+          example: TCCS 01:2026/LC-TL | TCVN 12850:2019
+        cert_standard:
+          type: string
+          example: GlobalGAP/VietGAP
+
+    VnpcProductResponse:
+      type: object
+      additionalProperties: false
+      required: [vnpc_registration_id, gtin_14, status, registered_at]
+      properties:
+        vnpc_registration_id:
+          type: string
+          example: VNPC-893-08936012340044
+        gtin_14:
+          type: string
+          pattern: '^\d{14}$'
+          example: '08936012340044'
+        status:
+          type: string
+          enum: [REGISTERED]
+        registered_at:
+          type: string
+          format: date-time
+
+    CteEventItemPayload:
+      type: object
+      additionalProperties: false
+      required: [item_role, qty_entry, uom_entry, qty_kg]
+      properties:
+        item_role:
+          $ref: '#/components/schemas/ItemRole'
+        batch_uid:
+          type: string
+          nullable: true
+          description: Bắt buộc NULL khi item_role = PROCESS_LOSS; bắt buộc có giá trị với mọi role khác
+          example: RM-DF-RED-FRESH#RM20261103R03
+        gtin_14:
+          type: string
+          nullable: true
+          pattern: '^\d{14}$'
+        sscc_18:
+          type: string
+          nullable: true
+          pattern: '^\d{18}$'
+        qty_entry:
+          type: number
+          exclusiveMinimum: 0
+          example: 300.000
+        uom_entry:
+          type: string
+          example: KG
+        qty_kg:
+          type: number
+          exclusiveMinimum: 0
+          example: 300.000
+
+    GenealogyEdgePayload:
+      type: object
+      additionalProperties: false
+      required:
+        - parent_batch_uid
+        - child_batch_uid
+        - aufnr
+        - allocation_ratio
+        - allocated_input_kg
+        - allocated_output_kg
+        - allocated_scrap_kg
+        - allocated_process_loss_kg
+      properties:
+        parent_batch_uid:
+          type: string
+          example: RM-DF-RED-FRESH#RM20261103R03
+        child_batch_uid:
+          type: string
+          example: FG-DF-MIX-500G#FG20261104M01
+        aufnr:
+          type: string
+          example: '10000452'
+        allocation_ratio:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 1
+          example: 0.500000
+        allocated_input_kg:
+          type: number
+          minimum: 0
+          example: 300.000
+        allocated_output_kg:
+          type: number
+          minimum: 0
+          example: 35.000
+        allocated_scrap_kg:
+          type: number
+          minimum: 0
+          example: 22.500
+        allocated_process_loss_kg:
+          type: number
+          minimum: 0
+          example: 242.500
+
+    MassBalanceSummaryPayload:
+      type: object
+      additionalProperties: false
+      required:
+        - input_261_kg
+        - output_101_kg
+        - scrap_551_kg
+        - process_loss_kg
+        - variance_kg
+        - is_balanced
+      properties:
+        input_261_kg:
+          type: number
+          minimum: 0
+          example: 600.000
+        output_101_kg:
+          type: number
+          minimum: 0
+          example: 70.000
+        scrap_551_kg:
+          type: number
+          minimum: 0
+          example: 45.000
+        process_loss_kg:
+          type: number
+          minimum: 0
+          example: 485.000
+        variance_kg:
+          type: number
+          example: 0.000
+        is_balanced:
+          type: boolean
+          example: true
+
+    HandlingUnitPayload:
+      type: object
+      additionalProperties: false
+      required:
+        - sscc_18
+        - carton_gtin_14
+        - batch_uid
+        - vbeln
+        - customer_gln
+        - carton_qty
+        - net_weight_kg
+      properties:
+        sscc_18:
+          type: string
+          pattern: '^\d{18}$'
+          example: '089360123400000013'
+        carton_gtin_14:
+          type: string
+          pattern: '^\d{14}$'
+          example: '18936012340010'
+        batch_uid:
+          type: string
+          example: FG-DF-RED-250G#FG20261103R01
+        vbeln:
+          type: string
+          example: '80000501'
+        customer_gln:
+          type: string
+          pattern: '^\d{13}$'
+          example: '8936032010019'
+        carton_qty:
+          type: number
+          exclusiveMinimum: 0
+          example: 10.000
+        net_weight_kg:
+          type: number
+          exclusiveMinimum: 0
+          example: 50.000
+
+    RegulatorCteEventPayload:
+      type: object
+      additionalProperties: false
+      required:
+        - event_id
+        - cte_type
+        - event_ts
+        - location_gln
+        - sap_doc_type
+        - sap_doc_ref
+        - producer_name
+        - producer_address
+        - origin_province
+        - applied_standard
+        - retention_until_date
+        - items
+      properties:
+        event_id:
+          type: string
+          example: CTE-TRANSFORMATION-10000452
+        cte_type:
+          $ref: '#/components/schemas/CteType'
+        event_ts:
+          type: string
+          format: date-time
+          example: '2026-11-04T14:00:00+07:00'
+        location_gln:
+          type: string
+          pattern: '^\d{13}$'
+          example: '8936012349023'
+        partner_gln:
+          type: string
+          nullable: true
+          pattern: '^\d{13}$'
+        sap_doc_type:
+          type: string
+          example: PROD_ORDER
+        sap_doc_ref:
+          type: string
+          example: '10000452'
+        sap_bwart:
+          type: string
+          nullable: true
+          example: '261/551/101'
+        product_name:
+          type: string
+          nullable: true
+          example: Thanh long sấy lạnh thập cẩm Đỏ-Trắng gói 500g
+        product_image_url:
+          type: string
+          format: uri
+          nullable: true
+          example: https://cdn.longchaudragonfruit.vn/products/08936012340044.jpg
+        producer_name:
+          type: string
+          example: Tổ hợp Chế biến Thanh long Long Châu
+        producer_address:
+          type: string
+          example: Xã Thuận Mỹ, Tỉnh Tây Ninh (Long An cũ)
+        origin_province:
+          type: string
+          example: Tỉnh Tây Ninh (Long An cũ)
+        applied_standard:
+          type: string
+          example: TCCS 01:2026/LC-TL | TCVN 12850:2019
+        manufacture_date:
+          type: string
+          format: date
+          nullable: true
+          example: '2026-11-04'
+        expiry_date:
+          type: string
+          format: date
+          nullable: true
+          example: '2027-11-04'
+        retention_until_date:
+          type: string
+          format: date
+          description: Tối thiểu >= expiry_date + 12 tháng (Khoản 3 Điều 53 & Khoản 9 Điều 23 NĐ 37/2026)
+          example: '2028-11-04'
+        items:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/CteEventItemPayload'
+        genealogy_edges:
+          type: array
+          items:
+            $ref: '#/components/schemas/GenealogyEdgePayload'
+        mass_balance_summary:
+          allOf:
+            - $ref: '#/components/schemas/MassBalanceSummaryPayload'
+          nullable: true
+        handling_units:
+          type: array
+          items:
+            $ref: '#/components/schemas/HandlingUnitPayload'
+
+    RegulatorCteEventResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - event_id
+        - idempotency_key
+        - status
+        - uid_digital_link
+        - retention_until_date
+        - recorded_at
+      properties:
+        event_id:
+          type: string
+          example: CTE-TRANSFORMATION-10000452
+        idempotency_key:
+          type: string
+          example: CTE-TRANSFORMATION-10000452::NATIONAL_TXNG
+        status:
+          type: string
+          enum: [ACCEPTED]
+        uid_digital_link:
+          type: string
+          format: uri
+          description: Mã UID chuẩn GS1 Digital Link theo NĐ 372/2026/NĐ-CP
+          example: https://id.txng.gov.vn/01/08936012340044/10/FG20261104M01
+        retention_until_date:
+          type: string
+          format: date
+          example: '2028-11-04'
+        recorded_at:
+          type: string
+          format: date-time
+
+    RegulatorBatchDossierResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - batch_uid
+        - matnr
+        - mtart
+        - product_name
+        - batch_ai10
+        - uid_digital_link
+        - producer_name
+        - producer_address
+        - producer_gln
+        - origin_province
+        - manufacture_date
+        - expiry_date
+        - retention_until_date
+        - applied_standard
+        - qa_status
+        - recall_status
+        - cte_events
+        - genealogy_edges
+        - handling_units
+      properties:
+        batch_uid:
+          type: string
+        matnr:
+          type: string
+        mtart:
+          type: string
+          enum: [ROH, FERT]
+        product_name:
+          type: string
+        product_image_url:
+          type: string
+          format: uri
+          nullable: true
+        gtin_14:
+          type: string
+          nullable: true
+          pattern: '^\d{14}$'
+        batch_ai10:
+          type: string
+          pattern: '^[A-Za-z0-9-]{1,20}$'
+        uid_digital_link:
+          type: string
+          format: uri
+        producer_name:
+          type: string
+        producer_address:
+          type: string
+        producer_gln:
+          type: string
+          pattern: '^\d{13}$'
+        origin_province:
+          type: string
+        manufacture_date:
+          type: string
+          format: date
+        expiry_date:
+          type: string
+          format: date
+        retention_until_date:
+          type: string
+          format: date
+        applied_standard:
+          type: string
+        puc_code:
+          type: string
+          nullable: true
+        cert_std:
+          type: string
+          nullable: true
+        moisture_pct:
+          type: number
+          nullable: true
+        qa_status:
+          type: string
+          enum: [PASSED, FAILED, PENDING]
+        recall_status:
+          $ref: '#/components/schemas/RecallStatus'
+        recall_reason:
+          type: string
+          nullable: true
+        cte_events:
+          type: array
+          items:
+            $ref: '#/components/schemas/RegulatorCteEventPayload'
+        genealogy_edges:
+          type: array
+          items:
+            $ref: '#/components/schemas/GenealogyEdgePayload'
+        mass_balance_summary:
+          allOf:
+            - $ref: '#/components/schemas/MassBalanceSummaryPayload'
+          nullable: true
+        handling_units:
+          type: array
+          items:
+            $ref: '#/components/schemas/HandlingUnitPayload'
+
+    PublicConsumerLabelPayload:
+      type: object
+      additionalProperties: false
+      description: |
+        Public Consumer View (7 trường công khai — Khoản 7 Điều 23 NĐ 37/2026/NĐ-CP),
+        truy cập trực tiếp không cần đăng nhập (Khoản 6 Điều 52) và lưu trữ >= 12 tháng
+        sau HSD (Khoản 3 Điều 53). Cấm tuyệt đối mọi trường B2B và giá thương mại.
+      required:
+        - gtin_14
+        - batch_ai10
+        - uid_digital_link
+        - product_name
+        - product_image_url
+        - pack_spec
+        - net_weight_kg
+        - producer_name
+        - producer_address
+        - producer_gln
+        - origin_province
+        - puc_codes
+        - manufacture_date
+        - expiry_date
+        - retention_until_date
+        - applied_standard
+        - cert_standard
+        - moisture_pct
+        - process_summary
+        - recall_status
+      properties:
+        gtin_14:
+          type: string
+          pattern: '^\d{14}$'
+          example: '08936012340044'
+        batch_ai10:
+          type: string
+          pattern: '^[A-Za-z0-9-]{1,20}$'
+          example: FG20261104M01
+        uid_digital_link:
+          type: string
+          format: uri
+          example: https://id.txng.gov.vn/01/08936012340044/10/FG20261104M01
+        product_name:
+          type: string
+          example: Thanh long sấy lạnh thập cẩm Đỏ-Trắng gói 500g
+        product_image_url:
+          type: string
+          format: uri
+          example: https://cdn.longchaudragonfruit.vn/products/08936012340044.jpg
+        pack_spec:
+          type: string
+          example: Gói 500g (PAC)
+        net_weight_kg:
+          type: number
+          exclusiveMinimum: 0
+          example: 0.500
+        producer_name:
+          type: string
+          example: Tổ hợp Chế biến Thanh long Long Châu
+        producer_address:
+          type: string
+          example: Xã Thuận Mỹ, Tỉnh Tây Ninh (Long An cũ)
+        producer_gln:
+          type: string
+          pattern: '^\d{13}$'
+          example: '8936012349009'
+        origin_province:
+          type: string
+          example: Tỉnh Tây Ninh (Long An cũ)
+        puc_codes:
+          type: array
+          minItems: 1
+          items:
+            type: string
+          example: [VN-LAOT-0045, VN-LAOT-0112]
+        manufacture_date:
+          type: string
+          format: date
+          example: '2026-11-04'
+        expiry_date:
+          type: string
+          format: date
+          example: '2027-11-04'
+        retention_until_date:
+          type: string
+          format: date
+          example: '2028-11-04'
+        applied_standard:
+          type: string
+          example: TCCS 01:2026/LC-TL | TCVN 12850:2019
+        cert_standard:
+          type: string
+          example: GlobalGAP/VietGAP
+        moisture_pct:
+          type: number
+          minimum: 0
+          exclusiveMaximum: 15
+          example: 13.10
+        process_summary:
+          type: string
+          example: Sơ chế kho mát SL01 -> Sấy lạnh bơm nhiệt HACCP SL02 -> Đóng gói kiểm định QA đạt chuẩn (<15% độ ẩm)
+        recall_status:
+          $ref: '#/components/schemas/RecallStatus'
+        recall_reason:
+          type: string
+          nullable: true
+        recalled_at:
+          type: string
+          format: date-time
+          nullable: true
+
+    PublicConsumerLabelPublishResponse:
+      type: object
+      additionalProperties: false
+      required: [gtin_14, batch_ai10, uid_digital_link, public_url, status, published_at]
+      properties:
+        gtin_14:
+          type: string
+          pattern: '^\d{14}$'
+        batch_ai10:
+          type: string
+          pattern: '^[A-Za-z0-9-]{1,20}$'
+        uid_digital_link:
+          type: string
+          format: uri
+        public_url:
+          type: string
+          format: uri
+          example: http://localhost:8000/api/v1/e-label/08936012340044/FG20261104M01
+        status:
+          type: string
+          enum: [PUBLISHED]
+        published_at:
+          type: string
+          format: date-time
+
+    RecallAlertPayload:
+      type: object
+      additionalProperties: false
+      required:
+        - gtin_14
+        - batch_ai10
+        - recall_reason
+        - recalled_at
+        - contact_hotline
+        - action_guidance
+      properties:
+        gtin_14:
+          type: string
+          pattern: '^\d{14}$'
+          example: '08936012340013'
+        batch_ai10:
+          type: string
+          pattern: '^[A-Za-z0-9-]{1,20}$'
+          example: FG20261103R01
+        recall_reason:
+          type: string
+          example: Cảnh báo thu hồi giả định (Mock Recall UC-04) liên quan lô nguyên liệu RM20261101R01
+        recalled_at:
+          type: string
+          format: date-time
+          example: '2026-11-08T10:00:00+07:00'
+        contact_hotline:
+          type: string
+          example: '1900-6889 (Tổ hợp Thanh long Long Châu)'
+        action_guidance:
+          type: string
+          example: Ngừng sử dụng ngay và liên hệ điểm bán hoặc hotline để thu hồi/đổi trả miễn phí.
+
+    RecallAlertResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - gtin_14
+        - batch_ai10
+        - uid_digital_link
+        - recall_status
+        - recall_reason
+        - recalled_at
+        - alert_published_at
+      properties:
+        gtin_14:
+          type: string
+          pattern: '^\d{14}$'
+        batch_ai10:
+          type: string
+          pattern: '^[A-Za-z0-9-]{1,20}$'
+        uid_digital_link:
+          type: string
+          format: uri
+        recall_status:
+          type: string
+          enum: [RECALLED]
+        recall_reason:
+          type: string
+        recalled_at:
+          type: string
+          format: date-time
+        alert_published_at:
+          type: string
+          format: date-time
+
+    FaultModeRequest:
+      type: object
+      additionalProperties: false
+      required: [simulate_503]
+      properties:
+        simulate_503:
+          type: boolean
+          example: true
+        target_system:
+          allOf:
+            - $ref: '#/components/schemas/TargetSystem'
+          nullable: true
+          description: Để NULL để áp dụng lỗi 503 cho cả 3 hệ thống đích
+
+    FaultModeResponse:
+      type: object
+      additionalProperties: false
+      required: [simulate_503, target_system, updated_at]
+      properties:
+        simulate_503:
+          type: boolean
+        target_system:
+          allOf:
+            - $ref: '#/components/schemas/TargetSystem'
+          nullable: true
+        updated_at:
+          type: string
+          format: date-time
+
+    MockResetResponse:
+      type: object
+      additionalProperties: false
+      required: [status, cleared_records, reset_at]
+      properties:
+        status:
+          type: string
+          enum: [RESET_OK]
+        cleared_records:
+          type: integer
+          minimum: 0
+        reset_at:
+          type: string
+          format: date-time
+
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required: [status_code, error_code, message, timestamp]
+      properties:
+        status_code:
+          type: integer
+          example: 409
+        error_code:
+          type: string
+          example: DUPLICATE_IDEMPOTENCY_KEY
+        message:
+          type: string
+          example: Idempotency key 'CTE-TRANSFORMATION-10000452::NATIONAL_TXNG' has already been processed.
+        idempotency_key:
+          type: string
+          nullable: true
+        detail:
+          type: string
+          nullable: true
+        timestamp:
+          type: string
+          format: date-time
