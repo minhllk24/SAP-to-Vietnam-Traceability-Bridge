@@ -43,6 +43,7 @@ logs/
 
 # Local PM handoff reports, reference docs & Draw.io temp backups
 *_Report.md
+!docs/phase7_testing/Mock_Recall_Drill_Report.md
 *.docx
 *.drawio.bkp
 .$*.drawio*
