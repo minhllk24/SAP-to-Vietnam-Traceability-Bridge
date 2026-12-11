@@ -136,8 +136,8 @@ Project_SAP_to_Vietnam_Traceability_Bridge/
 | **Phase 3** | Synthetic ERP Dataset & Database Setup | CSV Clean/Dirty, SQL DDL, `seed_data.py`, Scenario Catalog | ✅ `Done` |
 | **Phase 4** | Data Governance Gate & Traceability Engine | `dq_validator.py`, `event_mapper.py`, `genealogy_views.sql` | ✅ `Done` |
 | **Phase 5** | Integration Adapter & Mock National Platform | `API_Contract.yaml`, FastAPI Mock, Adapter Client (Idempotency/Retry) | ✅ `Done` |
-| **Phase 6** | BI & Analytics Dashboard | `Traceability_Bridge_Analytics.pbix` (4 trang), DAX KPIs | 🔄 `In Progress` |
-| **Phase 7** | End-to-End Testing & Mock Recall Drill | `Test_Cases_Matrix.xlsx`, `pytest`, `Mock_Recall_Drill_Report.md` | ⏳ `Pending` |
+| **Phase 6** | BI & Analytics Dashboard | `Traceability_Bridge_Analytics.pbix` (4 trang), DAX KPIs | ✅ `Done` |
+| **Phase 7** | End-to-End Testing & Mock Recall Drill | `Test_Cases_Matrix.xlsx`, `pytest`, `Mock_Recall_Drill_Report.md` | 🔄 `In Progress` |
 | **Phase 8** | Portfolio Packaging & Interview Prep | Demo Video, CV Bullets, Slide, Repo Cleanup | ⏳ `Pending` |
 
 ---

@@ -135,6 +135,13 @@ SUM(fact_mass_balance_fg[produced_101_kg])
 ```
 
 ```dax
+Order Output 101 KG =
+SUM(fact_mass_balance_production[output_101_kg])
+```
+
+> *Lưu ý:* Dùng `[Order Output 101 KG]` cho biểu đồ Cân đối Chặng 1 theo `fact_mass_balance_production[aufnr]` để đúng ngữ cảnh lọc từng lệnh sản xuất (`120`, `70`, `95`, `145 KG`), không dùng `[Total Dried FG Produced KG]`.
+
+```dax
 Total FG Shipped KG =
 SUM(fact_mass_balance_fg[shipped_601_kg])
 ```
