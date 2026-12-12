@@ -18,7 +18,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-minhllk24-181717?style=flat-square&logo=github)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Lý%20Lê%20Minh-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/lemonc00l/)
 
-[Project Charter](docs/phase1_discovery/01_Project_Charter.md) • [BPMN 2.0](docs/phase1_discovery/02_BPMN_E2E_Process.md) • [SAP OData Alignment](docs/phase1_discovery/03_SAP_OData_API_Alignment.md) • [4-Schema ERD](docs/phase2_architecture/02_ERD_Architecture.md) • [OpenAPI 3.0](docs/phase5_integration/API_Contract.yaml) • [Mock Recall Drill](docs/phase7_testing/Mock_Recall_Drill_Report.md) • [CV & LinkedIn Bullets](docs/phase8_portfolio/01_CV_Project_Bullets.md)
+[Project Charter](docs/phase1_discovery/01_Project_Charter.md) • [BPMN 2.0](docs/phase1_discovery/02_BPMN_E2E_Process.md) • [SAP OData Alignment](docs/phase1_discovery/03_SAP_OData_API_Alignment.md) • [4-Schema ERD](docs/phase2_architecture/02_ERD_Architecture.md) • [OpenAPI 3.0](docs/phase5_integration/API_Contract.yaml) • [Mock Recall Drill](docs/phase7_testing/Mock_Recall_Drill_Report.md) • [Interview Deck (.pptx)](docs/phase8_portfolio/Presentation_Slides_S2VT.pptx) • [CV & LinkedIn Bullets](docs/phase8_portfolio/01_CV_Project_Bullets.md)
 
 </div>
 
@@ -181,7 +181,7 @@ SAP-to-Vietnam-Traceability-Bridge/
 │   ├── phase3_dataset/                # Clean Dataset Spec & Fault Scenario Catalog
 │   ├── phase5_integration/            # OpenAPI 3.0.3 Contract, Sample Payloads & Error Handling Design
 │   ├── phase7_testing/                # Test Cases Matrix (.xlsx), Mock Recall Drill Report, Execution Results
-│   └── phase8_portfolio/              # CV/LinkedIn Bullets (Day 20) & Interview Deck + Q&A (Day 21)
+│   └── phase8_portfolio/              # CV/LinkedIn Bullets & 12-Slide Executive Interview Presentation (.pptx)
 ├── sql/                               # PostgreSQL DDL (staging/canonical), Recursive Views & BI Star Schema
 ├── src/
 │   ├── dq/                            # GS1 Mod-10 utilities & 10-Rule Data Quality Gate
@@ -204,7 +204,7 @@ SAP-to-Vietnam-Traceability-Bridge/
 | **Phase 5** | Integration Adapter & Mock Platform | [`API_Contract.yaml`](docs/phase5_integration/API_Contract.yaml) • [`01_Sample_Payloads_and_Compliance.md`](docs/phase5_integration/01_Sample_Payloads_and_Compliance.md) • [`Error_Handling_Design.md`](docs/phase5_integration/Error_Handling_Design.md) • [`mock_national_api.py`](src/integration/mock_national_api.py) • [`destination_adapter.py`](src/integration/destination_adapter.py) | ✅ `Done` |
 | **Phase 6** | Power BI Star Schema & Analytics | [`sql/bi_star_schema_views.sql`](sql/bi_star_schema_views.sql) • [`src/prepare_bi_demo.py`](src/prepare_bi_demo.py) • [`KPI_Definitions_DAX.md`](bi/KPI_Definitions_DAX.md) • [`Traceability_Bridge_Analytics.pbix`](bi/Traceability_Bridge_Analytics.pbix) | ✅ `Done` |
 | **Phase 7** | End-to-End Testing & Mock Recall | [`tests/test_pipeline.py`](tests/test_pipeline.py) • [`Test_Cases_Matrix.xlsx`](docs/phase7_testing/Test_Cases_Matrix.xlsx) • [`Mock_Recall_Drill_Report.md`](docs/phase7_testing/Mock_Recall_Drill_Report.md) • [`Test_Execution_Results.md`](docs/phase7_testing/Test_Execution_Results.md) | ✅ `Done` |
-| **Phase 8** | Portfolio Packaging & Interview Prep | [`01_CV_Project_Bullets.md`](docs/phase8_portfolio/01_CV_Project_Bullets.md) • *(Day 21: Interview Presentation & Q&A Script; Video Demo: Optional)* | 🔄 `In Progress` |
+| **Phase 8** | Portfolio Packaging & Interview Prep | [`01_CV_Project_Bullets.md`](docs/phase8_portfolio/01_CV_Project_Bullets.md) • [`Presentation_Slides_S2VT.pptx`](docs/phase8_portfolio/Presentation_Slides_S2VT.pptx) *(Video Demo: Optional)* | ✅ `Done` |
 
 *Regulatory library archived in [`docs/legal_references/README.md`](docs/legal_references/README.md).*
 

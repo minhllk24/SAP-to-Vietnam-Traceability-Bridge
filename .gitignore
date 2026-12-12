@@ -47,3 +47,8 @@ logs/
 *.docx
 *.drawio.bkp
 .$*.drawio*
+
+# Local private interview scripts & Q&A prep (keep off public GitHub)
+docs/phase8_portfolio/02_Presentation_Script_and_QA.md
+*Presentation_Script*.md
+*_QA.md
