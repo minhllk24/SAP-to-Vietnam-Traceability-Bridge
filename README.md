@@ -8,7 +8,7 @@
 [![PostgreSQL 16+](https://img.shields.io/badge/PostgreSQL-16%2B%20(4%20Schemas%20%2B%20BI)-336791?style=for-the-badge&logo=postgresql&logoColor=white)](docs/phase2_architecture/02_ERD_Architecture.md)
 [![FastAPI](https://img.shields.io/badge/FastAPI-OpenAPI%203.0.3-009688?style=for-the-badge&logo=fastapi&logoColor=white)](docs/phase5_integration/API_Contract.yaml)
 [![Power BI](https://img.shields.io/badge/Power%20BI-4--Page%20Executive%20Dashboard-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](#4-visual-showcase--4-page-power-bi-executive-dashboard)
-[![Pytest 18/18 Passing](https://img.shields.io/badge/Pytest-18%2F18%20Passing-15803D?style=for-the-badge&logo=pytest&logoColor=white)](docs/phase7_testing/Test_Execution_Results.md)
+[![Pytest 30/30 Passing](https://img.shields.io/badge/Pytest-30%2F30%20Passing-15803D?style=for-the-badge&logo=pytest&logoColor=white)](tests/test_web_and_copilot.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1B365D?style=for-the-badge)](LICENSE)
 
 ---
@@ -58,6 +58,7 @@ This PoC models the end-to-end operations of **Tổ hợp Chế biến Thanh lon
 | **Block 2 — Governance & MDG Gate** | PostgreSQL `governance.*` (4 tables) + Python DQ Validator (`DQ-01..DQ-10`, GS1 Mod-10 & AI 10) + Quarantine Exceptions | **SAP Master Data Governance (MDG)** & **SAP Information Steward** |
 | **Block 3 — Traceability & Genealogy Engine** | PostgreSQL `canonical.*` (5 tables) + Event Mapper (5 CTEs / 7 N–N edges with residual adjustment) + `WITH RECURSIVE` Views (`sql/genealogy_views.sql`) | **SAP Global Batch Traceability (SAP GBT on S/4HANA)** |
 | **Block 4 — Integration Adapter & BI** | **FastAPI** Mock National Platform (`VNPC`, `NATIONAL_TXNG`, `E_LABEL`) + Resilient Adapter (`409` Idempotency, `503` Retry Queue/DLQ, Audit Log) + **Power BI** (`schema bi` 14 Star Schema Views) | **SAP Integration Suite (SAP BTP Cloud Integration, Data Store, DLQ, MPL)** & **SAP Analytics Cloud (SAC)** |
+| **Release `v1.1.0` — Web Portal & AI Copilot** | Clean Core **SAP CSV Extract Drop Zone** (`/portal`), Mobile-First **Public Consumer E-Label QR UI** (`/e-label`), & **Read-Only AI Traceability Copilot** (`/api/v1/copilot/ask`, 3 SQL Tools `readonly=True`) | **SAP BTP File Adapter / AL11 Drop Zone**, Public Consumer QR Microsite, & **SAP Joule Read-Only Pattern** |
 
 ### 3.1. End-to-End Business Process (BPMN 2.0 — 6 Swimlanes)
 > Covers farm intake (`Z_PUC_CODE`, `VietGAP`/`GlobalGAP`) → `MIGO 101` at `SL01` → `QA32` → `MIGO 311` (`SL01 → SL02`) → **1 Production Order (`CO01`/`AFKO`) encapsulating 11 heat-pump drying operations** (`261` + `551` + moisture evaporation + `101`, Split `1→N` & Merge `N→1`) → `GTIN-14` cartons & `SSCC-18` pallets → `VL02N 601` → **DQ Gate & Integration Adapter** → VNPC / National TXNG / E-Label.
@@ -110,11 +111,17 @@ Connected via Import mode to PostgreSQL **`schema bi`** (**14 Star Schema Views*
 | Verification Dimension | Verified Result | Audit Evidence |
 | :--- | :--- | :--- |
 | **Database Architecture** | **4 core schemas / 23 tables** + **1 BI schema / 14 Star Schema views** (`13` FKs, `30` CHECKs, `40` Indexes) | [`sql/schema_staging.sql`](sql/schema_staging.sql) • [`sql/schema_canonical.sql`](sql/schema_canonical.sql) • [`sql/bi_star_schema_views.sql`](sql/bi_star_schema_views.sql) |
-| **Automated End-to-End Tests (`pytest`)** | **`18/18 PASSED` (`0 FAILED`, `100.00%`)** in **`13.84s`** across `UC-01..UC-04` (`pyrefly: 0 errors`) | [`tests/test_pipeline.py`](tests/test_pipeline.py) • [`Test_Cases_Matrix.xlsx`](docs/phase7_testing/Test_Cases_Matrix.xlsx) • [`Test_Execution_Results.md`](docs/phase7_testing/Test_Execution_Results.md) |
+| **Automated End-to-End Tests (`pytest`)** | **`30/30 PASSED` (`0 FAILED`, `100.00%`)** — `18` Core (`UC-01..UC-04`) + `12` Web Portal & Read-Only AI Copilot (`pyrefly: 0 errors`) | [`tests/test_pipeline.py`](tests/test_pipeline.py) • [`tests/test_web_and_copilot.py`](tests/test_web_and_copilot.py) • [`Test_Cases_Matrix.xlsx`](docs/phase7_testing/Test_Cases_Matrix.xlsx) • [`Test_Execution_Results.md`](docs/phase7_testing/Test_Execution_Results.md) |
 | **Data Quality Gate (`DQ-01..DQ-10`)** | **16/16 isolated faults blocked** (`10/10` rules), **0 False Positives**, **0 dirty records** leaked to Canonical | [`src/dq/dq_validator.py`](src/dq/dq_validator.py) • [`03_DQ_Rules_Catalog.md`](docs/phase2_architecture/03_DQ_Rules_Catalog.md) |
 | **2-Stage Mass Balance Accuracy** | **`0.000 KG` (`0.00%`) variance** across `4/4` production orders (`3,600 KG`) and `6/6` FG batches (`430 KG`) | [`sql/genealogy_views.sql`](sql/genealogy_views.sql) • [`01_Clean_Dataset_Specification.md`](docs/phase3_dataset/01_Clean_Dataset_Specification.md) |
 | **Mock Recall Drill (`MRD-2026-001`)** | **`0.90s`** end-to-end execution vs. **`< 5 min` (`300s`) SLA** — `100.00%` reconciliation + live `RECALLED` E-Label | [`Mock_Recall_Drill_Report.md`](docs/phase7_testing/Mock_Recall_Drill_Report.md) |
 | **Integration Resilience & Privacy** | **`47/47`** duplicate blocked (`HTTP 409`), **`33/33`** outage recovered (`HTTP 503`), **`0`** restricted/B2B leaks in JSONB & BI | [`Error_Handling_Design.md`](docs/phase5_integration/Error_Handling_Design.md) • [`API_Contract.yaml`](docs/phase5_integration/API_Contract.yaml) |
+
+### 5.1. Release `v1.1.0` Extensions — Clean Core Web Portal, Public E-Label QR & Read-Only AI Copilot
+Running the single local FastAPI server exposes three Clean Core operational extensions alongside `/docs` without introducing Shadow IT or modifying ERP core semantics:
+- **SAP CSV Extract Drop Zone ([`/portal`](src/web/portal_router.py)):** Mimics an **SAP AL11 / BTP File Adapter** drop zone (Base Clean + Overlay isolation under `data/runtime_uploads/`), validating filenames & 100% column headers before triggering ETL + 14 BI Views + in-process API Sync (`0` single-worker deadlock) and offering 1-click Live Mock Recall (`UC-04`).
+- **Public Consumer E-Label QR UI ([`/e-label`](src/web/templates/elabel_index.html)):** Auto-hydrates all 6 FERT batches from PostgreSQL, renders inline SVG QR codes (`segno`), enforces Decree 37 Art. 23 Cl. 7 (7 public fields, **0** B2B/commercial data, no login per Art. 52 Cl. 6), and flips live to a red **`RECALLED`** warning banner (Art. 52 Cl. 7).
+- **Read-Only AI Traceability Copilot ([`POST /api/v1/copilot/ask`](src/copilot/traceability_copilot.py) — SAP Joule Pattern):** Enforces PostgreSQL `conn.set_session(readonly=True, autocommit=True)` across 3 grounded SQL tools (`tool_dq_triage` with SAP T-Codes `MM02`/`BP`/`MSC2N`/`MIGO`/`CO02`, `tool_recall_briefing`, `tool_integration_health`), Dual Mode (`Gemini REST API` with instant zero-cost `deterministic_fallback`), and 2-layer guardrails refusing commercial pricing & DB write/delete requests (`guardrail_refusal`).
 
 ---
 
@@ -144,22 +151,22 @@ py -m pip install -r requirements.txt
 # 5. Prepare full BI Showcase dataset (Seeds DB, runs DQ Gate, Mappers, in-process 503/409 Sync & 14 BI Views)
 py -m src.prepare_bi_demo
 
-# 6. Run the full 18-case automated E2E test suite (runs in-process, ~14s)
-py -m pytest -v tests/test_pipeline.py
+# 6. Run the full 30-case automated E2E test suite (18 Core + 12 Web & AI Copilot)
+py -m pytest -v
 
-# 7. Restore BI Showcase state after pytest (so Power BI shows all 4 pages live)
+# 7. Restore BI Showcase state after pytest (so Power BI & Web Portal show full data live)
 py -m src.prepare_bi_demo
 ```
 
-### Interactive Swagger UI & Power BI Preview
+### Interactive Web Portal, Public E-Label QR, AI Copilot & Swagger UI
 ```powershell
-# Terminal 1 — Start Mock National Platform API (Swagger UI at http://127.0.0.1:8000/docs)
+# Start unified FastAPI server (Web Portal + Public E-Label QR + AI Copilot + Mock National API)
 py -m uvicorn src.integration.mock_national_api:app --host 127.0.0.1 --port 8000
-
-# Terminal 2 — Sync Clean Core records to live Mock API (47 messages: 8 VNPC, 33 CTE, 6 E-Label)
-py -m src.integration.destination_adapter sync --base-url http://127.0.0.1:8000
 ```
-- Open **`http://127.0.0.1:8000/docs`** to test Public Consumer E-Label (`GET /api/v1/e-label/{gtin_14}/{batch_ai10}`), Regulator View (`GET /api/v1/national-txng/batches/{batch_uid}/regulator-view`), and Fault Injection (`409`/`503`).
+- Open **`http://127.0.0.1:8000/portal`** for the **SAP CSV Extract Drop Zone**, Live Mock Recall trigger, and **Read-Only AI Traceability Copilot** widget (4 one-click SAP/traceability prompts).
+- Open **`http://127.0.0.1:8000/e-label`** to scan inline SVG QR codes and inspect mobile-first **Public Consumer E-Labels** (no login, Decree 37 Art. 23 Cl. 7 & Art. 52 Cl. 6–7).
+- Open **`http://127.0.0.1:8000/docs`** to test all OpenAPI 3.0.3 endpoints including **`POST /api/v1/copilot/ask`**, Public E-Label, Regulator View, and Fault Injection (`409`/`503`).
+- *(Optional CLI sync)* Run `py -m src.integration.destination_adapter sync --base-url http://127.0.0.1:8000` in a second terminal to push 47 live API messages (`8 VNPC, 33 CTE, 6 E-Label`).
 - Open **`bi/Traceability_Bridge_Analytics.pbix`** in Power BI Desktop and click **Refresh** to interact live with all 4 pages.
 
 ---
@@ -185,16 +192,18 @@ SAP-to-Vietnam-Traceability-Bridge/
 │   └── phase8_portfolio/              # CV/LinkedIn Bullets, Notion Case Study & 12-Slide Presentation (.pptx)
 ├── sql/                               # PostgreSQL DDL (staging/canonical), Recursive Views & BI Star Schema
 ├── src/
+│   ├── copilot/                       # Read-Only SQL Tools (readonly=True) & Dual-Mode AI Copilot (SAP Joule)
 │   ├── dq/                            # GS1 Mod-10 utilities & 10-Rule Data Quality Gate
 │   ├── mapping/                       # Idempotent Master Mapper & CTE/N-N Genealogy Event Mapper
-│   └── integration/                   # Strict Pydantic v2 Schemas, FastAPI Mock Server & Resilient Adapter
-├── tests/                             # 18-case Automated Pytest Suite (tests/test_pipeline.py)
+│   ├── integration/                   # Strict Pydantic v2 Schemas, FastAPI Mock Server & Resilient Adapter
+│   └── web/                           # Clean Core Web Portal (/portal) & Public Consumer E-Label QR UI (/e-label)
+├── tests/                             # 30-case Automated Pytest Suite (test_pipeline.py + test_web_and_copilot.py)
 ├── docker-compose.yml                 # Local PostgreSQL 16 container definition
 ├── LICENSE                            # MIT License (Copyright © 2026 Lý Lê Minh / Minh Lê)
 └── requirements.txt                   # Reproducible Python dependencies
 ```
 
-### 7.2. 8-Phase Delivery Roadmap & Documentation Links
+### 7.2. 9-Phase Delivery Roadmap & Documentation Links
 
 | Phase | Scope & Key Deliverables | Key Documents | Status |
 | :---: | :--- | :--- | :---: |
@@ -206,6 +215,7 @@ SAP-to-Vietnam-Traceability-Bridge/
 | **Phase 6** | Power BI Star Schema & Analytics | [`sql/bi_star_schema_views.sql`](sql/bi_star_schema_views.sql) • [`src/prepare_bi_demo.py`](src/prepare_bi_demo.py) • [`KPI_Definitions_DAX.md`](bi/KPI_Definitions_DAX.md) • [`Traceability_Bridge_Analytics.pbix`](bi/Traceability_Bridge_Analytics.pbix) | ✅ `Done` |
 | **Phase 7** | End-to-End Testing & Mock Recall | [`tests/test_pipeline.py`](tests/test_pipeline.py) • [`Test_Cases_Matrix.xlsx`](docs/phase7_testing/Test_Cases_Matrix.xlsx) • [`Mock_Recall_Drill_Report.md`](docs/phase7_testing/Mock_Recall_Drill_Report.md) • [`Test_Execution_Results.md`](docs/phase7_testing/Test_Execution_Results.md) | ✅ `Done` |
 | **Phase 8** | Portfolio Packaging & Interview Prep | [`01_CV_Project_Bullets.md`](docs/phase8_portfolio/01_CV_Project_Bullets.md) • [`Presentation_Slides_S2VT.pptx`](docs/phase8_portfolio/Presentation_Slides_S2VT.pptx) • [`03_Notion_Case_Study.md`](docs/phase8_portfolio/03_Notion_Case_Study.md) ([Live Notion](https://copper-yttrium-347.notion.site/03_Notion_Case_Study-434a7e16eb4b80ee8977dd27db004a24)) *(Video Demo: Optional)* | ✅ `Done` |
+| **Phase 9** | `v1.1.0` — Clean Core Web Portal & Read-Only AI Copilot | [`src/web/portal_router.py`](src/web/portal_router.py) • [`src/copilot/sql_tools.py`](src/copilot/sql_tools.py) • [`src/copilot/traceability_copilot.py`](src/copilot/traceability_copilot.py) • [`tests/test_web_and_copilot.py`](tests/test_web_and_copilot.py) | ✅ `Done` |
 
 *Regulatory library archived in [`docs/legal_references/README.md`](docs/legal_references/README.md).*
 

@@ -44,6 +44,14 @@
 
 ---
 
+### 2.1. Optional `v1.1.0` Extension Bullet (Clean Core Web Drop Zone & Read-Only AI Copilot — SAP Joule Pattern)
+*(Tùy chọn thêm vào CV khi ứng tuyển các team **SAP BTP**, **Digital Supply Chain** hoặc **AI-enabled ERP**):*
+
+- **EN:** **Clean Core Web Portal, Public E-Label QR & Read-Only AI Copilot (SAP Joule Pattern):** Extended the platform (`v1.1.0`) with an **SAP AL11/BTP-style CSV Drop Zone (`/portal`)**, a no-login mobile-first **Public E-Label QR UI (`/e-label`)** enforcing live `RECALLED` alerts, and a **Read-Only AI Traceability Copilot** (`PostgreSQL readonly=True`, 2-layer privacy/write guardrails, SAP T-Code remediation guidance) verified by **`30/30` passing `pytest`** E2E tests (`18` core + `12` web/AI).
+- **VI:** **Cổng Web Clean Core, Nhãn điện tử QR & Trợ lý AI Chỉ-Đọc (Mẫu SAP Joule):** Mở rộng hệ thống (`v1.1.0`) với **SAP CSV Extract Drop Zone (`/portal`)** chống Shadow IT, trang **Nhãn điện tử QR công khai (`/e-label`)** bật cảnh báo đỏ `RECALLED` tức thời, và **AI Traceability Copilot chỉ-đọc** khóa cứng `readonly=True` ở tầng PostgreSQL (hướng dẫn sửa lỗi theo T-Code SAP `MM02`/`MSC2N`/`MIGO`/`CO02`, 2 lớp chặn giá thương mại & lệnh ghi DB), đạt **`30/30` ca kiểm thử tự động `pytest` PASS**.
+
+---
+
 ## 3. LinkedIn Kit (Project Description & Announcement Post)
 
 ### 3.1. LinkedIn "Projects" Section Description

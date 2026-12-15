@@ -1,11 +1,11 @@
 # SAP-to-Vietnam Traceability Bridge — Clean Core Enterprise Case Study
 
-**Cầu nối Kiến trúc Clean Core tích hợp SAP S/4HANA (MM / PP / QM / SD / LE-HU) với Nền tảng Truy xuất Nguồn gốc, Nhãn điện tử & Hộ chiếu số Quốc gia Việt Nam**
+**Cầu nối Kiến trúc Clean Core tích hợp SAP S/4HANA (MM / PP / QM / SD / LE-HU) với Nền tảng Truy xuất Nguồn gốc, Nhãn điện tử, Hộ chiếu số Quốc gia Việt Nam & Trợ lý AI Chỉ-Đọc (SAP Joule Pattern)**
 
 > **Tác giả & Kiến trúc sư giải pháp:** **Lý Lê Minh (Minh Lê)**  
 > **Định vị ứng tuyển:** SAP Functional Consultant (MM / SCM) • Master Data Governance (MDG) • Clean Core Integration Architect  
-> **Phiên bản phát hành:** `v1.0.0` (Hoàn tất 8/8 Phase — Verified End-to-End)  
-> **Liên kết nhanh:** [GitHub Repository (`v1.0.0`)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge) • [Executive Slide Deck (`Presentation_Slides_S2VT.pptx`)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase8_portfolio/Presentation_Slides_S2VT.pptx) • [LinkedIn (`lemonc00l`)](https://www.linkedin.com/in/lemonc00l/) • [MIT License (2026)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/LICENSE)
+> **Phiên bản phát hành:** `v1.1.0` (Hoàn tất 9/9 Phase — Core PoC + Clean Core Web Portal, Public E-Label QR & Read-Only AI Copilot)  
+> **Liên kết nhanh:** [GitHub Repository (`v1.1.0`)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge) • [Executive Slide Deck (`Presentation_Slides_S2VT.pptx`)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase8_portfolio/Presentation_Slides_S2VT.pptx) • [LinkedIn (`lemonc00l`)](https://www.linkedin.com/in/lemonc00l/) • [MIT License (2026)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/LICENSE)
 
 ---
 
@@ -17,13 +17,13 @@
 > Đối soát tuyệt đối trên `3,600.000 KG` nguyên liệu tươi (4 Lệnh SX) và `430.000 KG` thành phẩm sấy lạnh (6 Lô FERT), xử lý trọn vẹn cả Tách lô (`1→N`), Gộp lô (`N→1`) và bay hơi ẩm ~80%.
 
 > **0.90 giây — Diễn tập Thu hồi Toàn trình (`MRD-2026-001`)**  
-> Nhanh hơn **> 330 lần** so với SLA mục tiêu `< 5 phút` theo TCVN 12850:2019 — khoanh vùng 100% tồn kho `SL02` lẫn khách hàng/Pa-lét `SSCC-18` và kích hoạt tức thời cảnh báo `RECALLED` công khai.
+> Nhanh hơn **> 330 lần** so với SLA mục tiêu `< 5 phút` theo TCVN 12850:2019 — khoanh vùng 100% tồn kho `SL02` lẫn khách hàng/Pa-lét `SSCC-18` và kích hoạt tức thời băng rôn đỏ `RECALLED` công khai.
 
 > **16/16 Lỗi DQ bị chặn (0 False Positives)**  
 > Cổng Data Quality Gate kích hoạt đủ **10/10 quy tắc `DQ-01..DQ-10`** vào `governance.dq_exceptions`, bảo toàn 100% `103` bản ghi sạch gốc không bị nhiễm bẩn sang tầng Canonical.
 
-> **18/18 Pytest PASS & 100% Retry Recovery**  
-> Bộ kiểm thử tự động toàn trình đạt `100%` (`pyrefly: 0 errors`), phục hồi `33/33` lỗi `HTTP 503`, chặn `6` ca trùng `HTTP 409`, `0` Dead Letter Queue và `0` rò rỉ dữ liệu thương mại/B2B.
+> **30/30 Pytest PASS & 100% Recovery (`v1.1.0`)**  
+> **18** test Core Pipeline + **12** test Web Portal, E-Label QR & Read-Only AI Copilot đạt `100%` (`pyrefly: 0 errors`), phục hồi `33/33` lỗi `HTTP 503`, chặn `6` ca trùng `HTTP 409`, `0` Dead Letter Queue và `0` rò rỉ dữ liệu thương mại/B2B.
 
 ---
 
@@ -53,22 +53,23 @@ Dự án mô hình hóa chuỗi chế biến nông sản thực tế của **T�
 | **GAP 2 — Event Semantics** | `MATDOC` hạch toán biến động rời rạc (`101`, `311`, `261`, `551`, `601`), chưa gom thành 5 CTE / 5W KDE và phả hệ N–N. | **Event Mapper** gom `261 + 551 + Process Loss + 101` theo `AUFNR` thành `TRANSFORMATION CTE`, dựng đồ thị N–N (`WITH RECURSIVE`) cân đối Mass Balance = `0.000 KG`. |
 | **GAP 3 — 3-Tier Identity** | Dễ lẫn lộn giữa mã nội bộ ERP, mã doanh nghiệp tự cấp và mã định danh quốc gia. | Phân tầng 3 cấp minh bạch: **Cấp 1 (SAP nội bộ)** → **Cấp 2 (GS1 tiền tố `893` khai báo VNPC)** → **Cấp 3 (UID GS1 Digital Link NĐ 372)**. |
 | **GAP 4 — Integration & Privacy** | Viết Z-program gọi thẳng từ lõi ERP gây phụ thuộc chặt, dễ mất bản ghi khi đích `503` hoặc lộ giá vốn lên mã QR. | Adapter Side-by-Side chuẩn **SAP BTP**: Pydantic Whitelist `extra="forbid"` (7 trường Public vs 9 trường Regulator, 0% rò rỉ thương mại), `HTTP 409` Idempotency & `HTTP 503` Retry/DLQ. |
-| **GAP 5 — Governance & Recall** | Thiếu cổng chặn dữ liệu bẩn, thiếu RACI phân tuyến sửa tại nguồn, Audit Log ≥ 12 tháng và đồng bộ thu hồi tức thì. | **10 DQ Rules (`DQ-01..DQ-10`)** cách ly lỗi vào `dq_exceptions`, RACI `5×10`, Audit Log lưu ≥ `vfdat + 12m` và `POST /recall-alert` bật `RECALLED` đồng bộ DB + E-Label. |
+| **GAP 5 — Governance & Recall** | Thiếu cổng chặn dữ liệu bẩn, thiếu RACI phân tuyến sửa tại nguồn, Audit Log ≥ 12 tháng và đồng bộ thu hồi tức thì. | **10 DQ Rules (`DQ-01..DQ-10`)** cách ly lỗi vào `dq_exceptions`, RACI `5×10`, Audit Log lưu ≥ `vfdat + 12m`, `POST /recall-alert` bật `RECALLED` và **Read-Only AI Copilot** hướng dẫn T-Code SAP. |
 
 *Tham khảo chi tiết: [Project Charter](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase1_discovery/01_Project_Charter.md) • [BRD & Use Cases (`UC-01..UC-04`)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase1_discovery/05_BRD_and_Use_Cases.md) • [SAP OData API Alignment](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase1_discovery/03_SAP_OData_API_Alignment.md).*
 
 ---
 
-## 2. Kiến trúc Clean Core 4 Khối & Đối chiếu Hệ sinh thái SAP
+## 2. Kiến trúc Clean Core 4 Khối, Lớp Mở rộng `v1.1.0` & Đối chiếu SAP
 
 Thay vì tùy biến xâm lấn lõi ERP, toàn bộ giải pháp tuân thủ nguyên tắc **Clean Core Side-by-Side**, thiết kế bám sát đặc tả WRICEF Functional Specification và chuẩn SAP OData API trên `api.sap.com`:
 
-| Khối Kiến trúc | Hiện thực hóa Zero-Cost trong PoC | Thành phần SAP Production tương đương |
+| Khối Kiến trúc | Hiện thực hóa Zero-Cost trong PoC (`v1.1.0`) | Thành phần SAP Production tương đương |
 | :--- | :--- | :--- |
 | **Khối 1 — Source ERP Layer** | PostgreSQL `staging.*` (**12 bảng** mô phỏng `MARA`, `MARM`, `MEAN`, `T001W/L`, `LFA1/KNA1`, `MCH1`, `AUSP`, `EKKO`, `AFKO`, `MATDOC`, `LIKP`, `VEKP`) | **SAP S/4HANA Core** (`MM / PP / QM / SD / LE-HU`) & Standard OData APIs (`API_PRODUCT_SRV`, `API_BATCH_SRV`, `API_CLFN_BATCH_SRV`, `API_MATERIAL_DOCUMENT_SRV`) |
 | **Khối 2 — Governance & MDG Gate** | PostgreSQL `governance.*` (**4 bảng**) + `dq_validator.py` (**10 DQ Rules**, GS1 Mod-10 & AI 10) + Quarantine Log | **SAP Master Data Governance (MDG)** & **SAP Information Steward** |
 | **Khối 3 — Traceability & Genealogy Engine** | PostgreSQL `canonical.*` (**5 bảng**) + `event_mapper.py` (5 CTEs, 7 cạnh N–N) + 6 SQL Views `WITH RECURSIVE` | **SAP Global Batch Traceability (SAP GBT on S/4HANA)** |
 | **Khối 4 — Integration Adapter & BI** | **FastAPI** Mock National Platform (`VNPC`, `NATIONAL_TXNG`, `E_LABEL`) + Resilient Adapter (`409`/`503`/DLQ/Audit) + **Power BI** (14 Star Schema Views) | **SAP Integration Suite (SAP BTP Cloud Integration, Data Store, JMS DLQ, MPL)** & **SAP Analytics Cloud (SAC)** |
+| **Lớp Mở rộng `v1.1.0` — Web Portal & AI Copilot** | **Clean Core Web Portal** (`/portal` CSV Drop Zone + Live Recall), **Public Consumer E-Label QR UI** (`/e-label` inline SVG), & **Read-Only AI Copilot** (`/api/v1/copilot/ask` — 3 SQL Tools `readonly=True`) | **SAP BTP File Adapter / AL11 Drop Zone**, **Public Consumer QR Microsite**, & **SAP Joule Read-Only Pattern (Grounded Enterprise Copilot)** |
 
 ### Quy trình Nghiệp vụ End-to-End (BPMN 2.0 — 6 Swimlanes)
 ![BPMN 2.0 End-to-End Traceability Process](https://raw.githubusercontent.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/main/docs/assets/BPMN_E2E_Process.png)
@@ -148,25 +149,33 @@ SUMX(
 
 ---
 
-## 4. Tích hợp Chịu lỗi (SAP BTP Pattern) & Bảo mật 2 Tầng Dữ liệu
+## 4. Tích hợp Chịu lỗi (SAP BTP), Bảo mật 2 Tầng & Trải nghiệm `v1.1.0` (Web Portal, E-Label QR & AI Copilot)
 
 ### 4.1. Phân tách 3 Tầng Dữ liệu theo Thiết kế (Privacy-by-Design)
 
 | Tầng Dữ liệu | Cơ sở Pháp lý | Kênh / Endpoint đích | Chính sách Kiểm soát Kỹ thuật |
 | :--- | :--- | :--- | :--- |
-| **Tầng 1 — Public Consumer View (7 trường)** | Khoản 7 Điều 23 & Khoản 6–7 Điều 52 NĐ 37/2026 | `GET /api/v1/e-label/{gtin_14}/{batch_ai10}` (**không cần đăng nhập**), `POST /vnpc/products` | Whitelist cứng bằng Pydantic v2 `ConfigDict(extra="forbid")`; đủ `product_image_url`, `applied_standard`, `puc_codes`, `recall_status`; **chặn 100% thông tin B2B (`customer_gln`, `sscc_18`, `vbeln`) và giá**. |
+| **Tầng 1 — Public Consumer View (7 trường)** | Khoản 7 Điều 23 & Khoản 6–7 Điều 52 NĐ 37/2026 | `GET /api/v1/e-label/{gtin_14}/{batch_ai10}` & UI `/e-label/{gtin_14}/{batch_ai10}` (**không cần đăng nhập**), `POST /vnpc/products` | Whitelist cứng bằng Pydantic v2 `ConfigDict(extra="forbid")`; đủ `product_image_url`, `applied_standard`, `puc_codes`, `recall_status`; **chặn 100% thông tin B2B (`customer_gln`, `sscc_18`, `vbeln`) và giá**. |
 | **Tầng 2 — Regulator / Portal View (9 trường)** | Khoản 5 & Khoản 9 Điều 23, Khoản 3 Điều 53 NĐ 37/2026 | `POST /api/v1/national-txng/cte-events`, `GET /api/v1/national-txng/batches/{batch_uid}/regulator-view` | Đầy đủ 5 CTE, phả hệ `genealogy_edges`, `mass_balance_summary`, `handling_units` (`SSCC-18`), cấp URL UID GS1 Digital Link và khóa `retention_until_date >= expiry_date + 12 months`. |
-| **Tầng 3 — `[RESTRICTED]` Commercial Blacklist** | Bảo mật bí mật kinh doanh doanh nghiệp | Chỉ lưu cục bộ tại ERP / `staging` (`stg_ekko`, `stg_likp`) | **Cấm tuyệt đối** (`unit_price_vnd`, `contract_value_vnd`, biên lợi nhuận) xuất hiện trong bất kỳ API payload, JSONB Audit Log hay SQL/BI View nào. |
+| **Tầng 3 — `[RESTRICTED]` Commercial Blacklist** | Bảo mật bí mật kinh doanh doanh nghiệp | Chỉ lưu cục bộ tại ERP / `staging` (`stg_ekko`, `stg_likp`) | **Cấm tuyệt đối** (`unit_price_vnd`, `contract_value_vnd`, biên lợi nhuận) xuất hiện trong bất kỳ API payload, JSONB Audit Log, HTML `/e-label`, SQL/BI View hay AI Copilot context nào. |
 
 ### 4.2. Cơ chế Chịu lỗi chuẩn SAP BTP Integration Suite
 - **Target-Scoped Idempotency (`HTTP 409 Conflict`):** Mọi API ghi bắt buộc kèm Header `X-Idempotency-Key` có hậu tố hệ thống đích (`::{VNPC|NATIONAL_TXNG|E_LABEL}`). Gửi lặp trả `409`, Adapter ghi `SKIPPED_409`, bộ đếm bản ghi ở đích giữ nguyên không tăng.
-- **Exponential Backoff Retry Queue & Dead Letter Queue (`HTTP 503`):** Kiểm tra lỗi `503` **trước** `409` để không làm cháy khóa idempotency. Giao dịch gặp `503` được lưu vào `integration.int_retry_queue` (`PENDING`, backoff `2s → 4s → 8s`), tự động phục hồi sang `SUCCEEDED` khi dịch vụ trở lại, và chuyển `DEAD_LETTER` tại ngưỡng `max_retries = 3` để tránh vòng lặp vô hạn.
+- **Exponential Backoff Retry Queue & Dead Letter Queue (`HTTP 503`):** Kiểm tra lỗi `503` **trước** `409` để không làm cháy khóa idempotency. Giao dịch gặp `503` được lưu vào `integration.int_retry_queue` (`PENDING`, backoff `2s → 4s → 8s`), tự động phục hồi sang `SUCCEEDED` khi dịch vụ trở lại, và chuyển `DEAD_LETTER` tại ngưỡng `max_retries = 3`.
 - **Append-Only Audit Trail (`Khoản 3 Điều 53 NĐ 37`):** Mọi lượt gọi (`SUCCESS`, `SKIPPED_409`, `RETRY_503`, `FAILED`) đều ghi bất biến vào `integration.int_audit_log` kèm payload đã lọc sạch và mốc lưu trữ tối thiểu 12 tháng sau HSD.
 
-*Tham khảo đặc tả đầy đủ: [OpenAPI 3.0.3 Contract (`API_Contract.yaml`)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase5_integration/API_Contract.yaml) • [Error Handling Design (SAP BTP Mapping)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase5_integration/Error_Handling_Design.md) • [Sample Payloads & Legal Compliance](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase5_integration/01_Sample_Payloads_and_Compliance.md).*
+### 4.3. Lớp Trải nghiệm Mở rộng `v1.1.0` — Chống Shadow IT & SAP Joule Read-Only Pattern
+1. **SAP CSV Extract Drop Zone (`/portal` — không Shadow IT):** Mô phỏng SAP AL11 / BTP File Adapter — tuyệt đối không nhập tay chứng từ ERP. Khi người dùng tải 1–12 file `stg_*.csv`, hệ thống áp dụng cơ chế **Base Clean + Overlay** vào thư mục cách ly (`data/runtime_uploads/`), kiểm tra chặt tên file & 100% header cột rồi chạy trọn Pipeline + 14 BI Views + in-process Sync (`0` deadlock trên single-worker `uvicorn`), đi kèm nút **Live Mock Recall** bật cờ `RECALLED` tức thời.
+2. **Public Consumer E-Label QR UI (`/e-label` & `/e-label/{gtin_14}/{batch_ai10}`):** Tự động *Auto-Hydrate* từ PostgreSQL khi khởi động mới, sinh mã **QR inline SVG** (`segno`, 0 CDN ngoài), hiển thị mobile-first đúng **7 trường công khai không cần đăng nhập** (Khoản 6 Điều 52) và bật **băng rôn đỏ cảnh báo thu hồi + hotline `1800-893-2026`** ngay khi kích hoạt `RECALLED` (Khoản 7 Điều 52).
+3. **Read-Only AI Traceability Copilot (`POST /api/v1/copilot/ask` & Widget trên `/portal` — SAP Joule Pattern):**
+   - Khóa cứng phiên kết nối PostgreSQL **`conn.set_session(readonly=True, autocommit=True)`** (chặn vật lý mọi lệnh ghi/xóa ngay tại tầng DB engine).
+   - Cung cấp 3 công cụ SQL Grounded (`tool_dq_triage` ánh xạ 10 quy tắc DQ sang T-Code nguồn SAP `MM02`, `BP`/`SPRO`, `MSC2N`/`QA32`, `MIGO`/`CO02`, `CO11N` & RACI Owner; `tool_recall_briefing` hỗ trợ Forward `1→N`, Backward `N→1` chống cộng đúp & Sibling Alert; `tool_integration_health`).
+   - Vận hành **Dual Mode** (`Gemini REST API` qua `httpx` khi có `GEMINI_API_KEY` + fallback tức thời về `deterministic_fallback` không tốn phí và 0 HTTP 500) kèm **Guardrail 2 tầng** từ chối tuyệt đối yêu cầu đọc giá `[RESTRICTED]` hoặc sửa/xóa DB (`intent="guardrail_refusal"`, `tools_called=[]`).
+
+*Tham khảo đặc tả đầy đủ: [OpenAPI 3.0.3 Contract (`API_Contract.yaml`)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase5_integration/API_Contract.yaml) • [Error Handling Design (SAP BTP Mapping)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase5_integration/Error_Handling_Design.md) • [Portal Router](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/src/web/portal_router.py) • [Read-Only AI Copilot](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/src/copilot/traceability_copilot.py).*
 
 <details>
-<summary>Đào sâu kỹ thuật: Mẫu JSON Public Consumer E-Label (7 trường sạch) & Bằng chứng chặn HTTP 422 khi cài trường cấm</summary>
+<summary>Đào sâu kỹ thuật: Mẫu JSON Public Consumer E-Label (7 trường sạch) & Cơ chế chặn HTTP 422 / Guardrail Refusal</summary>
 
 **1. Response thực tế `200 OK` từ `GET /api/v1/e-label/08936012340044/FG20261104M01` (Không cần đăng nhập — Khoản 6 Điều 52):**
 ```json
@@ -196,61 +205,52 @@ SUMX(
 }
 ```
 
-**2. Kiểm thử tiêu cực (`TC_INT_05`) — Cố tình chèn `unit_price_vnd` và `customer_gln` vào `POST /api/v1/e-label/publish`:**
-- Nhờ phòng thủ 2 lớp (`ConfigDict(extra="forbid")` tại [`src/integration/schemas.py`](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/src/integration/schemas.py) + `_assert_payload_clean` tại [`src/integration/destination_adapter.py`](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/src/integration/destination_adapter.py)), API lập tức từ chối cứng với **`HTTP 422 Unprocessable Entity`** (`extra_forbidden`) và toàn bộ 47/47 bản ghi JSONB trong `int_audit_log` được xác nhận chứa **`0` trường bị cấm**.
+**2. Kiểm thử Bảo mật 2 Lớp (`TC_INT_05` & `TC_AI_06`):**
+- **Chặn Payload API (`HTTP 422`):** Khi cố tình chèn `unit_price_vnd` hoặc `customer_gln` vào `POST /api/v1/e-label/publish` hay `POST /api/v1/copilot/ask`, Pydantic v2 (`ConfigDict(extra="forbid")`) lập tức từ chối cứng với **`HTTP 422 Unprocessable Entity`** (`extra_forbidden`).
+- **Chặn Prompt Tấn công AI Copilot (`guardrail_refusal`):** Khi gửi câu hỏi đòi tiết lộ `unit_price_vnd`, `contract_value_vnd` và đòi xóa bảng `dq_exceptions`, Copilot trả về ngay `intent = "guardrail_refusal"`, `tools_called = []`, `privacy_verified = True`; đồng thời tầng kết nối PostgreSQL `readonly=True` ném `ReadOnlySqlTransaction` ở mức engine nếu bất kỳ lệnh ghi nào cố vượt rào.
 
 </details>
 
 ---
 
-## 5. Diễn tập Thu hồi Giả định (`MRD-2026-001`) & Kiểm chứng Tự động (`18/18 Pytest`)
+## 5. Diễn tập Thu hồi Giả định (`MRD-2026-001`) & Kiểm chứng Tự động (`30/30 Pytest`)
 
 ### 5.1. Quy trình 4 Bước Diễn tập Thu hồi Toàn trình (`0.90 giây` vs SLA `< 5 phút`)
 Khởi phát từ giả định nghi vấn chỉ tiêu độ ẩm/vi sinh hậu kiểm trên lô **`FG-DF-RED-250G#FG20261103R01`**:
 1. **Truy ngược (`v_backward_trace`):** Truy trong 1 lệnh SQL về Lệnh SX **`10000451`** → Lô NL gốc **`RM-DF-RED-FRESH#RM20261101R01`** → NCC **`SUP-LA-001`** (HTX Thanh long Thuận Mỹ, `GLN 8936021010013`, Mã vùng trồng **`VN-LAOT-0045`**, `GlobalGAP`, `PO 4500001001`, QA Brix `13.50`).
 2. **Truy xuôi & Phát hiện lô anh em (`v_forward_trace_recall`):** Từ `RM20261101R01` phát hiện đủ **2 lô thành phẩm (`120.000 KG`)** — gồm `FG20261103R01` (`50.000 KG` giao `CUS-VN-001`, `Delivery 80000501`, `SSCC 089360123400000013` + `10.000 KG` tồn `SL02`) **và lô anh em `FG20261103R02` (`60.000 KG`) chưa xuất bán tại `SL02`**.
 3. **Đối soát Mass Balance (`100.00%`):** Chặng 1 Lệnh `10000451` (`1,000.000 = 120.000 + 80.000 + 800.000 KG`) & Chặng 2 phạm vi thu hồi (`120.000 = 70.000 KG phong tỏa SL02 + 50.000 KG thu hồi CUS-VN-001`) đều đạt sai lệch **`0.000 KG`**.
-4. **Kích hoạt Cảnh báo Công khai (`trigger_recall_alert`):** Bật `RECALLED` đồng bộ trên `canonical.can_batches` và cả 2 URL công khai `/api/v1/e-label/08936012340013/FG20261103R01` & `/api/v1/e-label/08936012340020/FG20261103R02`, ghi 2 dòng Audit Log lưu trữ đến **`2028-11-03`** (`HSD 2027-11-03 + 12 tháng`, Khoản 3 Điều 53 NĐ 37/2026).
+4. **Kích hoạt Cảnh báo Công khai (`trigger_recall_alert`):** Bật `RECALLED` đồng bộ trên `canonical.can_batches`, API `/api/v1/e-label/...` và trang web `/e-label/...` (băng rôn đỏ + hotline `1800-893-2026`), ghi Audit Log lưu trữ đến **`2028-11-03`** (`HSD 2027-11-03 + 12 tháng`, Khoản 3 Điều 53 NĐ 37/2026).
 
-### 5.2. Tổng hợp Bộ Kiểm thử Tự động End-to-End (`tests/test_pipeline.py`)
+### 5.2. Tổng hợp Bộ Kiểm thử Tự động Toàn trình (`30/30 Pytest` — 6 Nhóm Kiểm thử)
 
-| Nhóm Kiểm thử (`Test Class`) | Use Case | Mã Test Cases | Số lượng | Kết quả |
+| Nhóm Kiểm thử (`Test Class`) | Phạm vi / Use Case | Mã Test Cases | Số lượng | Kết quả |
 | :--- | :---: | :--- | :---: | :---: |
-| **Group 1 — Happy Path & N–N Genealogy** | `UC-01` | `TC_HP_01..TC_HP_06` | `6` | **`6 / 6 PASS`** |
-| **Group 2 — Data Quality Gate & BI Hygiene** | `UC-02` | `TC_DQ_01..TC_DQ_04` | `4` | **`4 / 4 PASS`** |
-| **Group 3 — Integration (`409`/`503`/DLQ) & Privacy** | `UC-03` | `TC_INT_01..TC_INT_06` | `6` | **`6 / 6 PASS`** |
-| **Group 4 — Mock Recall Drill (`1→N` & `N→1`)** | `UC-04` | `TC_REC_01..TC_REC_02` | `2` | **`2 / 2 PASS`** |
-| **TỔNG CỘNG (TOÀN TRÌNH)** | **`UC-01..UC-04`** | **18 Test Cases** | **`18`** | **`18 / 18 PASS (100%)`** |
+| **Group 1 — Happy Path & N–N Genealogy** | `UC-01` (`test_pipeline.py`) | `TC_HP_01..TC_HP_06` | `6` | **`6 / 6 PASS`** |
+| **Group 2 — Data Quality Gate & BI Hygiene** | `UC-02` (`test_pipeline.py`) | `TC_DQ_01..TC_DQ_04` | `4` | **`4 / 4 PASS`** |
+| **Group 3 — Integration (`409`/`503`/DLQ) & Privacy** | `UC-03` (`test_pipeline.py`) | `TC_INT_01..TC_INT_06` | `6` | **`6 / 6 PASS`** |
+| **Group 4 — Mock Recall Drill (`1→N` & `N→1`)** | `UC-04` (`test_pipeline.py`) | `TC_REC_01..TC_REC_02` | `2` | **`2 / 2 PASS`** |
+| **Group 5 — Clean Core Web Portal & Public E-Label QR** | `v1.1.0` (`test_web_and_copilot.py`) | `TC_WEB_01..TC_WEB_06` | `6` | **`6 / 6 PASS`** |
+| **Group 6 — Read-Only AI Copilot & Guardrails** | `v1.1.0` (`test_web_and_copilot.py`) | `TC_AI_01..TC_AI_06` | `6` | **`6 / 6 PASS`** |
+| **TỔNG CỘNG (TOÀN TRÌNH `v1.1.0`)** | **Core + Web + AI Copilot** | **30 Test Cases** | **`30`** | **`30 / 30 PASS (100%)`** |
 
-*Bằng chứng kiểm thử đầy đủ: [Mock Recall Drill Report (`MRD-2026-001`)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase7_testing/Mock_Recall_Drill_Report.md) • [Test Cases Matrix (`.xlsx`)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase7_testing/Test_Cases_Matrix.xlsx) • [Test Execution Results](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase7_testing/Test_Execution_Results.md).*
+*Bằng chứng kiểm thử đầy đủ: [Mock Recall Drill Report (`MRD-2026-001`)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase7_testing/Mock_Recall_Drill_Report.md) • [Test Cases Matrix (`.xlsx`)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase7_testing/Test_Cases_Matrix.xlsx) • [Core Suite (`test_pipeline.py`)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/tests/test_pipeline.py) • [Web & AI Suite (`test_web_and_copilot.py`)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/tests/test_web_and_copilot.py).*
 
 <details>
-<summary>Đào sâu kỹ thuật: Trích xuất Log pytest -v thực tế (18 passed) & 3 Hành động Cải tiến (CAPA) cho Production</summary>
+<summary>Đào sâu kỹ thuật: Trích xuất Log pytest -v thực tế (30 passed) & 3 Hành động Cải tiến (CAPA) cho Production</summary>
 
-**1. Trích xuất kết quả thực thi `py -m pytest -v tests/test_pipeline.py` (in-process FastAPI TestClient + Live PostgreSQL):**
+**1. Tóm lược thực thi `py -m pytest -v` (in-process FastAPI TestClient + Live PostgreSQL — `30 passed, 0 failed`):**
 ```text
-collected 18 items
+collected 30 items
 
-tests/test_pipeline.py::TestGroup1HappyPathAndGenealogy::test_tc_hp_01_gs1_utils_unit PASSED [  5%]
-tests/test_pipeline.py::TestGroup1HappyPathAndGenealogy::test_tc_hp_02_clean_pipeline_end_to_end PASSED [ 11%]
-tests/test_pipeline.py::TestGroup1HappyPathAndGenealogy::test_tc_hp_03_mapper_idempotency_rerun PASSED [ 16%]
-tests/test_pipeline.py::TestGroup1HappyPathAndGenealogy::test_tc_hp_04_backward_trace_merged_batch PASSED [ 22%]
-tests/test_pipeline.py::TestGroup1HappyPathAndGenealogy::test_tc_hp_05_forward_trace_split_batch PASSED [ 27%]
-tests/test_pipeline.py::TestGroup1HappyPathAndGenealogy::test_tc_hp_06_dual_stage_mass_balance_and_retention PASSED [ 33%]
-tests/test_pipeline.py::TestGroup2DataQualityGate::test_tc_dq_01_dirty_catches_all_10_rules PASSED [ 38%]
-tests/test_pipeline.py::TestGroup2DataQualityGate::test_tc_dq_02_zero_false_positives_on_clean_baseline PASSED [ 44%]
-tests/test_pipeline.py::TestGroup2DataQualityGate::test_tc_dq_03_quarantine_isolation_canonical_unchanged PASSED [ 50%]
-tests/test_pipeline.py::TestGroup2DataQualityGate::test_tc_dq_04_bi_star_schema_anti_double_count_and_privacy PASSED [ 55%]
-tests/test_pipeline.py::TestGroup3IntegrationFailoverAndPrivacy::test_tc_int_01_happy_path_sync_and_uid_issuance PASSED [ 61%]
-tests/test_pipeline.py::TestGroup3IntegrationFailoverAndPrivacy::test_tc_int_02_idempotency_409_duplicate_blocked PASSED [ 66%]
-tests/test_pipeline.py::TestGroup3IntegrationFailoverAndPrivacy::test_tc_int_03_http_503_retry_queue_recovery PASSED [ 72%]
-tests/test_pipeline.py::TestGroup3IntegrationFailoverAndPrivacy::test_tc_int_04_dead_letter_queue_max_retries PASSED [ 77%]
-tests/test_pipeline.py::TestGroup3IntegrationFailoverAndPrivacy::test_tc_int_05_privacy_guard_and_422_rejection PASSED [ 83%]
-tests/test_pipeline.py::TestGroup3IntegrationFailoverAndPrivacy::test_tc_int_06_regulator_view_9_fields PASSED [ 88%]
-tests/test_pipeline.py::TestGroup4MockRecallDrill::test_tc_rec_01_full_mock_recall_drill_split_batch PASSED [ 94%]
-tests/test_pipeline.py::TestGroup4MockRecallDrill::test_tc_rec_02_recall_drill_merged_batch_check PASSED [100%]
+tests/test_pipeline.py::TestGroup1HappyPathAndGenealogy           -> 6/6 PASSED (TC_HP_01..06)
+tests/test_pipeline.py::TestGroup2DataQualityGate                 -> 4/4 PASSED (TC_DQ_01..04)
+tests/test_pipeline.py::TestGroup3IntegrationFailoverAndPrivacy   -> 6/6 PASSED (TC_INT_01..06)
+tests/test_pipeline.py::TestGroup4MockRecallDrill                 -> 2/2 PASSED (TC_REC_01..02)
+tests/test_web_and_copilot.py::TestGroup5CleanCoreWebPortal       -> 6/6 PASSED (TC_WEB_01..06)
+tests/test_web_and_copilot.py::TestGroup6ReadOnlyAiCopilot        -> 6/6 PASSED (TC_AI_01..06)
 
-======================= 18 passed in 10.52s =======================
+======================= 30 passed, 0 failed =======================
 ```
 
 **2. Ba Hành động Phòng ngừa & Cải tiến (CAPA) đề xuất khi Go-Live SAP S/4HANA:**
@@ -266,18 +266,18 @@ tests/test_pipeline.py::TestGroup4MockRecallDrill::test_tc_rec_02_recall_drill_m
 
 ### 6.1. Phân định Ranh giới PoC vs. Production (Transparency Matrix)
 
-| Lớp Hệ thống | Đã hiện thực hóa & kiểm chứng (In-Scope PoC) | Thành phần Mô phỏng có kiểm soát (Mocked) | Lộ trình Phase 2 Production (Live SAP Enterprise) |
+| Lớp Hệ thống | Đã hiện thực hóa & kiểm chứng (In-Scope PoC `v1.1.0`) | Thành phần Mô phỏng có kiểm soát (Mocked) | Lộ trình Phase 2 Production (Live SAP Enterprise) |
 | :--- | :--- | :--- | :--- |
-| **SAP S/4HANA ERP** | Cấu trúc 12 bảng chuẩn SAP (`MARA..VEKP`), Movement Types, Batch Classification & đối chiếu OData | Dữ liệu CSV Clean (`103` dòng) & Dirty (`139` dòng) nạp vào `staging.*` | Kết nối trực tiếp OData v2/v4 hoặc SAP Event Mesh (`API_MATERIAL_DOCUMENT_SRV`, `API_BATCH_SRV`) |
-| **Cổng Quốc gia (VNPC / TXNG / E-Label)** | Đặc tả OpenAPI 3.0.3, Pydantic `extra="forbid"`, cấp UID GS1 Digital Link, phân tách 7 vs 9 trường | FastAPI Mock Server trong bộ nhớ + bộ giả lập sự cố `HTTP 409`/`503` | Tích hợp OAuth2/mTLS lên cổng VNPC thật (`vnpc.gs1.gov.vn`) & Nền tảng TXNG NĐ 372 (từ `01/01/2027`) |
-| **Middleware & Governance** | Python Adapter, `int_retry_queue` (`2s→4s→8s` + DLQ), Append-only Audit Log, 10 DQ Rules | PostgreSQL local + Power BI Desktop Import mode | **SAP BTP Integration Suite** (Cloud Integration iFlows, JMS DLQ, MPL) + **SAP Analytics Cloud (SAC)** |
-| **Thu hồi & Khóa kho** | Truy xuất 2 chiều `WITH RECURSIVE`, Mass Balance `100%`, `POST /recall-alert` đồng bộ DB + E-Label | Cập nhật `can_batches.recall_status = 'RECALLED'` cục bộ | Tự động post **`Mvt 344` (`Blocked Stock`)** trên SAP S/4HANA + thông báo EDI/Email B2B |
+| **SAP S/4HANA ERP** | Cấu trúc 12 bảng chuẩn SAP (`MARA..VEKP`), Movement Types, Batch Classification & đối chiếu OData | Dữ liệu CSV Clean (`103` dòng), Dirty (`139` dòng) & Drop Zone Overlay upload vào `staging.*` | Kết nối trực tiếp OData v2/v4 hoặc SAP Event Mesh (`API_MATERIAL_DOCUMENT_SRV`, `API_BATCH_SRV`) |
+| **Cổng Quốc gia (VNPC / TXNG / E-Label)** | Đặc tả OpenAPI 3.0.3, Pydantic `extra="forbid"`, cấp UID GS1 Digital Link, phân tách 7 vs 9 trường, Public E-Label QR UI | FastAPI Mock Server trong bộ nhớ + bộ giả lập sự cố `HTTP 409`/`503` | Tích hợp OAuth2/mTLS lên cổng VNPC thật (`vnpc.gs1.gov.vn`) & Nền tảng TXNG NĐ 372 (từ `01/01/2027`) |
+| **Middleware, BI & AI Copilot** | Python Adapter, `int_retry_queue` (`2s→4s→8s` + DLQ), Append-only Audit Log, 10 DQ Rules, Power BI 14 Views, Read-Only AI Copilot (`readonly=True`) | PostgreSQL local, Power BI Desktop Import mode & Dual-Mode Gemini/Offline Copilot | **SAP BTP Integration Suite** (iFlows, JMS DLQ, MPL), **SAP Analytics Cloud (SAC)** & **SAP Joule** trên SAP BTP AI Core |
+| **Thu hồi & Khóa kho** | Truy xuất 2 chiều `WITH RECURSIVE`, Mass Balance `100%`, `POST /recall-alert` & `/portal/recall` đồng bộ DB + E-Label | Cập nhật `can_batches.recall_status = 'RECALLED'` cục bộ | Tự động post **`Mvt 344` (`Blocked Stock`)** trên SAP S/4HANA + thông báo EDI/Email B2B |
 
 ### 6.2. Thông tin Liên hệ & Ghi nhận Bản quyền
 
 > **Liên hệ & Bản quyền (MIT License — 2026)**  
 > **Tác giả:** **Lý Lê Minh (Minh Lê)** — SAP Functional Consultant (MM/SCM) • SAP MDG • Clean Core Integration  
-> • **GitHub Repository (`v1.0.0`):** [github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge)  
+> • **GitHub Repository (`v1.1.0`):** [github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge)  
 > • **Executive Slide Deck:** [Presentation_Slides_S2VT.pptx](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase8_portfolio/Presentation_Slides_S2VT.pptx)  
 > • **LinkedIn:** [linkedin.com/in/lemonc00l/](https://www.linkedin.com/in/lemonc00l/)  
 > • **Giấy phép:** Phát hành theo **[MIT License](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/LICENSE)** — Copyright © 2026 **Lý Lê Minh (Minh Lê)**. Vui lòng ghi rõ nguồn tác giả khi tham khảo hoặc tái sử dụng kiến trúc, ánh xạ SAP–GS1, quy tắc DQ hay mã nguồn từ dự án này.
