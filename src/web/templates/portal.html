@@ -85,9 +85,133 @@
     border-radius: 4px;
   }
 
+  /* AI Traceability Copilot Widget (SAP Joule Pattern — Flat Corporate Navy/Amber) */
+  .copilot-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--amber);
+    border-radius: 8px;
+    padding: 1.05rem 1.2rem;
+    margin-bottom: 1.15rem;
+  }
+  .copilot-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .copilot-title-wrap h2 {
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin: 0;
+  }
+  .copilot-title-wrap p {
+    font-size: 0.82rem;
+    color: var(--slate);
+    margin-top: 0.15rem;
+  }
+  .gov-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .gov-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.22rem 0.55rem;
+    border-radius: 4px;
+    border: 1px solid var(--navy);
+    background: #EFF4FA;
+    color: var(--navy);
+  }
+  .gov-pill.amber {
+    border-color: var(--amber);
+    background: #FEF9E7;
+    color: #92400E;
+  }
+  .gov-pill.emerald {
+    border-color: var(--emerald);
+    background: #ECFDF5;
+    color: var(--emerald);
+  }
+  .sample-questions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+  }
+  .sample-btn {
+    background: #F8FAFC;
+    color: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.42rem 0.72rem;
+    font-size: 0.81rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    text-align: left;
+  }
+  .sample-btn:hover {
+    background: #EFF4FA;
+    border-color: var(--navy);
+  }
+  .copilot-input-row {
+    display: flex;
+    gap: 0.6rem;
+    align-items: stretch;
+  }
+  .copilot-input-row input {
+    flex: 1;
+    min-width: 0;
+  }
+  .copilot-output {
+    margin-top: 0.85rem;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    border-radius: 6px;
+    padding: 0.85rem 1rem;
+  }
+  .copilot-output.refusal {
+    border-left-color: var(--crimson);
+    background: #FEF2F2;
+  }
+  .copilot-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 0.76rem;
+  }
+  .copilot-answer {
+    font-size: 0.88rem;
+    line-height: 1.58;
+    color: #1E293B;
+    word-break: break-word;
+  }
+  .copilot-answer code {
+    font-family: Consolas, monospace;
+    font-size: 0.82rem;
+    background: #E2E8F0;
+    color: var(--navy);
+    padding: 0.06rem 0.32rem;
+    border-radius: 4px;
+  }
+
   @media (max-width: 960px) {
     .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .two-col { grid-template-columns: 1fr; }
+    .copilot-input-row { flex-direction: column; }
   }
   @media (max-width: 560px) {
     .kpi-grid { grid-template-columns: 1fr; }
@@ -135,6 +259,55 @@
     <div class="kpi-label">Trạng thái Đồng bộ API</div>
     <div class="kpi-value ok">{{ kpis.api_success_calls }} SUCCESS</div>
     <div class="kpi-sub">Tổng {{ kpis.api_total_calls }} lượt (409: {{ kpis.api_409_calls }} &bull; 503: {{ kpis.api_503_calls }})</div>
+  </div>
+</section>
+
+<!-- AI Traceability Copilot Widget (Read-Only • SAP Joule Pattern) -->
+<section class="copilot-card" aria-label="AI Traceability Copilot">
+  <div class="copilot-header">
+    <div class="copilot-title-wrap">
+      <h2>AI Traceability Copilot (Read-Only &bull; SAP Joule Pattern)</h2>
+      <p>Trợ lý phân tích truy xuất nguồn gốc chạy hoàn toàn trên công cụ SQL chỉ-đọc (PostgreSQL Clean Core &amp; BI Views).</p>
+    </div>
+    <div class="gov-badges">
+      <span class="gov-pill">READ-ONLY SQL TOOLS</span>
+      <span class="gov-pill amber">0 DB WRITE</span>
+      <span class="gov-pill emerald">0 COMMERCIAL PRICE ACCESS</span>
+    </div>
+  </div>
+
+  <div class="sample-questions" aria-label="Câu hỏi mẫu 1 chạm">
+    <button type="button" class="sample-btn" data-copilot-q="Tóm tắt lỗi DQ hiện tại và hướng dẫn T-Code SAP để xử lý?">
+      1. Tóm tắt lỗi DQ hiện tại và hướng dẫn T-Code SAP để xử lý?
+    </button>
+    <button type="button" class="sample-btn" data-copilot-q="Khoanh vùng thu hồi lô nguyên liệu RM20261101R01">
+      2. Khoanh vùng thu hồi lô nguyên liệu RM20261101R01
+    </button>
+    <button type="button" class="sample-btn" data-copilot-q="Truy ngược nguồn gốc lô thành phẩm gộp FG20261104M01">
+      3. Truy ngược nguồn gốc lô thành phẩm gộp FG20261104M01
+    </button>
+    <button type="button" class="sample-btn" data-copilot-q="Kiểm tra sức khỏe đồng bộ API (409/503) và Retry Queue">
+      4. Kiểm tra sức khỏe đồng bộ API (409/503) và Retry Queue
+    </button>
+  </div>
+
+  <form id="copilot-form" class="copilot-input-row" autocomplete="off">
+    <input
+      id="copilot-question"
+      name="question"
+      type="text"
+      class="form-control"
+      minlength="3"
+      maxlength="500"
+      placeholder="Nhập câu hỏi nghiệp vụ SAP (ví dụ: Khoanh vùng thu hồi RM20261101R01, kiểm tra lỗi DQ, 409/503)..."
+      required
+    />
+    <button id="copilot-submit" type="submit" class="btn btn-primary">Hỏi AI Copilot</button>
+  </form>
+
+  <div id="copilot-output" class="copilot-output" hidden>
+    <div id="copilot-meta" class="copilot-meta"></div>
+    <div id="copilot-answer" class="copilot-answer"></div>
   </div>
 </section>
 
@@ -302,4 +475,104 @@
   <p class="muted">Không phát hiện ngoại lệ chất lượng dữ liệu nào trong phiên chạy hiện tại (Overall DQ Pass Rate = 100.00%).</p>
   {% endif %}
 </section>
+
+<script>
+(function () {
+  const form = document.getElementById("copilot-form");
+  const input = document.getElementById("copilot-question");
+  const submitBtn = document.getElementById("copilot-submit");
+  const outputBox = document.getElementById("copilot-output");
+  const metaEl = document.getElementById("copilot-meta");
+  const answerEl = document.getElementById("copilot-answer");
+  const sampleBtns = document.querySelectorAll(".sample-btn");
+
+  function escapeHtml(raw) {
+    return String(raw)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function renderSafeMarkdown(text) {
+    const escaped = escapeHtml(text);
+    return escaped
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\n/g, "<br>");
+  }
+
+  async function askCopilot(questionText) {
+    const q = questionText.trim();
+    if (q.length < 3) return;
+
+    input.value = q;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Đang truy vấn SQL...";
+    outputBox.hidden = false;
+    outputBox.classList.remove("refusal");
+    metaEl.innerHTML = '<span class="badge badge-navy">Đang chạy công cụ Read-Only SQL...</span>';
+    answerEl.textContent = "Đang tổng hợp dữ liệu thực tế từ PostgreSQL Clean Core...";
+
+    try {
+      const resp = await fetch("/api/v1/copilot/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: q })
+      });
+      const data = await resp.json();
+
+      if (!resp.ok) {
+        outputBox.classList.add("refusal");
+        metaEl.innerHTML = '<span class="badge badge-critical">HTTP ' + escapeHtml(resp.status) + "</span>";
+        answerEl.textContent = data.detail ? JSON.stringify(data.detail) : "Yêu cầu không hợp lệ.";
+        return;
+      }
+
+      if (data.intent === "guardrail_refusal") {
+        outputBox.classList.add("refusal");
+      }
+
+      const modeLabel = data.mode_used === "gemini_live"
+        ? "Mode: Gemini Live"
+        : "Mode: Offline Deterministic";
+      const modeClass = data.mode_used === "gemini_live" ? "badge-active" : "badge-navy";
+      const toolsText = (Array.isArray(data.tools_called) && data.tools_called.length > 0)
+        ? data.tools_called.map(function (t) { return "<code>" + escapeHtml(t) + "</code>"; }).join(" ")
+        : '<span class="badge badge-critical">0 SQL tools (Guardrail)</span>';
+      const privacyBadge = data.privacy_verified
+        ? '<span class="badge badge-active">Privacy Verified</span>'
+        : '<span class="badge badge-critical">Privacy Alert</span>';
+
+      metaEl.innerHTML =
+        '<span class="badge ' + modeClass + '">' + escapeHtml(modeLabel) + "</span>" +
+        '<span class="badge badge-navy">Intent: ' + escapeHtml(data.intent) + "</span>" +
+        privacyBadge +
+        "<span>Tools: " + toolsText + "</span>";
+
+      answerEl.innerHTML = renderSafeMarkdown(data.answer_markdown || "");
+    } catch (err) {
+      outputBox.classList.add("refusal");
+      metaEl.innerHTML = '<span class="badge badge-critical">Connection Error</span>';
+      answerEl.textContent = "Không thể kết nối tới endpoint /api/v1/copilot/ask: " + String(err);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Hỏi AI Copilot";
+    }
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    askCopilot(input.value);
+  });
+
+  sampleBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const q = btn.getAttribute("data-copilot-q") || "";
+      askCopilot(q);
+    });
+  });
+})();
+</script>
 {% endblock %}

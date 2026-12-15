@@ -31,6 +31,11 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from fastapi.testclient import TestClient
 
+from src.copilot.traceability_copilot import (
+    CopilotAskRequest,
+    CopilotAskResponse,
+    ask_traceability_copilot,
+)
 from src.db import PROJECT_ROOT, get_db_connection
 from src.integration.destination_adapter import (
     APPLIED_STANDARD,
@@ -60,6 +65,7 @@ ALLOWED_STAGING_FILES: dict[str, str] = {f"{table}.csv": table for table in STAG
 
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 router = APIRouter(include_in_schema=False)
+copilot_router = APIRouter(tags=["AI Copilot"])
 
 
 def _now_vn() -> datetime:
@@ -748,3 +754,18 @@ def get_elabel_detail(request: Request, gtin_14: str, batch_ai10: str) -> HTMLRe
         },
         status_code=200,
     )
+
+
+# =============================================================================
+# Read-Only AI Traceability Copilot API (SAP Joule Pattern — Exposed in /docs)
+# =============================================================================
+
+
+@copilot_router.post(
+    "/api/v1/copilot/ask",
+    response_model=CopilotAskResponse,
+    summary="Hỏi AI Traceability Copilot (Read-Only SQL Tools — 0 DB Write, 0 Commercial Price)",
+)
+def post_copilot_ask(payload: CopilotAskRequest) -> CopilotAskResponse:
+    """Grounded Read-Only AI Copilot endpoint backed by PostgreSQL read-only views."""
+    return ask_traceability_copilot(payload.question)

@@ -602,10 +602,11 @@ def reset_mock_state() -> MockResetResponse:
     )
 
 
-# Mount Clean Core Web Portal (/portal) & Public Consumer E-Label UI (/e-label)
-from src.web.portal_router import router as portal_router
+# Mount Clean Core Web Portal (/portal), Public E-Label UI (/e-label) & AI Copilot API
+from src.web.portal_router import copilot_router, router as portal_router
 
 app.include_router(portal_router)
+app.include_router(copilot_router)
 
 
 if __name__ == "__main__":
