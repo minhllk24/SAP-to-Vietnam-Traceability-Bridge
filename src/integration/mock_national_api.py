@@ -602,6 +602,12 @@ def reset_mock_state() -> MockResetResponse:
     )
 
 
+# Mount Clean Core Web Portal (/portal) & Public Consumer E-Label UI (/e-label)
+from src.web.portal_router import router as portal_router
+
+app.include_router(portal_router)
+
+
 if __name__ == "__main__":
     import uvicorn
 

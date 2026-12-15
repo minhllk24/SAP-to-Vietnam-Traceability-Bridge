@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Danh mục Nhãn điện tử Công khai (NĐ 37/2026) | SAP-to-Vietnam Traceability Bridge{% endblock %}
+
+{% block extra_head %}
+<style>
+  .hero {
+    background: var(--navy);
+    color: var(--white);
+    border-left: 5px solid var(--amber);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.15rem;
+  }
+  .hero h1 { font-size: 1.2rem; margin-bottom: 0.25rem; }
+  .hero p { font-size: 0.87rem; color: #CBD5E1; }
+
+  .label-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .label-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--navy);
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .label-card.recalled { border-top-color: var(--crimson); }
+
+  .label-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .label-name { font-size: 0.96rem; font-weight: 700; color: var(--navy); }
+  .label-meta { font-size: 0.82rem; color: var(--slate); margin-top: 0.3rem; }
+
+  .qr-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #F8FAFC;
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 0.75rem;
+  }
+  .qr-box svg { width: 136px; height: 136px; display: block; }
+  .qr-caption { font-size: 0.74rem; color: var(--slate); margin-top: 0.4rem; }
+
+  @media (max-width: 980px) {
+    .label-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .label-grid { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Danh mục Nhãn điện tử Công khai (Khoản 7 Điều 23 &amp; Khoản 6 Điều 52 NĐ 37/2026)</h1>
+  <p>
+    Truy cập minh bạch <strong>không cần đăng nhập</strong> cho người tiêu dùng cuối. Quét mã QR hoặc bấm <strong>Xem Nhãn điện tử</strong> để kiểm tra 7 nhóm thông tin công khai và trạng thái cảnh báo thu hồi theo thời gian thực.
+  </p>
+</section>
+
+{% if items %}
+<section class="label-grid">
+  {% for item in items %}
+  <article class="label-card {% if item.label.recall_status == 'RECALLED' %}recalled{% endif %}">
+    <div>
+      <div class="label-top">
+        <h2 class="label-name">{{ item.label.product_name }}</h2>
+        {% if item.label.recall_status == 'RECALLED' %}
+        <span class="badge badge-recalled">RECALLED</span>
+        {% else %}
+        <span class="badge badge-active">ACTIVE</span>
+        {% endif %}
+      </div>
+      <div class="label-meta">
+        <div><strong>GTIN-14:</strong> <span class="mono">{{ item.label.gtin_14 }}</span></div>
+        <div><strong>Mã Lô AI (10):</strong> <span class="mono">{{ item.label.batch_ai10 }}</span></div>
+        <div><strong>Quy cách:</strong> {{ item.label.pack_spec }} &bull; NSX: {{ item.label.manufacture_date }}</div>
+      </div>
+    </div>
+
+    <div class="qr-box">
+      {{ item.qr_svg | safe }}
+      <span class="qr-caption">Quét QR mở Nhãn điện tử công khai</span>
+    </div>
+
+    <a href="/e-label/{{ item.label.gtin_14 }}/{{ item.label.batch_ai10 }}" class="btn {% if item.label.recall_status == 'RECALLED' %}btn-danger{% else %}btn-primary{% endif %}">
+      Xem Nhãn điện tử &rarr;
+    </a>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<div class="card">
+  <p class="muted">Hiện chưa có Nhãn điện tử nào trong hệ thống. Vui lòng chạy dữ liệu mẫu tại <a href="/portal">/portal</a>.</p>
+</div>
+{% endif %}
+{% endblock %}

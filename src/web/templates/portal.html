@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+{% block title %}SAP CSV Drop Zone &amp; Clean Core Operations | SAP-to-Vietnam Traceability Bridge{% endblock %}
+
+{% block extra_head %}
+<style>
+  .clean-core-banner {
+    background: var(--navy);
+    color: var(--white);
+    border-left: 5px solid var(--amber);
+    border-radius: 8px;
+    padding: 0.95rem 1.2rem;
+    margin-bottom: 1.15rem;
+  }
+  .clean-core-banner h1 { font-size: 1.2rem; margin-bottom: 0.25rem; }
+  .clean-core-banner p { font-size: 0.88rem; color: #CBD5E1; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-bottom: 1.15rem;
+  }
+  .kpi-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--navy);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+  }
+  .kpi-card.ok { border-top-color: var(--emerald); }
+  .kpi-card.warn { border-top-color: var(--amber); }
+  .kpi-card.err { border-top-color: var(--crimson); }
+  .kpi-label { font-size: 0.78rem; font-weight: 600; color: var(--slate); text-transform: uppercase; letter-spacing: 0.03em; }
+  .kpi-value { font-size: 1.65rem; font-weight: 700; color: var(--navy); margin-top: 0.25rem; }
+  .kpi-value.ok { color: var(--emerald); }
+  .kpi-value.err { color: var(--crimson); }
+  .kpi-sub { font-size: 0.78rem; color: var(--slate); margin-top: 0.2rem; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 1.1rem;
+    align-items: start;
+  }
+
+  .dropzone {
+    border: 2px dashed var(--steel);
+    border-radius: 8px;
+    background: #F8FAFC;
+    padding: 1rem;
+    margin-bottom: 0.85rem;
+  }
+  .dropzone label { display: block; font-weight: 600; color: var(--navy); margin-bottom: 0.45rem; }
+  .dropzone input[type="file"] { width: 100%; font-size: 0.86rem; }
+
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .form-group { margin-bottom: 0.75rem; }
+  .form-group label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--navy); margin-bottom: 0.3rem; }
+  .form-control {
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-family: inherit;
+    background: var(--white);
+  }
+
+  .chip-list { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.45rem; }
+  .chip {
+    font-family: Consolas, monospace;
+    font-size: 0.74rem;
+    background: #EFF4FA;
+    color: var(--navy);
+    border: 1px solid #BFDBFE;
+    padding: 0.12rem 0.45rem;
+    border-radius: 4px;
+  }
+
+  @media (max-width: 960px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two-col { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="clean-core-banner">
+  <h1>Clean Core Operations &amp; SAP CSV Extract Drop Zone</h1>
+  <p>
+    <strong>SAP Extract Drop Zone (Mô phỏng SAP AL11 / BTP File Adapter)</strong> &mdash;
+    Không nhập tay chứng từ ERP, giữ nguyên <strong>Single Source of Truth</strong> trên SAP S/4HANA.
+    Mọi file CSV tải lên được kiểm định tự động qua <strong>10 quy tắc MDG DQ Gate</strong> trước khi đồng bộ sang Canonical DB, Power BI Star Schema và 3 Cổng đích.
+  </p>
+</section>
+
+{% if flash_message %}
+<div class="alert alert-{{ flash_level|default('info') }}">
+  <strong>{{ flash_title|default('Thông báo hệ thống') }}:</strong> {{ flash_message }}
+  {% if flash_elabel_url %}
+    &nbsp;<a href="{{ flash_elabel_url }}" class="btn btn-danger" style="padding: 0.25rem 0.65rem; font-size: 0.8rem; margin-left: 0.4rem;">Mở Nhãn điện tử vừa thu hồi &rarr;</a>
+  {% endif %}
+</div>
+{% endif %}
+
+<!-- KPI Summary Strip -->
+<section class="kpi-grid" aria-label="Pipeline KPI Summary">
+  <div class="kpi-card {% if kpis.open_exceptions == 0 %}ok{% else %}warn{% endif %}">
+    <div class="kpi-label">DQ Pass Rate</div>
+    <div class="kpi-value {% if kpis.open_exceptions == 0 %}ok{% endif %}">{{ "%.2f"|format(kpis.dq_pass_rate_pct) }}%</div>
+    <div class="kpi-sub">{{ kpis.total_staging_records }} dòng staging (12 bảng SAP)</div>
+  </div>
+  <div class="kpi-card {% if kpis.open_exceptions == 0 %}ok{% else %}err{% endif %}">
+    <div class="kpi-label">Lỗi DQ bị cách ly</div>
+    <div class="kpi-value {% if kpis.open_exceptions == 0 %}ok{% else %}err{% endif %}">{{ kpis.open_exceptions }}</div>
+    <div class="kpi-sub">Valid GTIN: {{ kpis.valid_gtin_pairs }}/{{ kpis.total_gtin_pairs }} &bull; GLN: {{ kpis.valid_glns }}/{{ kpis.total_glns }}</div>
+  </div>
+  <div class="kpi-card {% if kpis.max_variance_kg == 0 %}ok{% else %}err{% endif %}">
+    <div class="kpi-label">Mass Balance Max Variance</div>
+    <div class="kpi-value {% if kpis.max_variance_kg == 0 %}ok{% else %}err{% endif %}">{{ "%.3f"|format(kpis.max_variance_kg) }} KG</div>
+    <div class="kpi-sub">{{ kpis.balanced_orders }}/{{ kpis.total_orders }} Lệnh SX cân đối (Chặng 1)</div>
+  </div>
+  <div class="kpi-card ok">
+    <div class="kpi-label">Trạng thái Đồng bộ API</div>
+    <div class="kpi-value ok">{{ kpis.api_success_calls }} SUCCESS</div>
+    <div class="kpi-sub">Tổng {{ kpis.api_total_calls }} lượt (409: {{ kpis.api_409_calls }} &bull; 503: {{ kpis.api_503_calls }})</div>
+  </div>
+</section>
+
+<!-- Block 1 (Upload + Presets) & Block 3 (Live Mock Recall Trigger) -->
+<div class="two-col">
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">1. Tải lên CSV trích xuất từ SAP (Base Clean + Overlay)</h2>
+      <span class="badge badge-navy">Tối đa 12 file &bull; &le; 5 MB/file</span>
+    </div>
+
+    <form action="/portal/run-upload" method="post" enctype="multipart/form-data">
+      <div class="dropzone">
+        <label for="csv_files">Chọn 1 hoặc nhiều file <code>stg_*.csv</code> (ví dụ chỉ tải lên <code>stg_mean.csv</code> hoặc <code>stg_matdoc.csv</code>):</label>
+        <input id="csv_files" name="files" type="file" accept=".csv,text/csv" multiple required />
+        <p class="muted" style="margin-top: 0.45rem;">
+          Hệ thống tự sao chép nền sạch từ <code>data/raw_clean/</code>, ghi đè đúng các file bạn tải lên vào thư mục cách ly <code>data/runtime_uploads/</code>, kiểm tra chặt tên file &amp; 100% header cột rồi chạy trọn Pipeline + BI Star Schema + API Sync.
+        </p>
+        <div class="chip-list">
+          {% for fname in allowed_files %}
+          <span class="chip">{{ fname }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Tải lên &amp; Chạy Pipeline Kiểm định</button>
+    </form>
+
+    <div class="preset-row">
+      <form action="/portal/run-preset" method="post">
+        <input type="hidden" name="mode" value="clean" />
+        <button type="submit" class="btn btn-steel">Chạy mẫu Sạch (raw_clean &mdash; 103 dòng)</button>
+      </form>
+      <form action="/portal/run-preset" method="post">
+        <input type="hidden" name="mode" value="dirty" />
+        <button type="submit" class="btn btn-amber">Chạy mẫu Có lỗi DQ (raw_dirty &mdash; 139 dòng)</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">3. Diễn tập Thu hồi Trực tiếp (Khoản 7 Điều 52 NĐ 37)</h2>
+      <span class="badge badge-critical">UC-04 Live Recall</span>
+    </div>
+    <p class="muted" style="margin-bottom: 0.75rem;">
+      Chọn 1 lô thành phẩm (<code>FERT</code>) và kích hoạt <code>trigger_recall_alert</code> để đồng bộ trạng thái <strong>RECALLED</strong> lên PostgreSQL và Nhãn điện tử công khai tức thì.
+    </p>
+    <form action="/portal/recall" method="post">
+      <div class="form-group">
+        <label for="batch_uid">Chọn Lô Thành phẩm (FERT)</label>
+        <select id="batch_uid" name="batch_uid" class="form-control" required>
+          {% for b in fert_batches %}
+          <option value="{{ b.batch_uid }}">
+            {{ b.batch_ai10 }} &mdash; {{ b.product_name }} [{{ b.recall_status }}]
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="reason">Lý do cảnh báo thu hồi</label>
+        <textarea id="reason" name="reason" rows="3" class="form-control" required>Diễn tập thu hồi MRD-2026-001 (TCVN 12850): Nghi vấn chỉ tiêu độ ẩm/vi sinh hậu kiểm, phong tỏa kho SL02 và thu hồi thị trường.</textarea>
+      </div>
+      <button type="submit" class="btn btn-danger">Kích hoạt Cảnh báo Thu hồi (RECALLED)</button>
+    </form>
+
+    <div style="margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid var(--border-soft);">
+      <div class="muted" style="margin-bottom: 0.4rem;"><strong>Trạng thái 6 Lô Thành phẩm hiện tại:</strong></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+        {% for b in fert_batches %}
+        <a href="/e-label/{{ b.gtin_14 }}/{{ b.batch_ai10 }}" class="badge {% if b.recall_status == 'RECALLED' %}badge-recalled{% else %}badge-active{% endif %}" style="text-decoration: none;">
+          {{ b.batch_ai10 }} ({{ b.recall_status }})
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Block 2a: Mass Balance Table -->
+<section class="card">
+  <div class="card-header">
+    <h2 class="card-title">2A. Đối soát Cân đối Khối lượng Chặng 1 Sản xuất (SSOT <code>v_mass_balance_production</code>)</h2>
+    <span class="badge badge-active">Sai lệch mục tiêu = 0.000 KG</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Lệnh SX (AUFNR)</th>
+          <th class="num">Đầu vào 261 (KG)</th>
+          <th class="num">Thành phẩm 101 (KG)</th>
+          <th class="num">Phế phẩm 551 (KG)</th>
+          <th class="num">Bay hơi ẩm (KG)</th>
+          <th class="num">Hiệu suất (%)</th>
+          <th class="num">Sai lệch (KG)</th>
+          <th>Cân đối</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in prod_mass_balance %}
+        <tr>
+          <td class="mono"><strong>{{ row.aufnr }}</strong></td>
+          <td class="num">{{ "%.3f"|format(row.input_261_kg) }}</td>
+          <td class="num">{{ "%.3f"|format(row.output_101_kg) }}</td>
+          <td class="num">{{ "%.3f"|format(row.scrap_551_kg) }}</td>
+          <td class="num">{{ "%.3f"|format(row.process_loss_kg) }}</td>
+          <td class="num">{{ "%.2f"|format(row.yield_pct) }}%</td>
+          <td class="num"><strong>{{ "%.3f"|format(row.variance_kg) }}</strong></td>
+          <td>
+            {% if row.is_balanced %}
+            <span class="badge badge-active">BALANCED</span>
+            {% else %}
+            <span class="badge badge-recalled">VARIANCE</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="muted">Chưa có dữ liệu cân đối sản xuất trong PostgreSQL.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Block 2b: DQ Exceptions Table -->
+<section class="card">
+  <div class="card-header">
+    <h2 class="card-title">2B. Nhật ký Cách ly Lỗi MDG Data Quality Gate (<code>governance.dq_exceptions</code>)</h2>
+    {% if dq_exceptions %}
+    <span class="badge badge-critical">{{ dq_exceptions|length }} bản ghi bị chặn</span>
+    {% else %}
+    <span class="badge badge-active">0 lỗi &mdash; Clean 100%</span>
+    {% endif %}
+  </div>
+  {% if dq_exceptions %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Rule</th>
+          <th>Mức độ</th>
+          <th>Bảng Staging SAP</th>
+          <th>Khóa bản ghi</th>
+          <th>Trường lỗi</th>
+          <th>Giá trị sai</th>
+          <th>Thông báo chi tiết</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ex in dq_exceptions %}
+        <tr>
+          <td class="mono"><strong>{{ ex.rule_id }}</strong></td>
+          <td><span class="badge badge-critical">{{ ex.severity }}</span></td>
+          <td class="mono">{{ ex.source_table }}</td>
+          <td class="mono">{{ ex.record_key }}</td>
+          <td class="mono">{{ ex.field_name }}</td>
+          <td class="mono">{{ ex.bad_value if ex.bad_value is not none else "(NULL)" }}</td>
+          <td>{{ ex.error_message }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">Không phát hiện ngoại lệ chất lượng dữ liệu nào trong phiên chạy hiện tại (Overall DQ Pass Rate = 100.00%).</p>
+  {% endif %}
+</section>
+{% endblock %}

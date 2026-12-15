@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}SAP-to-Vietnam Traceability Bridge{% endblock %}</title>
+  <style>
+    :root {
+      --navy: #1B365D;
+      --navy-dark: #132744;
+      --steel: #2E6F95;
+      --amber: #D9A441;
+      --amber-bg: #FFFBEB;
+      --emerald: #15803D;
+      --emerald-bg: #ECFDF5;
+      --crimson: #B91C1C;
+      --crimson-bg: #FEF2F2;
+      --canvas: #F4F6F9;
+      --white: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --ink: #0F172A;
+      --slate: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background-color: var(--navy);
+      border-bottom: 3px solid var(--amber);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: #CBD5E1;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+    }
+
+    .nav-link.active {
+      background-color: var(--amber);
+      color: var(--navy-dark);
+    }
+
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 1.25rem auto 2rem;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    .card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .muted { color: var(--slate); font-size: 0.85rem; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-active { background: var(--emerald-bg); color: var(--emerald); border: 1px solid #A7F3D0; }
+    .badge-recalled { background: var(--crimson); color: var(--white); }
+    .badge-amber { background: var(--amber-bg); color: #92400E; border: 1px solid #FDE68A; }
+    .badge-navy { background: #EFF4FA; color: var(--navy); border: 1px solid #BFDBFE; }
+    .badge-critical { background: var(--crimson-bg); color: var(--crimson); border: 1px solid #FECACA; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    .btn-primary { background: var(--navy); color: var(--white); }
+    .btn-primary:hover { background: var(--navy-dark); }
+    .btn-steel { background: var(--steel); color: var(--white); }
+    .btn-steel:hover { background: var(--navy); }
+    .btn-amber { background: var(--amber); color: var(--navy-dark); }
+    .btn-amber:hover { background: #C49030; }
+    .btn-danger { background: var(--crimson); color: var(--white); }
+    .btn-danger:hover { background: #991B1B; }
+    .btn-outline { background: var(--white); color: var(--navy); border-color: var(--border); }
+    .btn-outline:hover { background: #F8FAFC; }
+
+    .alert {
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      border-left: 4px solid var(--navy);
+    }
+
+    .alert-info { background: #EFF4FA; border-left-color: var(--navy); color: var(--navy-dark); }
+    .alert-success { background: var(--emerald-bg); border-left-color: var(--emerald); color: #065F46; }
+    .alert-warning { background: var(--amber-bg); border-left-color: var(--amber); color: #78350F; }
+    .alert-danger { background: var(--crimson-bg); border-left-color: var(--crimson); color: #7F1D1D; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    thead th {
+      background: var(--navy);
+      color: var(--white);
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 0.5rem 0.65rem;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) { background: #F8FAFC; }
+
+    .table-wrap { overflow-x: auto; }
+    .mono { font-family: Consolas, "Courier New", monospace; font-size: 0.82rem; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .footer {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      font-size: 0.8rem;
+      color: var(--slate);
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner { flex-direction: column; align-items: flex-start; }
+      .container { padding: 0 0.75rem; }
+    }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/portal" class="brand">
+        <span class="brand-title">SAP-to-Vietnam Traceability Bridge</span>
+        <span class="brand-sub">Clean Core Side-by-Side Portal &bull; TCVN 12850 &amp; NĐ 37/372</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/portal" class="nav-link {% if active_nav == 'portal' %}active{% endif %}">SAP CSV Drop Zone (/portal)</a>
+        <a href="/e-label" class="nav-link {% if active_nav == 'elabel' %}active{% endif %}">Nhãn điện tử Công khai (/e-label)</a>
+        <a href="/docs" class="nav-link" target="_blank" rel="noopener">Swagger OpenAPI (/docs)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    Lý Lê Minh (Minh Lê) | SAP-to-Vietnam Traceability Bridge (Clean Core PoC &mdash; MIT License 2026)
+  </footer>
+</body>
+</html>

@@ -7,3 +7,6 @@ uvicorn[standard]
 pydantic
 httpx
 pytest
+jinja2
+python-multipart
+segno

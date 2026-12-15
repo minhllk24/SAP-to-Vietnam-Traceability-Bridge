@@ -60,9 +60,10 @@ def run_pipeline(
     mode: str = "clean",
     gln_registry_path: Path = DEFAULT_GLN_REGISTRY,
     views_sql_path: Path = GENEALOGY_VIEWS_SQL,
+    custom_data_dir: Path | None = None,
 ) -> PipelineRunSummary:
     """Execute full reset -> seed -> DQ Gate -> mappers -> SQL views pipeline."""
-    data_dir = PROJECT_ROOT / "data" / f"raw_{mode}"
+    data_dir = custom_data_dir if custom_data_dir is not None else PROJECT_ROOT / "data" / f"raw_{mode}"
     if not data_dir.exists():
         raise FileNotFoundError(f"Dataset directory not found: {data_dir}")
 

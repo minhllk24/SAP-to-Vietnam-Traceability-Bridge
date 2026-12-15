@@ -14,10 +14,11 @@ __pycache__/
 .env.local
 .env.*.local
 
-# Local PostgreSQL volume data
+# Local PostgreSQL volume data & runtime CSV uploads
 pgdata/
 postgres_data/
 data/postgres/
+data/runtime_uploads/
 *.sqlite
 *.db
 
