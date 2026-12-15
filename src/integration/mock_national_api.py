@@ -21,6 +21,10 @@ Usage:
 
 from __future__ import annotations
 
+import logging
+import os
+from collections.abc import AsyncIterator, Iterator
+from contextlib import asynccontextmanager, contextmanager
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from typing import Any
@@ -28,6 +32,7 @@ from typing import Any
 from fastapi import FastAPI, Header, status
 from fastapi.responses import JSONResponse
 
+from src.db import get_db_connection
 from src.integration.schemas import (
     ErrorResponse,
     FaultModeRequest,
@@ -50,6 +55,21 @@ from src.integration.schemas import (
 
 VN_TZ = timezone(timedelta(hours=7))
 UID_DOMAIN = "https://id.txng.gov.vn"
+logger = logging.getLogger(__name__)
+_BOOTSTRAP_IN_PROGRESS = False
+_BOOTSTRAP_DONE = False
+
+
+@contextmanager
+def suspend_startup_bootstrap() -> Iterator[None]:
+    """Temporarily disable startup bootstrap for internal in-process TestClient calls."""
+    global _BOOTSTRAP_IN_PROGRESS
+    prev = _BOOTSTRAP_IN_PROGRESS
+    _BOOTSTRAP_IN_PROGRESS = True
+    try:
+        yield
+    finally:
+        _BOOTSTRAP_IN_PROGRESS = prev
 
 
 def _now_vn() -> datetime:
@@ -96,9 +116,132 @@ class MockNationalState:
 
 state = MockNationalState()
 
+
+def _check_db_ready() -> bool:
+    """Fast connectivity probe for Render /health check."""
+    conn = None
+    try:
+        conn = get_db_connection()
+        with conn.cursor() as cur:
+            cur.execute("SELECT 1")
+            row = cur.fetchone()
+            return row is not None and int(row[0]) == 1
+    except Exception:
+        return False
+    finally:
+        if conn is not None:
+            conn.close()
+
+
+def _hydrate_mock_state_from_db() -> None:
+    """Hydrate in-memory mock collections from PostgreSQL without resetting DB data."""
+    from src.web.portal_router import _ensure_elabels_hydrated
+
+    _ensure_elabels_hydrated()
+
+    if state.vnpc_products and state.cte_events:
+        return
+
+    conn = get_db_connection()
+    try:
+        with conn.cursor() as cur:
+            cur.execute("SELECT to_regclass('integration.int_audit_log')")
+            reg = cur.fetchone()
+            if not reg or reg[0] is None:
+                return
+
+            cur.execute(
+                """
+                SELECT target_system, idempotency_key, request_payload_sanitized, returned_uid_link
+                FROM integration.int_audit_log
+                WHERE sync_outcome = 'SUCCESS'
+                ORDER BY audit_id ASC
+                """
+            )
+            for target_sys, idem_key, payload_json, uid_link in cur.fetchall():
+                if idem_key:
+                    state.idempotency_keys.add(str(idem_key))
+                if not isinstance(payload_json, dict):
+                    continue
+                try:
+                    if target_sys == "VNPC" and not state.vnpc_products.get(
+                        str(payload_json.get("gtin_14", ""))
+                    ):
+                        vnpc_obj = VnpcProductPayload.model_validate(payload_json)
+                        state.vnpc_products[vnpc_obj.gtin_14] = vnpc_obj
+                    elif target_sys == "NATIONAL_TXNG":
+                        ev_id = str(payload_json.get("event_id", ""))
+                        if ev_id and ev_id not in state.cte_events:
+                            cte_obj = RegulatorCteEventPayload.model_validate(payload_json)
+                            state.cte_events[cte_obj.event_id] = cte_obj
+                            if uid_link:
+                                state.event_uids[cte_obj.event_id] = str(uid_link)
+                except Exception:
+                    continue
+    finally:
+        conn.close()
+
+
+def _bootstrap_cloud_demo_if_needed() -> None:
+    """Smart Cloud Startup: seed empty DB once; otherwise hydrate memory cleanly on wake."""
+    global _BOOTSTRAP_IN_PROGRESS, _BOOTSTRAP_DONE
+
+    if _BOOTSTRAP_IN_PROGRESS or _BOOTSTRAP_DONE:
+        return
+    if os.getenv("PYTEST_CURRENT_TEST"):
+        return
+    if os.getenv("AUTO_BOOTSTRAP_ON_STARTUP", "true").strip().lower() == "false":
+        return
+
+    _BOOTSTRAP_IN_PROGRESS = True
+    try:
+        needs_seed = True
+        conn = get_db_connection()
+        try:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    SELECT to_regclass('canonical.can_batches'),
+                           to_regclass('bi.fact_integration_audit')
+                    """
+                )
+                reg_row = cur.fetchone()
+                if reg_row and reg_row[0] is not None and reg_row[1] is not None:
+                    cur.execute("SELECT COUNT(*) FROM canonical.can_batches")
+                    b_row = cur.fetchone()
+                    cur.execute("SELECT COUNT(*) FROM bi.fact_integration_audit")
+                    a_row = cur.fetchone()
+                    if (b_row and int(b_row[0]) > 0) and (a_row and int(a_row[0]) > 0):
+                        needs_seed = False
+        finally:
+            conn.close()
+
+        if needs_seed:
+            logger.info("Cloud bootstrap: empty database detected; running prepare_bi_demo(mode='dirty').")
+            from src.prepare_bi_demo import prepare_bi_demo
+
+            prepare_bi_demo(mode="dirty")
+        else:
+            logger.info("Cloud bootstrap: existing Showcase data found; hydrating in-memory state.")
+            _hydrate_mock_state_from_db()
+        _BOOTSTRAP_DONE = True
+    except Exception as exc:
+        logger.warning("Cloud startup bootstrap skipped due to transient error: %s", exc)
+    finally:
+        _BOOTSTRAP_IN_PROGRESS = False
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    """FastAPI lifespan hook for zero-touch Cloud deployment bootstrap."""
+    _bootstrap_cloud_demo_if_needed()
+    yield
+
+
 app = FastAPI(
     title="Mock Vietnam National Traceability Platform (VNPC / Cổng TXNG / Nhãn điện tử NĐ 372)",
-    version="1.0.0",
+    version="1.1.0",
+    lifespan=lifespan,
     description=(
         "Mock National Platform giả lập 3 hệ thống đích cho dự án **SAP-to-Vietnam Traceability Bridge**:\n\n"
         "- **VNPC (`vnpc.gs1.gov.vn` Mock):** Đăng ký danh mục sản phẩm GTIN-14 tiền tố `893`.\n"
@@ -226,6 +369,7 @@ def _event_mentions_batch(event: RegulatorCteEventPayload, batch_uid: str) -> bo
 def health_check() -> dict[str, Any]:
     return {
         "status": "ok",
+        "db_ready": _check_db_ready(),
         "simulate_503": state.fault_simulate_503,
         "fault_target_system": state.fault_target_system,
         "counts": state.counts(),

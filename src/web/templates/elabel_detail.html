@@ -247,7 +247,7 @@
           <span class="kv-key">Mã Lô GS1 AI (10)</span>
           <span class="kv-val mono">{{ label.batch_ai10 }}</span>
         </div>
-        <div class="uid-panel">
+        <div class="uid-panel" data-qr-url="{{ qr_url }}">
           {{ qr_svg | safe }}
           <div style="font-size: 0.76rem; color: var(--slate); margin-bottom: 0.2rem;">UID GS1 Digital Link</div>
           <div class="uid-link mono">{{ label.uid_digital_link }}</div>

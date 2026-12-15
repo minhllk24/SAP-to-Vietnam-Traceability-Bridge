@@ -22,6 +22,8 @@ from __future__ import annotations
 import json
 import os
 import re
+import threading
+import time
 from datetime import datetime, timedelta, timezone
 from typing import Any, Literal
 
@@ -572,6 +574,41 @@ FALLBACK_GEMINI_MODELS: tuple[str, ...] = (
     "gemini-3-flash-preview",
 )
 
+_RATE_LIMIT_LOCK = threading.Lock()
+_GEMINI_RATE_WINDOW_SECONDS = 60.0
+_GEMINI_REQUEST_TIMESTAMPS: dict[str, list[float]] = {}
+
+
+def _check_gemini_rate_limit(client_ip: str) -> bool:
+    """In-memory sliding-window rate limiter protecting public Gemini Live quota."""
+    raw_limit = os.getenv("COPILOT_RATE_LIMIT_PER_MIN", "15").strip()
+    try:
+        limit = int(raw_limit)
+    except ValueError:
+        limit = 15
+    if limit <= 0:
+        return False
+
+    key = (client_ip or "local").strip() or "local"
+    now = time.monotonic()
+    cutoff = now - _GEMINI_RATE_WINDOW_SECONDS
+
+    with _RATE_LIMIT_LOCK:
+        # Opportunistically prune expired entries across all buckets to keep memory bounded
+        for ip_key in list(_GEMINI_REQUEST_TIMESTAMPS.keys()):
+            fresh = [ts for ts in _GEMINI_REQUEST_TIMESTAMPS[ip_key] if ts > cutoff]
+            if fresh:
+                _GEMINI_REQUEST_TIMESTAMPS[ip_key] = fresh
+            else:
+                del _GEMINI_REQUEST_TIMESTAMPS[ip_key]
+
+        bucket = _GEMINI_REQUEST_TIMESTAMPS.get(key, [])
+        if len(bucket) >= limit:
+            return False
+        bucket.append(now)
+        _GEMINI_REQUEST_TIMESTAMPS[key] = bucket
+        return True
+
 
 def _call_gemini_rest(
     question: str,
@@ -632,7 +669,7 @@ def _call_gemini_rest(
     return None
 
 
-def ask_traceability_copilot(question: str) -> CopilotAskResponse:
+def ask_traceability_copilot(question: str, *, client_ip: str = "local") -> CopilotAskResponse:
     """Execute the Read-Only AI Traceability Copilot end-to-end with 2-layer guardrails."""
     req = CopilotAskRequest(question=question)
     cleaned_question = req.question
@@ -690,29 +727,39 @@ def ask_traceability_copilot(question: str) -> CopilotAskResponse:
     sanitized_facts, leaked = _sanitize_context_recursive(raw_facts)
     privacy_verified = not leaked
 
-    # Dual Mode Execution: Gemini Live REST API -> graceful Deterministic Fallback
+    # Dual Mode Execution: Gemini Live REST API (rate-limited) -> graceful Deterministic Fallback
     mode_used: CopilotMode = "deterministic_fallback"
     answer_markdown: str | None = None
+    rate_limited = False
 
     gemini_cfg = _get_live_gemini_config()
     if gemini_cfg is not None:
-        api_key, model = gemini_cfg
-        live_answer = _call_gemini_rest(
-            cleaned_question,
-            intent,
-            sanitized_facts,
-            api_key,
-            model,
-        )
-        if live_answer is not None:
-            # Defense-in-depth check on LLM output as well
-            clean_live_answer, answer_leaked = _sanitize_context_recursive(live_answer)
-            answer_markdown = str(clean_live_answer)
-            privacy_verified = privacy_verified and (not answer_leaked)
-            mode_used = "gemini_live"
+        if _check_gemini_rate_limit(client_ip):
+            api_key, model = gemini_cfg
+            live_answer = _call_gemini_rest(
+                cleaned_question,
+                intent,
+                sanitized_facts,
+                api_key,
+                model,
+            )
+            if live_answer is not None:
+                # Defense-in-depth check on LLM output as well
+                clean_live_answer, answer_leaked = _sanitize_context_recursive(live_answer)
+                answer_markdown = str(clean_live_answer)
+                privacy_verified = privacy_verified and (not answer_leaked)
+                mode_used = "gemini_live"
+        else:
+            rate_limited = True
 
     if answer_markdown is None:
         answer_markdown = _format_deterministic_answer(intent, sanitized_facts)
+        if rate_limited:
+            answer_markdown += (
+                "\n\n*Lưu ý bảo vệ hạn mức API: Phiên của bạn tạm chạm ngưỡng giới hạn tần suất gọi "
+                "Gemini Live trong 1 phút, Copilot tự động chuyển êm sang chế độ Offline Deterministic "
+                "với số liệu chuẩn xác 100% từ PostgreSQL.*"
+            )
         mode_used = "deterministic_fallback"
 
     return CopilotAskResponse(

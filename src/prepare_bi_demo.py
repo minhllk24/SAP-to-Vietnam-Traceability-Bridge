@@ -31,7 +31,10 @@ from fastapi.testclient import TestClient
 
 from src.db import PROJECT_ROOT, get_db_connection
 from src.integration.destination_adapter import process_retry_queue, sync_all_targets
-from src.integration.mock_national_api import app as mock_app
+from src.integration.mock_national_api import (
+    app as mock_app,
+    suspend_startup_bootstrap,
+)
 from src.run_pipeline import run_pipeline
 
 BI_STAR_SCHEMA_SQL = PROJECT_ROOT / "sql" / "bi_star_schema_views.sql"
@@ -72,7 +75,7 @@ def prepare_bi_demo(mode: str = "dirty") -> dict[str, int]:
     conn = get_db_connection()
     try:
         # Step 2: Realistic in-process integration workflow for Page 4 (no uvicorn needed)
-        with TestClient(mock_app, base_url=MOCK_BASE_URL) as client:
+        with suspend_startup_bootstrap(), TestClient(mock_app, base_url=MOCK_BASE_URL) as client:
             r_reset = client.post("/api/v1/mock-admin/reset")
             r_reset.raise_for_status()
 

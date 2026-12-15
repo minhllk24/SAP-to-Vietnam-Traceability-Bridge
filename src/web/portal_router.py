@@ -18,7 +18,9 @@ from __future__ import annotations
 
 import csv
 import io
+import os
 import shutil
+import threading
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -66,6 +68,39 @@ ALLOWED_STAGING_FILES: dict[str, str] = {f"{table}.csv": table for table in STAG
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 router = APIRouter(include_in_schema=False)
 copilot_router = APIRouter(tags=["AI Copilot"])
+_PIPELINE_LOCK = threading.Lock()
+
+
+def _resolve_public_base_url(request: Request) -> str:
+    """Resolve HTTPS-aware public base URL for mobile-scannable QR codes."""
+    env_base = os.getenv("PUBLIC_BASE_URL", "").strip().rstrip("/")
+    if env_base:
+        return env_base
+
+    base = str(request.base_url).rstrip("/")
+    fwd_proto = request.headers.get("x-forwarded-proto", "").split(",")[0].strip().lower()
+    fwd_host = (
+        request.headers.get("x-forwarded-host", "").split(",")[0].strip()
+        or request.headers.get("host", "").strip()
+    )
+    if fwd_proto == "https":
+        if fwd_host:
+            return f"https://{fwd_host}"
+        if base.startswith("http://"):
+            return "https://" + base[len("http://") :]
+    return base
+
+
+def _extract_client_ip(request: Request) -> str:
+    """Extract originating client IP behind Render/Cloud reverse proxies."""
+    fwd_for = request.headers.get("x-forwarded-for", "").strip()
+    if fwd_for:
+        first_ip = fwd_for.split(",")[0].strip()
+        if first_ip:
+            return first_ip
+    if request.client and request.client.host:
+        return request.client.host
+    return "unknown"
 
 
 def _now_vn() -> datetime:
@@ -419,13 +454,15 @@ def _render_portal(
 
 def _sync_after_pipeline(request: Request) -> tuple[int, int]:
     """Apply BI Star Schema views & run in-process sync_all_targets (0 TCP loopback deadlock)."""
-    from src.integration.mock_national_api import state
+    from src.integration.mock_national_api import state, suspend_startup_bootstrap
 
     conn = get_db_connection()
     try:
         apply_bi_star_schema(conn)
         state.reset()
-        with TestClient(request.app, base_url=MOCK_BASE_URL) as inproc_client:
+        with suspend_startup_bootstrap(), TestClient(
+            request.app, base_url=MOCK_BASE_URL
+        ) as inproc_client:
             sync_res = sync_all_targets(conn, base_url=MOCK_BASE_URL, client=inproc_client)
         return sync_res.success_count, sync_res.total_sent
     finally:
@@ -557,24 +594,27 @@ def post_portal_upload(
     # Stage isolated Base Clean + Overlay directory under data/runtime_uploads/
     run_id_dir = f"{_now_vn().strftime('%Y%m%d_%H%M%S')}_{uuid4().hex[:8]}"
     upload_dir = RUNTIME_UPLOADS_DIR / run_id_dir
-    upload_dir.mkdir(parents=True, exist_ok=True)
 
-    for fname in ALLOWED_STAGING_FILES:
-        shutil.copy2(CLEAN_BASELINE_DIR / fname, upload_dir / fname)
-    for fname, content in validated_payloads.items():
-        (upload_dir / fname).write_text(content, encoding="utf-8", newline="")
+    with _PIPELINE_LOCK:
+        upload_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            for fname in ALLOWED_STAGING_FILES:
+                shutil.copy2(CLEAN_BASELINE_DIR / fname, upload_dir / fname)
+            for fname, content in validated_payloads.items():
+                (upload_dir / fname).write_text(content, encoding="utf-8", newline="")
 
-    try:
-        summary = run_pipeline(mode="custom", custom_data_dir=upload_dir)
-        synced_ok, synced_total = _sync_after_pipeline(request)
-    except Exception as exc:
-        return _render_portal(
-            request,
-            status_code=400,
-            flash_level="danger",
-            flash_title="Lỗi thực thi Pipeline trên dữ liệu tải lên",
-            flash_message=f"Không thể nạp dữ liệu vào PostgreSQL: {exc}",
-        )
+            summary = run_pipeline(mode="custom", custom_data_dir=upload_dir)
+            synced_ok, synced_total = _sync_after_pipeline(request)
+        except Exception as exc:
+            return _render_portal(
+                request,
+                status_code=400,
+                flash_level="danger",
+                flash_title="Lỗi thực thi Pipeline trên dữ liệu tải lên",
+                flash_message=f"Không thể nạp dữ liệu vào PostgreSQL: {exc}",
+            )
+        finally:
+            shutil.rmtree(upload_dir, ignore_errors=True)
 
     overlaid = ", ".join(sorted(validated_payloads.keys()))
     level = "success" if summary.dq_result.total_exceptions == 0 else "warning"
@@ -609,8 +649,9 @@ def post_portal_preset(
             flash_message="Chỉ hỗ trợ mode='clean' hoặc mode='dirty'.",
         )
 
-    summary = run_pipeline(mode=cleaned_mode)
-    synced_ok, synced_total = _sync_after_pipeline(request)
+    with _PIPELINE_LOCK:
+        summary = run_pipeline(mode=cleaned_mode)
+        synced_ok, synced_total = _sync_after_pipeline(request)
     level = "success" if cleaned_mode == "clean" else "warning"
     return _render_portal(
         request,
@@ -645,27 +686,32 @@ def post_portal_recall(
             flash_message="Vui lòng chọn mã lô FERT và nhập lý do cảnh báo thu hồi.",
         )
 
-    _ensure_elabels_hydrated()
-    conn = get_db_connection()
-    try:
-        with TestClient(request.app, base_url=MOCK_BASE_URL) as inproc_client:
-            rec = trigger_recall_alert(
-                conn,
-                batch_uid=cleaned_uid,
-                recall_reason=cleaned_reason[:300],
-                base_url=MOCK_BASE_URL,
-                client=inproc_client,
+    with _PIPELINE_LOCK:
+        from src.integration.mock_national_api import suspend_startup_bootstrap
+
+        _ensure_elabels_hydrated()
+        conn = get_db_connection()
+        try:
+            with suspend_startup_bootstrap(), TestClient(
+                request.app, base_url=MOCK_BASE_URL
+            ) as inproc_client:
+                rec = trigger_recall_alert(
+                    conn,
+                    batch_uid=cleaned_uid,
+                    recall_reason=cleaned_reason[:300],
+                    base_url=MOCK_BASE_URL,
+                    client=inproc_client,
+                )
+        except ValueError as exc:
+            return _render_portal(
+                request,
+                status_code=400,
+                flash_level="danger",
+                flash_title="Không thể kích hoạt thu hồi",
+                flash_message=str(exc),
             )
-    except ValueError as exc:
-        return _render_portal(
-            request,
-            status_code=400,
-            flash_level="danger",
-            flash_title="Không thể kích hoạt thu hồi",
-            flash_message=str(exc),
-        )
-    finally:
-        conn.close()
+        finally:
+            conn.close()
 
     elabel_url = f"/e-label/{rec.gtin_14}/{rec.batch_ai10}"
     if rec.http_status == 200:
@@ -705,11 +751,12 @@ def get_elabel_catalog(request: Request) -> HTMLResponse:
     from src.integration.mock_national_api import state
 
     _ensure_elabels_hydrated()
-    base_origin = str(request.base_url).rstrip("/")
+    base_origin = _resolve_public_base_url(request)
     labels = sorted(state.e_labels.values(), key=lambda lbl: lbl.batch_ai10)
     items = [
         {
             "label": lbl,
+            "qr_url": f"{base_origin}/e-label/{lbl.gtin_14}/{lbl.batch_ai10}",
             "qr_svg": _make_qr_svg(f"{base_origin}/e-label/{lbl.gtin_14}/{lbl.batch_ai10}"),
         }
         for lbl in labels
@@ -742,14 +789,16 @@ def get_elabel_detail(request: Request, gtin_14: str, batch_ai10: str) -> HTMLRe
             status_code=404,
         )
 
-    base_origin = str(request.base_url).rstrip("/")
-    qr_svg = _make_qr_svg(f"{base_origin}/e-label/{label.gtin_14}/{label.batch_ai10}")
+    base_origin = _resolve_public_base_url(request)
+    qr_url = f"{base_origin}/e-label/{label.gtin_14}/{label.batch_ai10}"
+    qr_svg = _make_qr_svg(qr_url)
     return templates.TemplateResponse(
         request=request,
         name="elabel_detail.html",
         context={
             "active_nav": "elabel",
             "label": label,
+            "qr_url": qr_url,
             "qr_svg": qr_svg,
         },
         status_code=200,
@@ -766,6 +815,6 @@ def get_elabel_detail(request: Request, gtin_14: str, batch_ai10: str) -> HTMLRe
     response_model=CopilotAskResponse,
     summary="Hỏi AI Traceability Copilot (Read-Only SQL Tools — 0 DB Write, 0 Commercial Price)",
 )
-def post_copilot_ask(payload: CopilotAskRequest) -> CopilotAskResponse:
+def post_copilot_ask(request: Request, payload: CopilotAskRequest) -> CopilotAskResponse:
     """Grounded Read-Only AI Copilot endpoint backed by PostgreSQL read-only views."""
-    return ask_traceability_copilot(payload.question)
+    return ask_traceability_copilot(payload.question, client_ip=_extract_client_ip(request))
