@@ -5,6 +5,7 @@
 > **Tác giả & Kiến trúc sư giải pháp:** **Lý Lê Minh (Minh Lê)**  
 > **Định vị ứng tuyển:** SAP Functional Consultant (MM / SCM) • Master Data Governance (MDG) • Clean Core Integration Architect  
 > **Phiên bản phát hành:** `v1.1.0` (Hoàn tất 9/9 Phase — Core PoC + Clean Core Web Portal, Public E-Label QR & Read-Only AI Copilot)  
+> **Trải nghiệm Live Demo (Render + Neon Postgres):** [Web Portal & AI Copilot (`/portal`)](https://sap-to-vietnam-traceability-bridge.onrender.com/portal) • [Public E-Label QR (`/e-label`)](https://sap-to-vietnam-traceability-bridge.onrender.com/e-label) • [Swagger OpenAPI (`/docs`)](https://sap-to-vietnam-traceability-bridge.onrender.com/docs) *(Lưu ý: Hosted trên Render Free Tier — nếu nghỉ >15 phút, lượt truy cập đầu tiên cần ~45–50 giây để khởi động lại)*  
 > **Liên kết nhanh:** [GitHub Repository (`v1.1.0`)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge) • [Executive Slide Deck (`Presentation_Slides_S2VT.pptx`)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase8_portfolio/Presentation_Slides_S2VT.pptx) • [LinkedIn (`lemonc00l`)](https://www.linkedin.com/in/lemonc00l/) • [MIT License (2026)](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/LICENSE)
 
 ---
@@ -165,6 +166,8 @@ SUMX(
 - **Append-Only Audit Trail (`Khoản 3 Điều 53 NĐ 37`):** Mọi lượt gọi (`SUCCESS`, `SKIPPED_409`, `RETRY_503`, `FAILED`) đều ghi bất biến vào `integration.int_audit_log` kèm payload đã lọc sạch và mốc lưu trữ tối thiểu 12 tháng sau HSD.
 
 ### 4.3. Lớp Trải nghiệm Mở rộng `v1.1.0` — Chống Shadow IT & SAP Joule Read-Only Pattern
+> **Trải nghiệm trực tiếp trên Cloud (Render + Neon PostgreSQL):** [Mở Clean Core Portal (`/portal`)](https://sap-to-vietnam-traceability-bridge.onrender.com/portal) • [Quét QR Nhãn điện tử (`/e-label`)](https://sap-to-vietnam-traceability-bridge.onrender.com/e-label) • [Kiểm thử Swagger API (`/docs`)](https://sap-to-vietnam-traceability-bridge.onrender.com/docs) *(Gói Render Free Tier cần ~45–50 giây cold-start nếu không có truy cập trong >15 phút).*
+
 1. **SAP CSV Extract Drop Zone (`/portal` — không Shadow IT):** Mô phỏng SAP AL11 / BTP File Adapter — tuyệt đối không nhập tay chứng từ ERP. Khi người dùng tải 1–12 file `stg_*.csv`, hệ thống áp dụng cơ chế **Base Clean + Overlay** vào thư mục cách ly (`data/runtime_uploads/`), kiểm tra chặt tên file & 100% header cột rồi chạy trọn Pipeline + 14 BI Views + in-process Sync (`0` deadlock trên single-worker `uvicorn`), đi kèm nút **Live Mock Recall** bật cờ `RECALLED` tức thời.
 2. **Public Consumer E-Label QR UI (`/e-label` & `/e-label/{gtin_14}/{batch_ai10}`):** Tự động *Auto-Hydrate* từ PostgreSQL khi khởi động mới, sinh mã **QR inline SVG** (`segno`, 0 CDN ngoài), hiển thị mobile-first đúng **7 trường công khai không cần đăng nhập** (Khoản 6 Điều 52) và bật **băng rôn đỏ cảnh báo thu hồi + hotline `1800-893-2026`** ngay khi kích hoạt `RECALLED` (Khoản 7 Điều 52).
 3. **Read-Only AI Traceability Copilot (`POST /api/v1/copilot/ask` & Widget trên `/portal` — SAP Joule Pattern):**
@@ -277,6 +280,7 @@ tests/test_web_and_copilot.py::TestGroup6ReadOnlyAiCopilot        -> 6/6 PASSED 
 
 > **Liên hệ & Bản quyền (MIT License — 2026)**  
 > **Tác giả:** **Lý Lê Minh (Minh Lê)** — SAP Functional Consultant (MM/SCM) • SAP MDG • Clean Core Integration  
+> • **Public Live Demo (Render + Neon):** [Web Portal (`/portal`)](https://sap-to-vietnam-traceability-bridge.onrender.com/portal) • [Public E-Label QR (`/e-label`)](https://sap-to-vietnam-traceability-bridge.onrender.com/e-label) • [Swagger UI (`/docs`)](https://sap-to-vietnam-traceability-bridge.onrender.com/docs) *(Render Free Tier: ~45–50 giây cold-start sau >15 phút nghỉ)*  
 > • **GitHub Repository (`v1.1.0`):** [github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge)  
 > • **Executive Slide Deck:** [Presentation_Slides_S2VT.pptx](https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge/blob/main/docs/phase8_portfolio/Presentation_Slides_S2VT.pptx)  
 > • **LinkedIn:** [linkedin.com/in/lemonc00l/](https://www.linkedin.com/in/lemonc00l/)  

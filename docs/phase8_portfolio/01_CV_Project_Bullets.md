@@ -3,7 +3,7 @@
 **Tác giả / Ứng viên:** **Lý Lê Minh (Minh Lê)**  
 **Định vị mục tiêu:** Fresher / Intern **SAP Functional Consultant (MM / SCM)** • **SAP Master Data Governance (MDG)** • **Business Process Analyst (BPA)**  
 **Dự án:** **SAP-to-Vietnam Traceability Bridge** (Clean Core Enterprise PoC)  
-**GitHub:** `https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge` • **LinkedIn:** `https://www.linkedin.com/in/lemonc00l/`
+**GitHub:** `https://github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge` • **Live Demo:** `https://sap-to-vietnam-traceability-bridge.onrender.com` • **LinkedIn:** `https://www.linkedin.com/in/lemonc00l/`
 
 ---
 
@@ -12,7 +12,7 @@
 ### 1.1. Standard Version (4–5 Bullet Points — Recommended for 1-Page CV)
 
 **SAP-to-Vietnam Traceability Bridge — Clean Core Enterprise PoC (SAP S/4HANA MM/PP/QM/SD & MDG)**  
-*Role: Solution Architect & Functional Consultant (Self-Directed Capstone) | GitHub: github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge*
+*Role: Solution Architect & Functional Consultant (Self-Directed Capstone) | GitHub: github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge | Live Demo: https://sap-to-vietnam-traceability-bridge.onrender.com*
 
 - **Functional Architecture & Clean Core WRICEF Specification:** Architected a side-by-side **Clean Core** traceability bridge aligning **SAP S/4HANA (MM/PP/QM/SD/LE-HU)** Batch Management (`MARA`, `MARM`, `MEAN`, `MCH1`, `AUSP`, `MATDOC`, `VEKP`) and standard OData APIs with Vietnam's **Law 78/2025/QH15**, **Decree 37/2026/ND-CP** (Art. 23, 52, 53), **Decree 372/2026/ND-CP**, and **TCVN 12850/13274/13275** — resolving 5 ERP-to-National traceability gaps without modifying ERP core tables.
 - **Master Data Governance (MDG) & Automated Data Quality Gate:** Designed a 4-schema **PostgreSQL** architecture (23 tables, 13 FKs, 30 CHECKs) and a **10-rule Data Quality Gate (`DQ-01..DQ-10`)** validating **GS1 (`GTIN-14`, `GLN-13`, `SSCC-18`, Mod-10, AI 10)** and operational logic; blocked **16/16 isolated faults (0 False Positives)** into quarantine (`dq_exceptions`) while preserving 100% clean Canonical data.
@@ -34,7 +34,7 @@
 ## 2. Vietnamese CV Version (Tư vấn Nghiệp vụ SAP Functional & MDG)
 
 **SAP-to-Vietnam Traceability Bridge — Kiến trúc Clean Core tích hợp SAP S/4HANA & Cổng Truy xuất Nguồn gốc Quốc gia**  
-*Vai trò: Solution Architect & SAP Functional Analyst (Dự án cá nhân chuyên sâu) | GitHub: github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge*
+*Vai trò: Solution Architect & SAP Functional Analyst (Dự án cá nhân chuyên sâu) | GitHub: github.com/minhllk24/SAP-to-Vietnam-Traceability-Bridge | Live Demo: https://sap-to-vietnam-traceability-bridge.onrender.com*
 
 - **Thiết kế Nghiệp vụ & Đặc tả Interface WRICEF (Clean Core):** Phân tích quy trình End-to-End (BPMN 2.0 — 6 Swimlanes) cho doanh nghiệp chế biến nông sản trên **SAP S/4HANA (`MM/PP/QM/SD/LE-HU`)**, đối chiếu trực tiếp chuẩn SAP OData API (`API_PRODUCT_SRV`, `API_BATCH_SRV`, `API_MATERIAL_DOCUMENT_SRV`) với **Luật 78/2025/QH15**, **Nghị định 37/2026/NĐ-CP** (Điều 23, 52, 53), **Nghị định 372/2026/NĐ-CP** và **TCVN 12850/13274/13275** nhằm giải quyết trọn vẹn 5 khoảng trống truy xuất mà không chỉnh sửa lõi ERP.
 - **Quản trị Dữ liệu chủ (SAP MDG) & Cổng Kiểm định Chất lượng (DQ Gate):** Thiết kế mô hình dữ liệu 4 schema **PostgreSQL** (23 bảng, 13 Physical FKs, 30 CHECKs), ánh xạ chuẩn **GS1 (`GTIN-14`, `GLN-13`, `SSCC-18`, Mod-10, AI 10)** và xây dựng **10 quy tắc DQ (`DQ-01..DQ-10`)** cùng ma trận phân quyền RACI 5×10; chặn tự động **16/16 ca lỗi cô lập (0 báo nhầm)** vào bảng cách ly `dq_exceptions`, bảo vệ 100% tầng dữ liệu sạch.

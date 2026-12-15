@@ -4,11 +4,12 @@
 
 **Clean Core Enterprise Proof of Concept (PoC): Bridging SAP S/4HANA (MM/PP/QM/SD/LE-HU) with Vietnam's National Traceability, E-Label & Digital Product Passport Framework**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render%20%2B%20Neon-15803D?style=for-the-badge&logo=render&logoColor=white)](https://sap-to-vietnam-traceability-bridge.onrender.com)
 [![SAP S/4HANA Clean Core](https://img.shields.io/badge/SAP%20S%2F4HANA-Clean%20Core-0FAAFF?style=for-the-badge&logo=sap&logoColor=white)](docs/phase1_discovery/03_SAP_OData_API_Alignment.md)
 [![PostgreSQL 16+](https://img.shields.io/badge/PostgreSQL-16%2B%20(4%20Schemas%20%2B%20BI)-336791?style=for-the-badge&logo=postgresql&logoColor=white)](docs/phase2_architecture/02_ERD_Architecture.md)
 [![FastAPI](https://img.shields.io/badge/FastAPI-OpenAPI%203.0.3-009688?style=for-the-badge&logo=fastapi&logoColor=white)](docs/phase5_integration/API_Contract.yaml)
 [![Power BI](https://img.shields.io/badge/Power%20BI-4--Page%20Executive%20Dashboard-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](#4-visual-showcase--4-page-power-bi-executive-dashboard)
-[![Pytest 30/30 Passing](https://img.shields.io/badge/Pytest-30%2F30%20Passing-15803D?style=for-the-badge&logo=pytest&logoColor=white)](tests/test_web_and_copilot.py)
+[![Pytest 36/36 Passing](https://img.shields.io/badge/Pytest-36%2F36%20Passing-15803D?style=for-the-badge&logo=pytest&logoColor=white)](tests/test_web_and_copilot.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1B365D?style=for-the-badge)](LICENSE)
 
 ---
@@ -19,7 +20,9 @@
 [![Notion Case Study](https://img.shields.io/badge/Notion-Executive%20Case%20Study-000000?style=flat-square&logo=notion)](https://copper-yttrium-347.notion.site/03_Notion_Case_Study-434a7e16eb4b80ee8977dd27db004a24)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Lý%20Lê%20Minh-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/lemonc00l/)
 
-[Notion Case Study](https://copper-yttrium-347.notion.site/03_Notion_Case_Study-434a7e16eb4b80ee8977dd27db004a24) • [Project Charter](docs/phase1_discovery/01_Project_Charter.md) • [BPMN 2.0](docs/phase1_discovery/02_BPMN_E2E_Process.md) • [SAP OData Alignment](docs/phase1_discovery/03_SAP_OData_API_Alignment.md) • [4-Schema ERD](docs/phase2_architecture/02_ERD_Architecture.md) • [OpenAPI 3.0](docs/phase5_integration/API_Contract.yaml) • [Mock Recall Drill](docs/phase7_testing/Mock_Recall_Drill_Report.md) • [Interview Deck (.pptx)](docs/phase8_portfolio/Presentation_Slides_S2VT.pptx) • [CV & LinkedIn Bullets](docs/phase8_portfolio/01_CV_Project_Bullets.md)
+[**Live Demo Portal (`/portal`)**](https://sap-to-vietnam-traceability-bridge.onrender.com/portal) • [**Public E-Label QR (`/e-label`)**](https://sap-to-vietnam-traceability-bridge.onrender.com/e-label) • [**Swagger OpenAPI (`/docs`)**](https://sap-to-vietnam-traceability-bridge.onrender.com/docs) • [Notion Case Study](https://copper-yttrium-347.notion.site/03_Notion_Case_Study-434a7e16eb4b80ee8977dd27db004a24) • [Project Charter](docs/phase1_discovery/01_Project_Charter.md) • [BPMN 2.0](docs/phase1_discovery/02_BPMN_E2E_Process.md) • [SAP OData Alignment](docs/phase1_discovery/03_SAP_OData_API_Alignment.md) • [4-Schema ERD](docs/phase2_architecture/02_ERD_Architecture.md) • [OpenAPI 3.0](docs/phase5_integration/API_Contract.yaml) • [Mock Recall Drill](docs/phase7_testing/Mock_Recall_Drill_Report.md) • [Interview Deck (.pptx)](docs/phase8_portfolio/Presentation_Slides_S2VT.pptx) • [CV & LinkedIn Bullets](docs/phase8_portfolio/01_CV_Project_Bullets.md)
+
+> *Note: Hosted on Render Free Tier — if the instance has been idle for >15 minutes, the first request may take ~45–50 seconds to wake up.*
 
 </div>
 
@@ -118,7 +121,9 @@ Connected via Import mode to PostgreSQL **`schema bi`** (**14 Star Schema Views*
 | **Integration Resilience & Privacy** | **`47/47`** duplicate blocked (`HTTP 409`), **`33/33`** outage recovered (`HTTP 503`), **`0`** restricted/B2B leaks in JSONB & BI | [`Error_Handling_Design.md`](docs/phase5_integration/Error_Handling_Design.md) • [`API_Contract.yaml`](docs/phase5_integration/API_Contract.yaml) |
 
 ### 5.1. Release `v1.1.0` Extensions — Clean Core Web Portal, Public E-Label QR & Read-Only AI Copilot
-Running the single local FastAPI server exposes three Clean Core operational extensions alongside `/docs` without introducing Shadow IT or modifying ERP core semantics:
+**Public Live Demo (Render + Neon PostgreSQL):** [`/portal`](https://sap-to-vietnam-traceability-bridge.onrender.com/portal) • [`/e-label`](https://sap-to-vietnam-traceability-bridge.onrender.com/e-label) • [`/docs`](https://sap-to-vietnam-traceability-bridge.onrender.com/docs) *(Note: Hosted on Render Free Tier — if the instance has been idle for >15 minutes, the first request may take ~45–50 seconds to wake up.)*
+
+Running the single FastAPI server exposes three Clean Core operational extensions alongside `/docs` without introducing Shadow IT or modifying ERP core semantics:
 - **SAP CSV Extract Drop Zone ([`/portal`](src/web/portal_router.py)):** Mimics an **SAP AL11 / BTP File Adapter** drop zone (Base Clean + Overlay isolation under `data/runtime_uploads/`), validating filenames & 100% column headers before triggering ETL + 14 BI Views + in-process API Sync (`0` single-worker deadlock) and offering 1-click Live Mock Recall (`UC-04`).
 - **Public Consumer E-Label QR UI ([`/e-label`](src/web/templates/elabel_index.html)):** Auto-hydrates all 6 FERT batches from PostgreSQL, renders inline SVG QR codes (`segno`), enforces Decree 37 Art. 23 Cl. 7 (7 public fields, **0** B2B/commercial data, no login per Art. 52 Cl. 6), and flips live to a red **`RECALLED`** warning banner (Art. 52 Cl. 7).
 - **Read-Only AI Traceability Copilot ([`POST /api/v1/copilot/ask`](src/copilot/traceability_copilot.py) — SAP Joule Pattern):** Enforces PostgreSQL `conn.set_session(readonly=True, autocommit=True)` across 3 grounded SQL tools (`tool_dq_triage` with SAP T-Codes `MM02`/`BP`/`MSC2N`/`MIGO`/`CO02`, `tool_recall_briefing`, `tool_integration_health`), Dual Mode (`Gemini REST API` with instant zero-cost `deterministic_fallback`), and 2-layer guardrails refusing commercial pricing & DB write/delete requests (`guardrail_refusal`).
