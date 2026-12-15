@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Cổng TXNG Quốc gia (Mock PoC — NĐ 372/2026) | SAP-to-Vietnam Traceability Bridge{% endblock %}
+
+{% block extra_head %}
+<style>
+  .gov-banner {
+    background: var(--navy);
+    color: var(--white);
+    border-left: 5px solid var(--amber);
+    border-radius: 8px;
+    padding: 1.05rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .gov-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.25rem;
+  }
+  .gov-banner h1 { font-size: 1.2rem; margin-bottom: 0.3rem; }
+  .gov-banner p { font-size: 0.87rem; color: #CBD5E1; }
+
+  .real-portal-bar {
+    background: #EFF4FA;
+    border: 1px solid #BFDBFE;
+    border-left: 4px solid var(--steel);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.15rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.86rem;
+    color: var(--navy-dark);
+  }
+
+  .txng-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .txng-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--emerald);
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .txng-card.recalled { border-top-color: var(--crimson); }
+
+  .txng-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .txng-title { font-size: 0.96rem; font-weight: 700; color: var(--navy); }
+
+  .txng-meta {
+    font-size: 0.82rem;
+    color: var(--slate);
+    margin-top: 0.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .txng-uid-box {
+    background: #F8FAFC;
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 0.55rem 0.65rem;
+    font-size: 0.76rem;
+    color: var(--navy);
+    word-break: break-all;
+  }
+
+  .card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  @media (max-width: 980px) {
+    .txng-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .txng-grid { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="gov-banner">
+  <span class="gov-kicker">Cổng Thông tin TXNG Quốc gia &bull; Môi trường Mô phỏng PoC (NĐ 372/2026)</span>
+  <h1>Sản phẩm công bố trên Cổng TXNG Quốc gia (Mock PoC)</h1>
+  <p>
+    Danh mục các lô sản phẩm đã đồng bộ qua cầu nối <strong>SAP Clean Core</strong> và được cấp mã định danh chuẩn <strong>GS1 Digital Link</strong> (<code>/01/{GTIN-14}/10/{Batch}</code>). Người tiêu dùng và cơ quan quản lý có thể mở hồ sơ công bố trực tiếp không cần đăng nhập.
+  </p>
+</section>
+
+<section class="real-portal-bar" aria-label="Liên kết Cổng TXNG Quốc gia thực tế">
+  <div>
+    <strong>Lưu ý minh bạch PoC:</strong> Dữ liệu mô phỏng (Tổ hợp Thanh long Long Châu) được phân giải trực tiếp trên máy chủ demo này thay vì đăng tải lên cổng chính phủ <code>.gov.vn</code>.
+  </div>
+  <a href="https://account.txng.gov.vn/home" target="_blank" rel="noopener" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.82rem;">
+    Tham khảo Cổng TXNG Quốc gia thực tế (account.txng.gov.vn) &nearr;
+  </a>
+</section>
+
+{% if items %}
+<section class="txng-grid">
+  {% for item in items %}
+  <article class="txng-card {% if item.label.recall_status == 'RECALLED' %}recalled{% endif %}">
+    <div>
+      <div class="txng-head">
+        <h2 class="txng-title">{{ item.label.product_name }}</h2>
+        {% if item.label.recall_status == 'RECALLED' %}
+        <span class="badge badge-recalled">RECALLED</span>
+        {% else %}
+        <span class="badge badge-active">ACTIVE</span>
+        {% endif %}
+      </div>
+      <div class="txng-meta">
+        <div><strong>GTIN-14 (AI 01):</strong> <span class="mono">{{ item.label.gtin_14 }}</span></div>
+        <div><strong>Lô sản xuất (AI 10):</strong> <span class="mono">{{ item.label.batch_ai10 }}</span></div>
+        <div><strong>Tiêu chuẩn:</strong> {{ item.label.cert_standard }} &bull; NSX: {{ item.label.manufacture_date }}</div>
+        <div><strong>Vùng trồng (PUC):</strong> <span class="mono">{{ item.label.puc_codes | join(', ') }}</span></div>
+      </div>
+    </div>
+
+    <div class="txng-uid-box mono">
+      /01/{{ item.label.gtin_14 }}/10/{{ item.label.batch_ai10 }}
+    </div>
+
+    <div class="card-actions">
+      <a href="/01/{{ item.label.gtin_14 }}/10/{{ item.label.batch_ai10 }}" class="btn {% if item.label.recall_status == 'RECALLED' %}btn-danger{% else %}btn-primary{% endif %}">
+        Mở hồ sơ công bố (GS1 Resolver) &rarr;
+      </a>
+      <a href="/e-label/{{ item.label.gtin_14 }}/{{ item.label.batch_ai10 }}" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.4rem 0.75rem;">
+        Xem Nhãn điện tử (/e-label)
+      </a>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<div class="card">
+  <p class="muted">Hiện chưa có lô sản phẩm nào được công bố. Vui lòng khởi tạo dữ liệu tại <a href="/portal">/portal</a>.</p>
+</div>
+{% endif %}
+{% endblock %}

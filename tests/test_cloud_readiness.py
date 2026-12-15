@@ -20,7 +20,8 @@ from fastapi.testclient import TestClient
 
 from src.copilot import traceability_copilot as copilot_mod
 from src.db import PROJECT_ROOT, build_connection_kwargs
-from src.integration.mock_national_api import app as mock_app
+from src.integration.mock_national_api import app as mock_app, state as mock_state
+from src.integration.schemas import PUBLIC_FORBIDDEN_FIELDS
 
 MOCK_BASE_URL = "http://mockserver"
 RENDER_YAML_PATH = PROJECT_ROOT / "render.yaml"
@@ -202,3 +203,69 @@ class TestGroup7CloudReadiness:
                 assert 'preserveAspectRatio="xMidYMid meet"' in tag
                 assert "width=" not in tag and "height=" not in tag
             assert f'data-qr-url="{render_origin}/e-label/08936012340013/FG20261103R01"' in r_detail.text
+
+    def test_tc_cld_07_txng_portal_and_gs1_digital_link_resolver(self) -> None:
+        mock_state.e_labels.clear()
+        expected_batches = (
+            "FG20261103R01",
+            "FG20261103R02",
+            "FG20261104M01",
+            "FG20261104R03",
+            "FG20261105W01",
+            "FG20261105W02",
+        )
+        with TestClient(mock_app, base_url=MOCK_BASE_URL) as client:
+            r_portal = client.get("/txng-portal")
+            assert r_portal.status_code == 200
+            portal_html = r_portal.text
+            for batch in expected_batches:
+                assert batch in portal_html, f"Missing batch {batch} on /txng-portal"
+            assert "account.txng.gov.vn" in portal_html
+            for forbidden in PUBLIC_FORBIDDEN_FIELDS:
+                assert forbidden not in portal_html.lower(), (
+                    f"Forbidden field {forbidden!r} leaked on /txng-portal"
+                )
+
+            r_res = client.get("/01/08936012340020/10/FG20261103R02")
+            assert r_res.status_code == 200
+            res_html = r_res.text
+            assert "08936012340020" in res_html
+            assert "FG20261103R02" in res_html
+            assert "account.txng.gov.vn" in res_html
+            assert "Đã công bố trên Cổng Thông tin TXNG Quốc gia (Mock PoC)" in res_html
+            for forbidden in PUBLIC_FORBIDDEN_FIELDS:
+                assert forbidden not in res_html.lower(), (
+                    f"Forbidden field {forbidden!r} leaked on /01/08936012340020/10/FG20261103R02"
+                )
+
+            r_elabel = client.get("/e-label/08936012340020/FG20261103R02")
+            assert r_elabel.status_code == 200
+            assert "/01/08936012340020/10/FG20261103R02" in r_elabel.text
+
+    def test_tc_cld_08_gs1_resolver_shows_recalled_banner(self) -> None:
+        with TestClient(mock_app, base_url=MOCK_BASE_URL) as client:
+            r_clean = client.post("/portal/run-preset", data={"mode": "clean"})
+            assert r_clean.status_code == 200
+
+            r_recall = client.post(
+                "/portal/recall",
+                data={
+                    "batch_uid": "FG-DF-RED-250G#FG20261103R01",
+                    "reason": "Kiểm thử cảnh báo thu hồi trên GS1 Digital Link Resolver (TC_CLD_08).",
+                },
+            )
+            assert r_recall.status_code == 200
+
+            r_res = client.get("/01/08936012340013/10/FG20261103R01")
+            assert r_res.status_code == 200
+            html = r_res.text
+            assert "CẢNH BÁO THU HỒI SẢN PHẨM" in html
+            assert "RECALLED" in html
+            assert "1800-893-2026" in html
+            for forbidden in PUBLIC_FORBIDDEN_FIELDS:
+                assert forbidden not in html.lower(), (
+                    f"Forbidden field {forbidden!r} leaked on RECALLED GS1 Resolver page"
+                )
+
+            r_missing = client.get("/01/08936012340013/10/NONEXISTENT-LOT")
+            assert r_missing.status_code == 404

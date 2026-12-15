@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+{% block title %}Hồ sơ Công bố TXNG {{ label.batch_ai10 }} | Cổng TXNG Quốc gia (Mock PoC){% endblock %}
+
+{% block extra_head %}
+<style>
+  .resolver-shell {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .gov-header {
+    background: var(--navy);
+    color: var(--white);
+    border-bottom: 4px solid var(--amber);
+    border-radius: 8px 8px 0 0;
+    padding: 1.1rem 1.25rem;
+  }
+  .gov-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.3rem;
+  }
+  .gov-header h1 { font-size: 1.25rem; line-height: 1.35; margin-bottom: 0.3rem; }
+  .gov-sub { font-size: 0.85rem; color: #CBD5E1; }
+
+  .status-banner {
+    padding: 0.9rem 1.2rem;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+  .status-banner.published {
+    background: var(--emerald-bg);
+    border-bottom: 2px solid var(--emerald);
+    color: #065F46;
+  }
+  .status-banner.recalled {
+    background: var(--crimson);
+    border-bottom: 2px solid #7F1D1D;
+    color: var(--white);
+  }
+  .status-banner h2 {
+    font-size: 0.98rem;
+    font-weight: 800;
+    margin-bottom: 0.2rem;
+  }
+  .status-banner p { font-size: 0.85rem; }
+
+  .resolver-body {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 1.2rem 1.25rem;
+  }
+
+  .id-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+  }
+  .id-tile {
+    background: #F8FAFC;
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 0.75rem 0.9rem;
+  }
+  .id-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--slate); letter-spacing: 0.04em; }
+  .id-val { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-top: 0.2rem; word-break: break-all; }
+
+  .verify-card {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    border-radius: 6px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 1.1rem;
+  }
+  .verify-card h3 {
+    font-size: 0.94rem;
+    color: var(--navy);
+    margin-bottom: 0.65rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .kv-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.87rem;
+    padding: 0.28rem 0;
+    border-bottom: 1px dashed #E2E8F0;
+  }
+  .kv-row:last-child { border-bottom: none; }
+  .kv-key { color: var(--slate); flex-shrink: 0; }
+  .kv-val { color: var(--ink); font-weight: 600; text-align: right; word-break: break-word; }
+
+  .uri-note {
+    background: #EFF4FA;
+    border: 1px solid #BFDBFE;
+    border-radius: 6px;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.82rem;
+    color: var(--navy-dark);
+  }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  @media (max-width: 640px) {
+    .id-strip { grid-template-columns: 1fr; }
+    .kv-row { flex-direction: column; gap: 0.15rem; }
+    .kv-val { text-align: left; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="resolver-shell">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
+    <a href="/txng-portal" class="btn btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">&larr; Danh mục Cổng TXNG Mock</a>
+    <span class="badge badge-navy">GS1 Digital Link Resolver &bull; Không cần đăng nhập</span>
+  </div>
+
+  <article>
+    <header class="gov-header">
+      <div class="gov-tag">CỔNG THÔNG TIN TXNG QUỐC GIA &mdash; MÔI TRƯỜNG MÔ PHỎNG PoC (NĐ 372/2026)</div>
+      <h1>{{ label.product_name }}</h1>
+      <div class="gov-sub">{{ label.producer_name }} &bull; {{ label.pack_spec }} ({{ "%.3f"|format(label.net_weight_kg) }} KG)</div>
+    </header>
+
+    {% if label.recall_status == 'RECALLED' %}
+    <section class="status-banner recalled" role="alert">
+      <div>
+        <h2>CẢNH BÁO THU HỒI SẢN PHẨM (RECALLED &mdash; KHOẢN 7 ĐIỀU 52 NĐ 37/2026)</h2>
+        <p>Lô sản phẩm <strong class="mono">{{ label.batch_ai10 }}</strong> đang trong trạng thái thu hồi công khai trên toàn hệ thống. Đề nghị ngừng tiêu thụ và liên hệ đơn vị sản xuất.</p>
+        {% if label.recall_reason %}
+        <p style="margin-top: 0.3rem;"><strong>Thông tin thu hồi:</strong> {{ label.recall_reason }}</p>
+        {% endif %}
+        {% if label.recalled_at %}
+        <p style="margin-top: 0.2rem;"><strong>Thời điểm công bố:</strong> <span class="mono">{{ label.recalled_at.isoformat() }}</span></p>
+        {% endif %}
+      </div>
+      <span class="badge badge-recalled" style="border: 1px solid #FEE2E2;">RECALLED</span>
+    </section>
+    {% else %}
+    <section class="status-banner published" role="status">
+      <div>
+        <h2>Đã công bố trên Cổng Thông tin TXNG Quốc gia (Mock PoC)</h2>
+        <p>Hồ sơ định danh sản phẩm &amp; lô sản xuất đã vượt qua 10 quy tắc kiểm định MDG DQ Gate và được xác thực lưu trữ theo NĐ 37/2026 &amp; NĐ 372/2026.</p>
+      </div>
+      <span class="badge badge-active">ACTIVE &bull; VERIFIED</span>
+    </section>
+    {% endif %}
+
+    <div class="resolver-body">
+      <div class="id-strip">
+        <div class="id-tile">
+          <div class="id-label">Mã Sản phẩm GS1 GTIN-14 (AI 01)</div>
+          <div class="id-val mono">{{ label.gtin_14 }}</div>
+        </div>
+        <div class="id-tile">
+          <div class="id-label">Mã Lô Sản xuất GS1 Batch (AI 10)</div>
+          <div class="id-val mono">{{ label.batch_ai10 }}</div>
+        </div>
+      </div>
+
+      <section class="verify-card" aria-label="Kiểm tra xác thực mã định danh và tem truy xuất">
+        <h3>Kiểm tra xác thực mã định danh &amp; tem truy xuất</h3>
+        <div class="kv-row">
+          <span class="kv-key">Xác thực chữ số kiểm tra GS1 Mod-10 (GTIN-14)</span>
+          <span class="kv-val">
+            {% if gtin_mod10_valid %}
+            <span class="badge badge-active">Hợp lệ Mod-10 (Tiền tố 893)</span>
+            {% else %}
+            <span class="badge badge-critical">Không hợp lệ</span>
+            {% endif %}
+          </span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Xác thực định dạng Mã Lô GS1 AI (10)</span>
+          <span class="kv-val">
+            {% if batch_ai10_valid %}
+            <span class="badge badge-active">Hợp lệ AI (10)</span>
+            {% else %}
+            <span class="badge badge-critical">Không hợp lệ</span>
+            {% endif %}
+          </span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Chứng nhận chất lượng vùng trồng</span>
+          <span class="kv-val"><span class="badge badge-active">{{ label.cert_standard }}</span></span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Tiêu chuẩn cơ sở áp dụng</span>
+          <span class="kv-val">{{ label.applied_standard }}</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Mã số vùng trồng (PUC)</span>
+          <span class="kv-val mono">{{ label.puc_codes | join(', ') }}</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Đơn vị sản xuất &amp; GLN-13</span>
+          <span class="kv-val">{{ label.producer_name }} (<span class="mono">{{ label.producer_gln }}</span>)</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Địa chỉ cơ sở &amp; vùng nguyên liệu</span>
+          <span class="kv-val">{{ label.producer_address }}</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Ngày sản xuất (NSX) &mdash; Hạn sử dụng (HSD)</span>
+          <span class="kv-val mono">{{ label.manufacture_date }} &rarr; {{ label.expiry_date }}</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Mốc lưu trữ dữ liệu tối thiểu (K3 Đ.53 NĐ 37)</span>
+          <span class="kv-val mono">{{ label.retention_until_date }}</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Độ ẩm kiểm định thành phẩm (QA)</span>
+          <span class="kv-val mono">{{ "%.2f"|format(label.moisture_pct) }}%</span>
+        </div>
+      </section>
+
+      <div class="uri-note">
+        <div><strong>Chuẩn định danh UID theo NĐ 372/2026 (Mô phỏng):</strong> <span class="mono">{{ label.uid_digital_link }}</span></div>
+        <div style="margin-top: 0.25rem;"><strong>Live Resolver URI trên môi trường PoC:</strong> <span class="mono">{{ resolver_url }}</span></div>
+      </div>
+
+      <div class="action-row">
+        <a href="/e-label/{{ label.gtin_14 }}/{{ label.batch_ai10 }}" class="btn btn-primary">
+          &larr; Quay lại Nhãn điện tử Công khai (/e-label)
+        </a>
+        <a href="https://account.txng.gov.vn/home" target="_blank" rel="noopener" class="btn btn-outline">
+          Xem Cổng TXNG Quốc gia thực tế (account.txng.gov.vn) &nearr;
+        </a>
+      </div>
+    </div>
+  </article>
+</div>
+{% endblock %}

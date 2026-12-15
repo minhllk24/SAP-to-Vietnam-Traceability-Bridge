@@ -82,11 +82,12 @@
     .nav-link {
       color: #E2E8F0;
       text-decoration: none;
-      font-size: 0.875rem;
+      font-size: 0.83rem;
       font-weight: 600;
-      padding: 0.45rem 0.85rem;
+      padding: 0.42rem 0.72rem;
       border-radius: 6px;
       border: 1px solid transparent;
+      white-space: nowrap;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
@@ -241,8 +242,9 @@
       </a>
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="/portal" class="nav-link {% if active_nav == 'portal' %}active{% endif %}">SAP CSV Drop Zone (/portal)</a>
-        <a href="/e-label" class="nav-link {% if active_nav == 'elabel' %}active{% endif %}">Nhãn điện tử Công khai (/e-label)</a>
-        <a href="/docs" class="nav-link" target="_blank" rel="noopener">Swagger OpenAPI (/docs)</a>
+        <a href="/e-label" class="nav-link {% if active_nav == 'elabel' %}active{% endif %}">Nhãn điện tử (/e-label)</a>
+        <a href="/txng-portal" class="nav-link {% if active_nav == 'txng' %}active{% endif %}">Cổng TXNG Mock (/txng-portal)</a>
+        <a href="/docs" class="nav-link" target="_blank" rel="noopener">Swagger API (/docs)</a>
       </nav>
     </div>
   </header>

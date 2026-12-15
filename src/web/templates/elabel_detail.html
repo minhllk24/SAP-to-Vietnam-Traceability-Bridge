@@ -257,8 +257,18 @@
         </div>
         <div class="uid-panel" data-qr-url="{{ qr_url }}">
           {{ qr_svg | safe }}
-          <div style="font-size: 0.76rem; color: var(--slate); margin-bottom: 0.2rem;">UID GS1 Digital Link</div>
-          <div class="uid-link mono">{{ label.uid_digital_link }}</div>
+          <div style="font-size: 0.76rem; font-weight: 700; color: var(--slate); margin-bottom: 0.2rem;">
+            Chuẩn định danh UID theo NĐ 372/2026 (Mô phỏng &mdash; không trỏ DNS thật)
+          </div>
+          <div class="uid-link mono" style="margin-bottom: 0.75rem;">{{ label.uid_digital_link }}</div>
+          <div style="display: flex; flex-direction: column; gap: 0.45rem; align-items: center;">
+            <a href="/01/{{ label.gtin_14 }}/10/{{ label.batch_ai10 }}" class="btn {% if label.recall_status == 'RECALLED' %}btn-danger{% else %}btn-primary{% endif %}" style="width: 100%;">
+              Mở hồ sơ trên Cổng TXNG Quốc gia (Mock Resolver) &rarr;
+            </a>
+            <a href="https://account.txng.gov.vn/home" target="_blank" rel="noopener" style="font-size: 0.78rem; color: var(--steel); text-decoration: underline;">
+              Xem Cổng TXNG Quốc gia thực tế (account.txng.gov.vn) &nearr;
+            </a>
+          </div>
         </div>
       </section>
     </div>

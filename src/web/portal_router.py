@@ -39,6 +39,7 @@ from src.copilot.traceability_copilot import (
     ask_traceability_copilot,
 )
 from src.db import PROJECT_ROOT, get_db_connection
+from src.dq.gs1_utils import is_valid_batch_ai10, is_valid_gtin
 from src.integration.destination_adapter import (
     APPLIED_STANDARD,
     PRODUCER_ADDRESS,
@@ -797,6 +798,67 @@ def get_elabel_detail(request: Request, gtin_14: str, batch_ai10: str) -> HTMLRe
             "label": label,
             "qr_url": qr_url,
             "qr_svg": qr_svg,
+        },
+        status_code=200,
+    )
+
+
+# =============================================================================
+# Live GS1 Digital Link Resolver & Mock National TXNG Portal UI (Decree 372)
+# =============================================================================
+
+
+@router.get("/txng-portal", response_class=HTMLResponse)
+def get_mock_txng_portal(request: Request) -> HTMLResponse:
+    """Public catalog of published batches on Mock National TXNG Portal (no login)."""
+    from src.integration.mock_national_api import state
+
+    _ensure_elabels_hydrated()
+    labels = sorted(state.e_labels.values(), key=lambda lbl: lbl.batch_ai10)
+    items = [{"label": lbl} for lbl in labels]
+    return templates.TemplateResponse(
+        request=request,
+        name="txng_portal.html",
+        context={"active_nav": "txng", "items": items},
+        status_code=200,
+    )
+
+
+@router.get("/01/{gtin_14}/10/{batch_ai10}", response_class=HTMLResponse)
+def resolve_gs1_digital_link(
+    request: Request,
+    gtin_14: str,
+    batch_ai10: str,
+) -> HTMLResponse:
+    """Live GS1 Digital Link Resolver (AI 01 + AI 10) for published public batches."""
+    from src.integration.mock_national_api import state
+
+    _ensure_elabels_hydrated()
+    key = (gtin_14.strip(), batch_ai10.strip())
+    label = state.e_labels.get(key)
+    if label is None:
+        return HTMLResponse(
+            content=(
+                "<html><body style='font-family:Segoe UI,sans-serif;padding:2rem;'>"
+                "<h2>404 — Không tìm thấy hồ sơ GS1 Digital Link</h2>"
+                f"<p>Không tồn tại hồ sơ công bố TXNG cho GTIN <code>{key[0]}</code> và lô <code>{key[1]}</code>.</p>"
+                "<p><a href='/txng-portal'>&larr; Quay lại Cổng TXNG Quốc gia (Mock PoC)</a></p>"
+                "</body></html>"
+            ),
+            status_code=404,
+        )
+
+    base_origin = _resolve_public_base_url(request)
+    resolver_url = f"{base_origin}/01/{label.gtin_14}/10/{label.batch_ai10}"
+    return templates.TemplateResponse(
+        request=request,
+        name="txng_resolver.html",
+        context={
+            "active_nav": "txng",
+            "label": label,
+            "resolver_url": resolver_url,
+            "gtin_mod10_valid": is_valid_gtin(label.gtin_14),
+            "batch_ai10_valid": is_valid_batch_ai10(label.batch_ai10),
         },
         status_code=200,
     )
