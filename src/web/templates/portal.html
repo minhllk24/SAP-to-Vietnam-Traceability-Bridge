@@ -497,10 +497,28 @@
 
   function renderSafeMarkdown(text) {
     const escaped = escapeHtml(text);
-    return escaped
+    const lines = escaped.split(/\r?\n/);
+    const rendered = lines.map(function (line) {
+      const trimmed = line.trim();
+      if (/^---+$/.test(trimmed)) {
+        return '<hr style="border:0;border-top:1px solid #CBD5E1;margin:0.55rem 0;">';
+      }
+      const h3 = trimmed.match(/^###\s+(.+)$/);
+      if (h3) {
+        return '<div style="font-weight:700;color:#1B365D;font-size:0.95rem;margin:0.55rem 0 0.25rem;">' + h3[1] + "</div>";
+      }
+      const h2 = trimmed.match(/^##\s+(.+)$/);
+      if (h2) {
+        return '<div style="font-weight:700;color:#1B365D;font-size:1rem;margin:0.6rem 0 0.25rem;">' + h2[1] + "</div>";
+      }
+      return line;
+    });
+    return rendered
+      .join("<br>")
+      .replace(/<br>(<hr[^>]*>|<div[^>]*>)/g, "$1")
+      .replace(/(<\/div>)<br>/g, "$1")
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-      .replace(/`([^`]+)`/g, "<code>$1</code>")
-      .replace(/\n/g, "<br>");
+      .replace(/`([^`]+)`/g, "<code>$1</code>");
   }
 
   async function askCopilot(questionText) {

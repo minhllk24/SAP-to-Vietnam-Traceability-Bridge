@@ -562,8 +562,15 @@ def _get_live_gemini_config() -> tuple[str, str] | None:
     lower_key = api_key.lower()
     if any(tok in lower_key for tok in PLACEHOLDER_KEY_TOKENS):
         return None
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
     return api_key, model
+
+
+FALLBACK_GEMINI_MODELS: tuple[str, ...] = (
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3-flash-preview",
+)
 
 
 def _call_gemini_rest(
@@ -573,8 +580,7 @@ def _call_gemini_rest(
     api_key: str,
     model: str,
 ) -> str | None:
-    """Invoke Gemini REST API via direct httpx.post; return None on any failure for safe fallback."""
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    """Invoke Gemini REST API via direct httpx.post with model failover; return None if all fail."""
     system_prompt = (
         "Bạn là AI Traceability Copilot chuyên gia SAP S/4HANA Clean Core, MDG và pháp lý "
         "truy xuất nguồn gốc Việt Nam (NĐ 37/2026/NĐ-CP & NĐ 372/2026/NĐ-CP). "
@@ -595,24 +601,35 @@ def _call_gemini_rest(
         "contents": [{"role": "user", "parts": [{"text": user_payload}]}],
         "generationConfig": {
             "temperature": 0.1,
-            "maxOutputTokens": 1200,
+            "maxOutputTokens": 2048,
         },
     }
 
-    try:
-        resp = httpx.post(url, params={"key": api_key}, json=body, timeout=15.0)
-        if resp.status_code != 200:
-            return None
-        data = resp.json()
-        candidates = data.get("candidates")
-        if not isinstance(candidates, list) or not candidates:
-            return None
-        parts = candidates[0].get("content", {}).get("parts", [])
-        text_chunks = [str(p.get("text", "")) for p in parts if isinstance(p, dict) and p.get("text")]
-        answer = "\n".join(text_chunks).strip()
-        return answer or None
-    except Exception:
-        return None
+    candidate_models = [model] + [m for m in FALLBACK_GEMINI_MODELS if m != model]
+    for candidate_model in candidate_models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{candidate_model}:generateContent"
+        try:
+            resp = httpx.post(url, params={"key": api_key}, json=body, timeout=15.0)
+            if resp.status_code in (404, 429, 500, 502, 503, 504):
+                continue
+            if resp.status_code != 200:
+                return None
+            data = resp.json()
+            candidates = data.get("candidates")
+            if not isinstance(candidates, list) or not candidates:
+                continue
+            parts = candidates[0].get("content", {}).get("parts", [])
+            text_chunks = [
+                str(p.get("text", ""))
+                for p in parts
+                if isinstance(p, dict) and p.get("text") and not p.get("thought")
+            ]
+            answer = "\n".join(text_chunks).strip()
+            if answer:
+                return answer
+        except Exception:
+            continue
+    return None
 
 
 def ask_traceability_copilot(question: str) -> CopilotAskResponse:
