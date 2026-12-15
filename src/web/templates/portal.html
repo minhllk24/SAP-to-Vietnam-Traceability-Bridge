@@ -302,7 +302,7 @@
       placeholder="Nhập câu hỏi nghiệp vụ SAP (ví dụ: Khoanh vùng thu hồi RM20261101R01, kiểm tra lỗi DQ, 409/503)..."
       required
     />
-    <button id="copilot-submit" type="submit" class="btn btn-primary">Hỏi AI Copilot</button>
+    <button id="copilot-submit" type="submit" class="btn btn-primary">Hỏi AI</button>
   </form>
 
   <div id="copilot-output" class="copilot-output" hidden>
@@ -576,7 +576,7 @@
       answerEl.textContent = "Không thể kết nối tới endpoint /api/v1/copilot/ask: " + String(err);
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = "Hỏi AI Copilot";
+      submitBtn.textContent = "Hỏi AI";
     }
   }
 
