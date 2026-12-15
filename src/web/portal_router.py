@@ -108,20 +108,17 @@ def _now_vn() -> datetime:
 
 
 def _make_qr_svg(target_url: str) -> str:
-    """Generate a compact inline SVG QR code using segno (zero external CDN)."""
-    buf = io.BytesIO()
-    qr = segno.make(target_url, error="m")
-    qr.save(
-        buf,
-        kind="svg",
-        xmldecl=False,
-        nl=False,
-        scale=4,
-        border=2,
-        dark="#1B365D",
+    """Generate a responsive inline SVG QR code with viewBox (no fixed-size crop)."""
+    qr = segno.make(target_url, error="l")
+    svg = qr.svg_inline(
+        border=4,
+        dark="#000000",
         light="#FFFFFF",
+        omitsize=True,
     )
-    return buf.getvalue().decode("utf-8")
+    if "<svg " in svg and "preserveAspectRatio=" not in svg:
+        svg = svg.replace("<svg ", '<svg preserveAspectRatio="xMidYMid meet" ', 1)
+    return svg
 
 
 def _expected_csv_headers(filename: str) -> list[str]:

@@ -111,14 +111,22 @@
   }
 
   .uid-panel {
-    background: #F8FAFC;
+    background: #FFFFFF;
     border: 1px solid var(--border-soft);
     border-radius: 6px;
     padding: 0.85rem;
     text-align: center;
     margin-top: 0.5rem;
   }
-  .uid-panel svg { width: 148px; height: 148px; display: block; margin: 0 auto 0.5rem; }
+  .uid-panel svg {
+    width: 190px;
+    height: 190px;
+    max-width: 100%;
+    display: block;
+    margin: 0 auto 0.5rem;
+    background: #FFFFFF;
+    shape-rendering: crispEdges;
+  }
   .uid-link { font-size: 0.78rem; color: var(--navy); word-break: break-all; }
 </style>
 {% endblock %}

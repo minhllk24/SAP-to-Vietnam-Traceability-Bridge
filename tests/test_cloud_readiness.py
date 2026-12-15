@@ -11,6 +11,7 @@ Usage:
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 import pytest
@@ -174,3 +175,30 @@ class TestGroup7CloudReadiness:
             data = resp.json()
             assert data["status"] == "ok"
             assert data["db_ready"] is True
+
+    def test_tc_cld_06_qr_svg_has_viewbox_and_no_fixed_crop(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        render_origin = "https://sap-to-vietnam-traceability-bridge.onrender.com"
+        monkeypatch.setenv("PUBLIC_BASE_URL", render_origin)
+
+        with TestClient(mock_app, base_url=MOCK_BASE_URL) as client:
+            r_index = client.get("/e-label")
+            assert r_index.status_code == 200
+            index_svgs = re.findall(r"<svg\b[^>]*>", r_index.text)
+            assert len(index_svgs) >= 6
+            for tag in index_svgs:
+                assert 'viewBox="0 0 ' in tag, f"Missing viewBox on QR SVG: {tag}"
+                assert 'preserveAspectRatio="xMidYMid meet"' in tag
+                assert "width=" not in tag and "height=" not in tag
+            assert f'data-qr-url="{render_origin}/e-label/08936012340013/FG20261103R01"' in r_index.text
+
+            r_detail = client.get("/e-label/08936012340013/FG20261103R01")
+            assert r_detail.status_code == 200
+            detail_svgs = re.findall(r"<svg\b[^>]*>", r_detail.text)
+            assert len(detail_svgs) >= 1
+            for tag in detail_svgs:
+                assert 'viewBox="0 0 ' in tag, f"Missing viewBox on detail QR SVG: {tag}"
+                assert 'preserveAspectRatio="xMidYMid meet"' in tag
+                assert "width=" not in tag and "height=" not in tag
+            assert f'data-qr-url="{render_origin}/e-label/08936012340013/FG20261103R01"' in r_detail.text
